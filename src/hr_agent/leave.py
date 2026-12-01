@@ -88,8 +88,10 @@ def _check(db: sqlite3.Connection, employee_id: str, start: date, end: date, rem
                           "start_date LIKE ?", (employee_id, f"{start.year}-%")).fetchone()[0]
     days, available = (end - start).days + 1, remaining - reserved
     if days > available:
+        # say only what is true here: the model repeats this text to the user
+        why = f", because {reserved} more are already in other requests" if reserved else ""
         raise ToolError("not_enough_days", f"the request is for {days} calendar days, but only {available} are "
-                                           "available (other requests are already counted)")
+                                           f"available{why}")
     return available - days
 
 

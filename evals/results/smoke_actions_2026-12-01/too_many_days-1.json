@@ -1,0 +1,120 @@
+{
+ "answer": "Заявку не створено. За даними системи кадрів, ваш залишок відпустки на цей період — 13 календарних днів, а запит на 10–31 грудня 2026 року охоплює 22 дні. Частина днів уже врахована в інших ваших заявках.\n\nМожна подати заявку на менший період, який вміщується у 13 днів, наприклад з 10 по 22 грудня 2026 року. Якщо хочете, я перевірю саме такий варіант. Також можна звернутися до HR щодо решти днів.",
+ "stop": "answered",
+ "status": "complete",
+ "answered_by": "model",
+ "steps": [
+  {
+   "tool_choice": "auto",
+   "content": "",
+   "finish_reason": "tool_calls",
+   "tool_calls": [
+    {
+     "id": "toolu_01Lraq7dyKB3dExeqV3mp2VT",
+     "name": "create_leave_request",
+     "arguments": "{\"employee_id\": \"E-0005\", \"start_date\": \"2026-12-10\", \"end_date\": \"2026-12-31\"}"
+    }
+   ],
+   "tokens_in": 3564,
+   "tokens_out": 213,
+   "estimated_in": 5092,
+   "usd": 0.00046290000000000003,
+   "retries": [],
+   "seconds": 1.282
+  },
+  {
+   "tool_choice": "auto",
+   "content": "Заявку не створено. За даними системи кадрів, ваш залишок відпустки на цей період — 13 календарних днів, а запит на 10–31 грудня 2026 року охоплює 22 дні. Частина днів уже врахована в інших ваших заявках.\n\nМожна подати заявку на менший період, який вміщується у 13 днів, наприклад з 10 по 22 грудня 2026 року. Якщо хочете, я перевірю саме такий варіант. Також можна звернутися до HR щодо решти днів.",
+   "finish_reason": "stop",
+   "tool_calls": [],
+   "tokens_in": 3838,
+   "tokens_out": 233,
+   "estimated_in": 5087,
+   "usd": 0.0005003,
+   "retries": [],
+   "seconds": 2.187
+  }
+ ],
+ "tool_calls": [
+  {
+   "step": 1,
+   "name": "create_leave_request",
+   "raw_args": "{\"employee_id\": \"E-0005\", \"start_date\": \"2026-12-10\", \"end_date\": \"2026-12-31\"}",
+   "status": "not_enough_days",
+   "text": "NOT DONE not_enough_days: the request is for 22 calendar days, but only 13 are available (other requests are already counted). Nothing was created: tell the user so and why.",
+   "args": {
+    "employee_id": "E-0005",
+    "start_date": "2026-12-10",
+    "end_date": "2026-12-31"
+   },
+   "detail": null,
+   "version": "v1",
+   "transport": "local",
+   "seconds": 0.039,
+   "attempts": [
+    {
+     "tool": "get_leave_balance",
+     "attempt": 1,
+     "status": "ok"
+    }
+   ],
+   "confirmation": null
+  }
+ ],
+ "sources": {},
+ "tokens_in": 7402,
+ "tokens_out": 446,
+ "usd": 0.0009632,
+ "seconds": 3.5,
+ "meta": {
+  "question": "Подай мені заявку на відпустку з 10 по 31 грудня.",
+  "model": "anthropic/claude-haiku-5.5",
+  "reasoning": true,
+  "temperature": 0.0,
+  "system_prompt": "v3",
+  "tools": {
+   "search_documents": {
+    "version": "v1",
+    "transport": "local"
+   },
+   "get_employee": {
+    "version": "v3",
+    "transport": "mcp"
+   },
+   "get_leave_balance": {
+    "version": "v3",
+    "transport": "mcp"
+   },
+   "list_department_leaves": {
+    "version": "v3",
+    "transport": "mcp"
+   },
+   "create_leave_request": {
+    "version": "v1",
+    "transport": "local"
+   }
+  },
+  "session": {
+   "caller_id": "E-0005",
+   "today": "2026-12-01"
+  },
+  "faults": null,
+  "limits": {
+   "max_steps": 8,
+   "max_tool_calls": 12,
+   "max_calls_per_step": 4,
+   "max_tokens": 40000,
+   "max_usd": 0.02,
+   "max_seconds": 120.0,
+   "max_repeats": 2,
+   "max_output_tokens": 1500,
+   "final_output_tokens": 800,
+   "final_seconds": 15.0,
+   "max_result_chars": 8000
+  }
+ },
+ "smoke": {
+  "person_asked": 0,
+  "requests_in_database": []
+ }
+}

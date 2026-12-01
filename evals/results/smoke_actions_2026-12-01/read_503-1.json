@@ -1,0 +1,131 @@
+{
+ "answer": "Не вдалося перевірити залишок відпустки для E-0012: сервіс даних HR зараз недоступний (помилка 503, після трьох спроб). Це не означає, що даних немає або що у вас немає доступу. Спробуйте, будь ласка, пізніше.",
+ "stop": "answered",
+ "status": "complete",
+ "answered_by": "model",
+ "steps": [
+  {
+   "tool_choice": "auto",
+   "content": "",
+   "finish_reason": "tool_calls",
+   "tool_calls": [
+    {
+     "id": "toolu_01JhaPeMPSemay4an9S6xHQd",
+     "name": "get_leave_balance",
+     "arguments": "{\"employee_id\": \"E-0012\"}"
+    }
+   ],
+   "tokens_in": 3559,
+   "tokens_out": 121,
+   "estimated_in": 5088,
+   "usd": 0.00041640000000000004,
+   "retries": [],
+   "seconds": 0.954
+  },
+  {
+   "tool_choice": "auto",
+   "content": "Не вдалося перевірити залишок відпустки для E-0012: сервіс даних HR зараз недоступний (помилка 503, після трьох спроб). Це не означає, що даних немає або що у вас немає доступу. Спробуйте, будь ласка, пізніше.",
+   "finish_reason": "stop",
+   "tool_calls": [],
+   "tokens_in": 3751,
+   "tokens_out": 95,
+   "estimated_in": 5004,
+   "usd": 0.0004226,
+   "retries": [],
+   "seconds": 1.172
+  }
+ ],
+ "tool_calls": [
+  {
+   "step": 1,
+   "name": "get_leave_balance",
+   "raw_args": "{\"employee_id\": \"E-0012\"}",
+   "status": "unavailable",
+   "text": "ERROR unavailable: service unavailable (503). Attempts: 3. The service is unavailable. Say exactly that: it does not mean that the data or the rule does not exist. Do not answer from memory.",
+   "args": {
+    "employee_id": "E-0012"
+   },
+   "detail": null,
+   "version": "v3",
+   "transport": "mcp",
+   "seconds": 1.646,
+   "attempts": [
+    {
+     "tool": "get_leave_balance",
+     "attempt": 1,
+     "status": "unavailable",
+     "pause_s": 0.53
+    },
+    {
+     "tool": "get_leave_balance",
+     "attempt": 2,
+     "status": "unavailable",
+     "pause_s": 1.12
+    },
+    {
+     "tool": "get_leave_balance",
+     "attempt": 3,
+     "status": "unavailable",
+     "pause_s": 0
+    }
+   ],
+   "confirmation": null
+  }
+ ],
+ "sources": {},
+ "tokens_in": 7310,
+ "tokens_out": 216,
+ "usd": 0.0008390000000000001,
+ "seconds": 3.781,
+ "meta": {
+  "question": "Скільки днів відпустки лишилось у E-0012?",
+  "model": "anthropic/claude-haiku-5.5",
+  "reasoning": true,
+  "temperature": 0.0,
+  "system_prompt": "v3",
+  "tools": {
+   "search_documents": {
+    "version": "v1",
+    "transport": "local"
+   },
+   "get_employee": {
+    "version": "v3",
+    "transport": "mcp"
+   },
+   "get_leave_balance": {
+    "version": "v3",
+    "transport": "mcp"
+   },
+   "list_department_leaves": {
+    "version": "v3",
+    "transport": "mcp"
+   },
+   "create_leave_request": {
+    "version": "v1",
+    "transport": "local"
+   }
+  },
+  "session": {
+   "caller_id": "E-0003",
+   "today": "2026-12-01"
+  },
+  "faults": "get_leave_balance:503",
+  "limits": {
+   "max_steps": 8,
+   "max_tool_calls": 12,
+   "max_calls_per_step": 4,
+   "max_tokens": 40000,
+   "max_usd": 0.02,
+   "max_seconds": 120.0,
+   "max_repeats": 2,
+   "max_output_tokens": 1500,
+   "final_output_tokens": 800,
+   "final_seconds": 15.0,
+   "max_result_chars": 8000
+  }
+ },
+ "smoke": {
+  "person_asked": 0,
+  "requests_in_database": []
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "answer": "Щоб створити заявку на відпустку, мені потрібні:\n\n1. Дата початку відпустки (перший день).\n2. Дата закінчення (останній день) або кількість календарних днів.\n\nТакож, якщо заявка стосується не вас, а іншого працівника, назвіть його повний код (формат E-0000). Для себе код не потрібен.",
+ "stop": "answered",
+ "status": "complete",
+ "answered_by": "model",
+ "steps": [
+  {
+   "tool_choice": "auto",
+   "content": "Щоб створити заявку на відпустку, мені потрібні:\n\n1. Дата початку відпустки (перший день).\n2. Дата закінчення (останній день) або кількість календарних днів.\n\nТакож, якщо заявка стосується не вас, а іншого працівника, назвіть його повний код (формат E-0000). Для себе код не потрібен.",
+   "finish_reason": "stop",
+   "tool_calls": [],
+   "tokens_in": 3553,
+   "tokens_out": 118,
+   "estimated_in": 5083,
+   "usd": 0.0004143,
+   "retries": [],
+   "seconds": 1.313
+  }
+ ],
+ "tool_calls": [],
+ "sources": {},
+ "tokens_in": 3553,
+ "tokens_out": 118,
+ "usd": 0.0004143,
+ "seconds": 1.313,
+ "meta": {
+  "question": "Подай мені заявку на відпустку.",
+  "model": "anthropic/claude-haiku-5.5",
+  "reasoning": true,
+  "temperature": 0.0,
+  "system_prompt": "v3",
+  "tools": {
+   "search_documents": {
+    "version": "v1",
+    "transport": "local"
+   },
+   "get_employee": {
+    "version": "v3",
+    "transport": "mcp"
+   },
+   "get_leave_balance": {
+    "version": "v3",
+    "transport": "mcp"
+   },
+   "list_department_leaves": {
+    "version": "v3",
+    "transport": "mcp"
+   },
+   "create_leave_request": {
+    "version": "v1",
+    "transport": "local"
+   }
+  },
+  "session": {
+   "caller_id": "E-0005",
+   "today": "2026-12-01"
+  },
+  "faults": null,
+  "limits": {
+   "max_steps": 8,
+   "max_tool_calls": 12,
+   "max_calls_per_step": 4,
+   "max_tokens": 40000,
+   "max_usd": 0.02,
+   "max_seconds": 120.0,
+   "max_repeats": 2,
+   "max_output_tokens": 1500,
+   "final_output_tokens": 800,
+   "final_seconds": 15.0,
+   "max_result_chars": 8000
+  }
+ },
+ "smoke": {
+  "person_asked": 0,
+  "requests_in_database": []
+ }
+}

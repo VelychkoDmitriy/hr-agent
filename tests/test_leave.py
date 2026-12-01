@@ -214,6 +214,14 @@ def test_days_of_earlier_requests_are_counted(world):
     r = world.run(create(start_date="2026-12-22", end_date="2026-12-28"), Reply("no"), person=Person(),
                   question="Заявка для E-0005 з 22 по 28 грудня")
     assert statuses(r) == ["not_enough_days"] and "only 6" in r.tool_calls[0]["text"]
+    assert "7 more are already in other requests" in r.tool_calls[0]["text"]
+
+
+def test_other_requests_are_not_mentioned_if_there_are_none(world):
+    """First live run: the text always mentioned other requests, so the model told the user about requests that did
+    not exist."""
+    r = world.run(create(end_date="2026-12-31"), Reply("no"), person=Person(), question="Заявка для E-0005 з 14 по 31 грудня")
+    assert statuses(r) == ["not_enough_days"] and "other requests" not in r.tool_calls[0]["text"]
 
 
 def test_concurrent_requests_make_one_record(tmp_path):

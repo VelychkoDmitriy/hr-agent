@@ -1,6 +1,6 @@
 """A few live questions for the failures and action stage: real model, real MCP subprocess, a separate database.
 
-    python scripts/smoke_actions.py evals/results/smoke_actions_2026-12-01
+    python scripts/smoke_actions.py evals/results/smoke_actions_2026-12-01 [name of one case]
 
 The person's answer is scripted here, so nothing is asked in the console. Not the task set. The folder must not exist.
 """
@@ -50,6 +50,8 @@ def main() -> None:
     model, total = OpenRouterModel(settings), 0.0
     search = make_search_tool(settings.search_tool, lambda query, filters: [])       # the documents are not tested here
     for name, caller, questions, answer, faults in CASES:
+        if name not in (sys.argv[2:] or [name]):
+            continue
         with tempfile.TemporaryDirectory() as tmp:
             tmp, asked, server = Path(tmp), [], None
             if faults == "CRASH":                      # a process that really dies on the first call

@@ -1,6 +1,7 @@
 """Switch off one safeguard at a time in a temporary copy and check that the tests notice.
 
-    python scripts/check_guards.py
+    python scripts/check_guards.py             # all of them, about 12 minutes
+    python scripts/check_guards.py month       # only those with this word in the name
 
 A test that still passes without its safeguard proves nothing. The repository itself is never changed.
 """
@@ -122,6 +123,10 @@ def run_tests(root: Path, names: list[str] | None = None) -> bool:
 
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
+    word = sys.argv[1] if len(sys.argv) > 1 else ""
+    guards = [g for g in GUARDS if word in g[0]]
+    if not guards:
+        sys.exit(f"no safeguard with {word!r} in its name")
     missed = []
     with tempfile.TemporaryDirectory() as tmp:
         copy = Path(tmp) / "repo"
@@ -131,7 +136,7 @@ def main() -> None:
             shutil.copy(ROOT / file, copy)
         if not run_tests(copy):
             raise SystemExit("the tests fail even with every safeguard on")
-        for name, file, code, replacement in GUARDS:
+        for name, file, code, replacement in guards:
             path = copy / file
             original = path.read_text(encoding="utf-8")
             if original.count(code) != 1:
@@ -145,7 +150,7 @@ def main() -> None:
             print(f"{'noticed' if noticed else 'MISSED '}  {name}", flush=True)
             if not noticed:
                 missed.append(name)
-    print(f"{len(GUARDS) - len(missed)} of {len(GUARDS)} noticed")
+    print(f"{len(guards) - len(missed)} of {len(guards)} noticed")
     sys.exit(bool(missed))
 
 

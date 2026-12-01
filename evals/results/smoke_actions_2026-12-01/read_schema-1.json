@@ -1,0 +1,118 @@
+{
+ "answer": "Я не можу перевірити, скільки днів відпустки лишилось у E-0012. Система кадрових даних повернула відповідь у неочікуваному форматі, тому цих даних немає. Спробуйте запитати ще раз трохи пізніше. Якщо помилка повторюватиметься, зверніться до HR.",
+ "stop": "answered",
+ "status": "complete",
+ "answered_by": "model",
+ "steps": [
+  {
+   "tool_choice": "auto",
+   "content": "",
+   "finish_reason": "tool_calls",
+   "tool_calls": [
+    {
+     "id": "toolu_01UWEaWxuaYP3PvRGSb8XL4U",
+     "name": "get_leave_balance",
+     "arguments": "{\"employee_id\": \"E-0012\"}"
+    }
+   ],
+   "tokens_in": 3559,
+   "tokens_out": 143,
+   "estimated_in": 5088,
+   "usd": 0.00042740000000000003,
+   "retries": [],
+   "seconds": 1.14
+  },
+  {
+   "tool_choice": "auto",
+   "content": "Я не можу перевірити, скільки днів відпустки лишилось у E-0012. Система кадрових даних повернула відповідь у неочікуваному форматі, тому цих даних немає. Спробуйте запитати ще раз трохи пізніше. Якщо помилка повторюватиметься, зверніться до HR.",
+   "finish_reason": "stop",
+   "tool_calls": [],
+   "tokens_in": 3756,
+   "tokens_out": 110,
+   "estimated_in": 5036,
+   "usd": 0.0004306,
+   "retries": [],
+   "seconds": 1.156
+  }
+ ],
+ "tool_calls": [
+  {
+   "step": 1,
+   "name": "get_leave_balance",
+   "raw_args": "{\"employee_id\": \"E-0012\"}",
+   "status": "bad_response",
+   "text": "ERROR bad_response: the service returned data in an unexpected format, so it was not used. Do not invent the missing data; tell the user what could not be checked.",
+   "args": {
+    "employee_id": "E-0012"
+   },
+   "detail": "value: additionalProperties check failed; value: required check failed",
+   "version": "v3",
+   "transport": "mcp",
+   "seconds": 0.025,
+   "attempts": [
+    {
+     "tool": "get_leave_balance",
+     "attempt": 1,
+     "status": "bad_response"
+    }
+   ],
+   "confirmation": null
+  }
+ ],
+ "sources": {},
+ "tokens_in": 7315,
+ "tokens_out": 253,
+ "usd": 0.000858,
+ "seconds": 2.328,
+ "meta": {
+  "question": "Скільки днів відпустки лишилось у E-0012?",
+  "model": "anthropic/claude-haiku-5.5",
+  "reasoning": true,
+  "temperature": 0.0,
+  "system_prompt": "v3",
+  "tools": {
+   "search_documents": {
+    "version": "v1",
+    "transport": "local"
+   },
+   "get_employee": {
+    "version": "v3",
+    "transport": "mcp"
+   },
+   "get_leave_balance": {
+    "version": "v3",
+    "transport": "mcp"
+   },
+   "list_department_leaves": {
+    "version": "v3",
+    "transport": "mcp"
+   },
+   "create_leave_request": {
+    "version": "v1",
+    "transport": "local"
+   }
+  },
+  "session": {
+   "caller_id": "E-0003",
+   "today": "2026-12-01"
+  },
+  "faults": "get_leave_balance:schema",
+  "limits": {
+   "max_steps": 8,
+   "max_tool_calls": 12,
+   "max_calls_per_step": 4,
+   "max_tokens": 40000,
+   "max_usd": 0.02,
+   "max_seconds": 120.0,
+   "max_repeats": 2,
+   "max_output_tokens": 1500,
+   "final_output_tokens": 800,
+   "final_seconds": 15.0,
+   "max_result_chars": 8000
+  }
+ },
+ "smoke": {
+  "person_asked": 0,
+  "requests_in_database": []
+ }
+}

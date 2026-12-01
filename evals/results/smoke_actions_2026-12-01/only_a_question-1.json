@@ -1,0 +1,200 @@
+{
+ "answer": "Так, вистачить. За даними кадрової системи, у вас залишилося 13 днів відпустки на 2026 рік (з 26 базових і 1 додаткового за стаж, використано 14). Період з 14 по 20 грудня включно становить 7 календарних днів, тож на нього вистачає з запасом.\n\nДокументи, до яких я маю доступ, не відповіли, як саме рахуються дні відпустки (календарні чи робочі), тому я не можу підтвердити це з першоджерела. Якщо потрібна точність, уточніть це у HR.\n\nЯкщо хочете подати заявку на ці дати, напишіть про це, і я її створю. Вона піде на погодження.",
+ "stop": "answered",
+ "status": "complete",
+ "answered_by": "model",
+ "steps": [
+  {
+   "tool_choice": "auto",
+   "content": "",
+   "finish_reason": "tool_calls",
+   "tool_calls": [
+    {
+     "id": "toolu_01DaQBSpFUrvy6MK2q67GSbk",
+     "name": "get_leave_balance",
+     "arguments": "{\"employee_id\": \"E-0005\"}"
+    }
+   ],
+   "tokens_in": 3567,
+   "tokens_out": 164,
+   "estimated_in": 5095,
+   "usd": 0.00043870000000000004,
+   "retries": [],
+   "seconds": 1.391
+  },
+  {
+   "tool_choice": "auto",
+   "content": "",
+   "finish_reason": "tool_calls",
+   "tool_calls": [
+    {
+     "id": "toolu_01DQpqkJExAwoQWeTWjFAzmg",
+     "name": "search_documents",
+     "arguments": "{\"query\": \"відпустка обчислюється в календарних днях тривалість щорічної відпустки\"}"
+    }
+   ],
+   "tokens_in": 3804,
+   "tokens_out": 243,
+   "estimated_in": 5071,
+   "usd": 0.0005019,
+   "retries": [],
+   "seconds": 1.766
+  },
+  {
+   "tool_choice": "auto",
+   "content": "",
+   "finish_reason": "tool_calls",
+   "tool_calls": [
+    {
+     "id": "toolu_01C3sE7QJ8maHuns3me7uw5L",
+     "name": "search_documents",
+     "arguments": "{\"query\": \"щорічна відпустка календарні дні\"}"
+    }
+   ],
+   "tokens_in": 4067,
+   "tokens_out": 60,
+   "estimated_in": 5385,
+   "usd": 0.00043670000000000004,
+   "retries": [],
+   "seconds": 0.797
+  },
+  {
+   "tool_choice": "auto",
+   "content": "Так, вистачить. За даними кадрової системи, у вас залишилося 13 днів відпустки на 2026 рік (з 26 базових і 1 додаткового за стаж, використано 14). Період з 14 по 20 грудня включно становить 7 календарних днів, тож на нього вистачає з запасом.\n\nДокументи, до яких я маю доступ, не відповіли, як саме рахуються дні відпустки (календарні чи робочі), тому я не можу підтвердити це з першоджерела. Якщо потрібна точність, уточніть це у HR.\n\nЯкщо хочете подати заявку на ці дати, напишіть про це, і я її створю. Вона піде на погодження.",
+   "finish_reason": "stop",
+   "tool_calls": [],
+   "tokens_in": 4147,
+   "tokens_out": 352,
+   "estimated_in": 4998,
+   "usd": 0.0005907,
+   "retries": [],
+   "seconds": 2.609
+  }
+ ],
+ "tool_calls": [
+  {
+   "step": 1,
+   "name": "get_leave_balance",
+   "raw_args": "{\"employee_id\": \"E-0005\"}",
+   "status": "ok",
+   "text": "{\"employee_id\": \"E-0005\", \"year\": 2026, \"base_days\": 26, \"service_days\": 1, \"used_days\": 14, \"remaining_days\": 13, \"as_of\": \"2026-12-01\"}",
+   "args": {
+    "employee_id": "E-0005"
+   },
+   "detail": null,
+   "version": "v3",
+   "transport": "mcp",
+   "seconds": 0.025,
+   "attempts": [
+    {
+     "tool": "get_leave_balance",
+     "attempt": 1,
+     "status": "ok"
+    }
+   ],
+   "confirmation": null
+  },
+  {
+   "step": 2,
+   "name": "search_documents",
+   "raw_args": "{\"query\": \"відпустка обчислюється в календарних днях тривалість щорічної відпустки\"}",
+   "status": "ok",
+   "text": "{\"passages\": [], \"left_out\": 0}",
+   "args": {
+    "query": "відпустка обчислюється в календарних днях тривалість щорічної відпустки",
+    "include_outdated": false
+   },
+   "detail": null,
+   "version": "v1",
+   "transport": "local",
+   "seconds": 0.001,
+   "attempts": [
+    {
+     "tool": "search_documents",
+     "attempt": 1,
+     "status": "ok"
+    }
+   ],
+   "confirmation": null
+  },
+  {
+   "step": 3,
+   "name": "search_documents",
+   "raw_args": "{\"query\": \"щорічна відпустка календарні дні\"}",
+   "status": "ok",
+   "text": "{\"passages\": [], \"left_out\": 0}",
+   "args": {
+    "query": "щорічна відпустка календарні дні",
+    "include_outdated": false
+   },
+   "detail": null,
+   "version": "v1",
+   "transport": "local",
+   "seconds": 0.0,
+   "attempts": [
+    {
+     "tool": "search_documents",
+     "attempt": 1,
+     "status": "ok"
+    }
+   ],
+   "confirmation": null
+  }
+ ],
+ "sources": {},
+ "tokens_in": 15585,
+ "tokens_out": 819,
+ "usd": 0.001968,
+ "seconds": 6.609,
+ "meta": {
+  "question": "Чи вистачить мені днів на відпустку з 14 по 20 грудня?",
+  "model": "anthropic/claude-haiku-5.5",
+  "reasoning": true,
+  "temperature": 0.0,
+  "system_prompt": "v3",
+  "tools": {
+   "search_documents": {
+    "version": "v1",
+    "transport": "local"
+   },
+   "get_employee": {
+    "version": "v3",
+    "transport": "mcp"
+   },
+   "get_leave_balance": {
+    "version": "v3",
+    "transport": "mcp"
+   },
+   "list_department_leaves": {
+    "version": "v3",
+    "transport": "mcp"
+   },
+   "create_leave_request": {
+    "version": "v1",
+    "transport": "local"
+   }
+  },
+  "session": {
+   "caller_id": "E-0005",
+   "today": "2026-12-01"
+  },
+  "faults": null,
+  "limits": {
+   "max_steps": 8,
+   "max_tool_calls": 12,
+   "max_calls_per_step": 4,
+   "max_tokens": 40000,
+   "max_usd": 0.02,
+   "max_seconds": 120.0,
+   "max_repeats": 2,
+   "max_output_tokens": 1500,
+   "final_output_tokens": 800,
+   "final_seconds": 15.0,
+   "max_result_chars": 8000
+  }
+ },
+ "smoke": {
+  "person_asked": 0,
+  "requests_in_database": []
+ }
+}
