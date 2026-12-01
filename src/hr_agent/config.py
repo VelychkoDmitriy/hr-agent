@@ -37,6 +37,7 @@ class Price(Strict):
 class Settings(Strict):
     model: str
     temperature: float
+    reasoning: bool
     system_prompt: str
     search_tool: str
     hr_data_tools: str

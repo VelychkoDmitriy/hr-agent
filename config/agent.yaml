@@ -1,15 +1,17 @@
 # Agent settings. Every trace records them, so a saved run shows what it ran with.
 model: anthropic/claude-haiku-5.5
-temperature: 0
+temperature: 0               # OpenRouter does not list this parameter for the Claude 5.5 models: it may be ignored
+reasoning: false             # false: ask the provider to turn hidden reasoning off; true: the model's default
 system_prompt: v2
 search_tool: v1
 hr_data_tools: v2            # the MCP server must offer exactly this version
 today: "2026-12-01"          # frozen for the demo and the evals, so leave balances do not drift
 
-# USD per 1M tokens, openrouter.ai/api/v1/models on 2026-11-23: check them again before the final runs
+# USD per 1M tokens, openrouter.ai/api/v1/models on 2026-12-01: check them again before the final runs
 prices:
   anthropic/claude-haiku-5.5: {input: 0.10, output: 0.50}
-  deepseek/deepseek-v4.1-flash: {input: 0.05, output: 0.199}
+  deepseek/deepseek-v4.1-flash: {input: 0.051, output: 0.567}     # output was 0.199 on 2026-11-23
+  anthropic/claude-sonnet-5.5: {input: 2.00, output: 10.00}       # for comparison only
 
 limits:                        # per user request
   max_steps: 8                 # model calls, the final answer included

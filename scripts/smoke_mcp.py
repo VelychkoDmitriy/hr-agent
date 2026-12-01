@@ -1,9 +1,10 @@
 """A few live questions for the MCP stage: real model, real MCP subprocess, real search. Costs about a cent.
 
-    python scripts/smoke_mcp.py evals/results/smoke_mcp_2026-12-01
+    python scripts/smoke_mcp.py evals/results/smoke_mcp_2026-12-01 [--model deepseek/deepseek-v4.1-flash] [--repeat 3]
 
 Not the task set: it only shows that the parts work together. The folder must not exist, so a run is never overwritten.
 """
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -28,13 +29,36 @@ QUESTIONS = [   # (id, signed-in user, question)
 
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
-    out = Path(sys.argv[1])
-    out.mkdir(parents=True)
+    parser = argparse.ArgumentParser()
+    parser.add_argument("out", type=Path)
+    parser.add_argument("--model", help="another model from the price list in config/agent.yaml")
+    parser.add_argument("--repeat", type=int, default=1)
+    parser.add_argument("--reasoning", action="store_true", help="leave the model's reasoning on")
+    parser.add_argument("--max-usd", type=float, help="budget of one request")
+    parser.add_argument("--max-output-tokens", type=int, help="for one model call, the final one included")
+    parser.add_argument("--stop-at-usd", type=float, default=0.10, help="no new question after this total")
+    args = parser.parse_args()
     settings = load_settings()
+    if args.model:
+        if args.model not in settings.prices:
+            sys.exit(f"no price for {args.model}")
+        settings = settings.model_copy(update={"model": args.model})
+    limits = {"max_usd": args.max_usd, "max_output_tokens": args.max_output_tokens,
+              "final_output_tokens": args.max_output_tokens}
+    settings = settings.model_copy(update={
+        "reasoning": args.reasoning or settings.reasoning,
+        "limits": settings.limits.model_copy(update={k: v for k, v in limits.items() if v})})
+    out = args.out
+    out.mkdir(parents=True)
     model = OpenRouterModel(settings)
     warm_up()
     total = 0.0
-    for name, caller, question in QUESTIONS:
+    runs = [(f"{name}-r{n}" if args.repeat > 1 else name, caller, question)
+            for n in range(1, args.repeat + 1) for name, caller, question in QUESTIONS]
+    for name, caller, question in runs:
+        if total >= args.stop_at_usd:
+            print(f"\nSTOPPED before {name}: ${total:.5f} spent, the limit is ${args.stop_at_usd}")
+            break
         with open_agent(model, settings, caller) as agent:
             r = agent.run(question)
         total += r.usd
@@ -44,6 +68,8 @@ def main() -> None:
         for c in r.tool_calls:
             print(f"  {c['transport']}:{c['name']} {c['raw_args']} -> {c['status']} ({c['seconds']} s)")
         print(r.answer)
+        if "model_error" in r.meta:
+            print("  model_error:", r.meta["model_error"])
         print(f"  stop={r.stop} steps={len(r.steps)} ${r.usd:.5f} {r.seconds:.1f} s", flush=True)
     print(f"\ntotal ${total:.5f}")
 

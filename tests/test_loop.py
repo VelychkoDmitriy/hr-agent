@@ -55,7 +55,8 @@ class Model:
         chars = len(json.dumps(messages, ensure_ascii=False)) + len(json.dumps(tools, ensure_ascii=False))
         tokens_in, tokens_out = int(chars * self.tokens_per_char), 50
         return Reply(reply.content, reply.tool_calls, tokens_in, tokens_out,
-                     self.usd_per_call or BASE.price.usd(tokens_in, tokens_out), reply.finish_reason)
+                     self.usd_per_call or BASE.price.usd(tokens_in, tokens_out), reply.finish_reason,
+                     reasoning_details=reply.reasoning_details)
 
 
 def calls(*args, name="lookup"):
@@ -112,6 +113,15 @@ def test_trace_says_what_ran():
     assert r.meta["tools"] == {"lookup": {"version": "v1", "transport": "local"}}
     assert r.meta["limits"] == BASE.limits.model_dump()
     json.dumps(r.to_dict())
+
+
+def test_reasoning_goes_back_with_the_tool_calls():
+    first = calls({"q": "leave"})
+    first.reasoning_details = [{"type": "reasoning.encrypted", "data": "abc"}]
+    model = Model(first, calls({"q": "other"}), Reply("ok"))
+    make(model).run("question")
+    sent = [m for m in model.calls[-1]["messages"] if m["role"] == "assistant"]
+    assert sent[0]["reasoning_details"] == first.reasoning_details and "reasoning_details" not in sent[1]
 
 
 def test_user_text_has_only_the_users_words():

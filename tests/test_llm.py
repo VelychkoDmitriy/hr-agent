@@ -100,6 +100,21 @@ def test_no_usage_means_no_answer():
         Api(response(usage=False)).ask()
 
 
+@pytest.mark.parametrize("reasoning,sent", [(False, {"enabled": False}), (True, None)])
+def test_reasoning_setting(reasoning, sent):
+    api = Api(response())
+    settings = SETTINGS.model_copy(update={"reasoning": reasoning})
+    OpenRouterModel(settings, client=api, clock=lambda: 0).chat([], [], "none", 100, 10)
+    assert api.requests[0]["extra_body"].get("reasoning") == sent
+
+
+def test_reasoning_details_are_kept():
+    answer = response()
+    answer.choices[0].message.reasoning_details = [{"type": "reasoning.text", "text": "t"}]
+    assert Api(answer).ask().reasoning_details == [{"type": "reasoning.text", "text": "t"}]
+    assert Api(response()).ask().reasoning_details is None
+
+
 def test_tools_are_sent_with_the_choice():
     api = Api(response())
     api.ask(tools=[{"type": "function"}])

@@ -69,7 +69,9 @@ class _Request:
         self.messages = [{"role": "system", "content": agent.system}, *history, {"role": "user", "content": question}]
         self.ratio = TOKENS_PER_CHAR
         self.result = AgentResult("", "", "", "", meta={
-            "question": question, "model": agent.settings.model, "system_prompt": agent.settings.system_prompt,
+            "question": question, "model": agent.settings.model,
+            "reasoning": agent.settings.reasoning, "temperature": agent.settings.temperature,
+            "system_prompt": agent.settings.system_prompt,
             "tools": {t.name: {"version": t.version, "transport": t.transport} for t in agent.tools.values()},
             "session": agent.session, "limits": self.limits.model_dump()})
 
@@ -155,7 +157,8 @@ class _Request:
         limits, stop = self.limits, None
         self.messages.append({"role": "assistant", "content": reply.content or None, "tool_calls": [
             {"id": c.id, "type": "function", "function": {"name": c.name, "arguments": c.arguments}}
-            for c in reply.tool_calls]})
+            for c in reply.tool_calls],
+            **({"reasoning_details": reply.reasoning_details} if reply.reasoning_details else {})})
         for n, call in enumerate(reply.tool_calls):
             if stop is None and len(self._executed()) >= limits.max_tool_calls:
                 stop = "max_tool_calls"

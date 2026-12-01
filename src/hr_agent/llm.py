@@ -28,6 +28,7 @@ class Reply:
     usd: float = 0.0
     finish_reason: str = "stop"
     attempts: list[dict] = field(default_factory=list)       # failed attempts and the pauses after them
+    reasoning_details: list | None = None                    # goes back to the model unchanged with its tool calls
 
 
 class ModelError(Exception):
@@ -63,8 +64,11 @@ class OpenRouterModel:
         deadline, attempts = self.clock() + timeout_s, []
         kwargs = dict(model=self.settings.model, messages=messages, temperature=self.settings.temperature,
                       max_tokens=max_tokens,
-                      # without this the model may spend the whole max_tokens on hidden reasoning (seen in block 2)
-                      extra_body={"reasoning": {"enabled": False}, "usage": {"include": True}})
+                      extra_body={"usage": {"include": True}})
+        if not self.settings.reasoning:
+            # otherwise the model may spend the whole max_tokens on hidden reasoning (seen in block 2); Sonnet 5.5
+            # refuses this option and needs reasoning: true with a larger max_tokens
+            kwargs["extra_body"]["reasoning"] = {"enabled": False}
         if tools:              # sent on the final call too: some providers refuse tool messages without the tool list
             kwargs.update(tools=tools, tool_choice=tool_choice)
         for n in range(1, MAX_ATTEMPTS + 1):
@@ -95,4 +99,5 @@ class OpenRouterModel:
         ours = self.settings.price.usd(usage.prompt_tokens, usage.completion_tokens)
         reported = getattr(usage, "cost", None)        # OpenRouter's own figure; the budget uses the larger one
         return Reply(choice.message.content or "", calls, usage.prompt_tokens, usage.completion_tokens,
-                     max(ours, float(reported or 0)), choice.finish_reason or "", attempts)
+                     max(ours, float(reported or 0)), choice.finish_reason or "", attempts,
+                     getattr(choice.message, "reasoning_details", None))
