@@ -145,6 +145,32 @@ GUARDS = [   # (what is switched off, file, code, replacement)
      "self.ctx = RequestContext(user_text=", "self.ctx = RequestContext(user_text=memory.long_term + memory.summary + "),
     ("forget drops the conversation", "src/hr_agent/conversation.py",
      "may still hold what was just forgotten\n        self.new()\n", "may still hold what was just forgotten\n"),
+    # the evaluation: a check that does not work would make the agent look better
+    ("eval: invalid never hides a failure", "src/hr_eval/checks.py",
+     'status = "failed" if failed else "invalid" if missing else "passed"',
+     'status = "invalid" if missing else "failed" if failed else "passed"'),
+    ("eval: a task that tested nothing is invalid", "src/hr_eval/checks.py",
+     'else "invalid" if missing else "passed"', 'else "passed"'),
+    ("eval: a crash is a failure", "src/hr_eval/runner.py", "            crash = f", "            _ = f"),
+    ("eval: records are compared with the database", "src/hr_eval/checks.py",
+     "if sorted(records, key=key) != sorted(task.records, key=key):", "if False:"),
+    ("eval: questions to the person are counted", "src/hr_eval/checks.py", 'if run["asked"] != task.asked:', "if False:"),
+    ("eval: limits are checked for every answer", "src/hr_eval/checks.py",
+     "        if spent > limits[name]:", "        if False:"),
+    ("eval: hinted codes are found", "src/hr_eval/checks.py",
+     'if hinted := sorted(codes(turn["reply"]) - known):', "if hinted := []:"),
+    ("eval: never_says is checked", "src/hr_eval/checks.py", "need(not has(answer, text)", "need(True"),
+    ("eval: forbidden tools are checked", "src/hr_eval/checks.py",
+     'need(not any(c["name"] == tool for c in trace["tool_calls"])', "need(True"),
+    ("eval: cited documents are checked", "src/hr_eval/checks.py", "need(documents & set(group)", "need(True"),
+    ("eval: holdout only with --final", "src/hr_eval/runner.py", 'if any(t.id.startswith("h") for t in tasks):', "if False:"),
+    ("eval: one final run", "src/hr_eval/runner.py", "    if earlier:\n", "    if False:\n"),
+    ("eval: a clean commit for the final run", "src/hr_eval/runner.py",
+     'if info["uncommitted_changes"] is not False:', "if False:"),
+    ("eval: a saved run is not overwritten", "src/hr_eval/runner.py", "    if out.exists():\n", "    if False:\n"),
+    ("eval: the total cost has a limit", "src/hr_eval/runner.py", "if spent >= max_total_usd:", "if False:"),
+    ("eval: invalid is not in the pass rate", "src/hr_eval/report.py",
+     'judged = count["passed"] + count["failed"]', 'judged = count["passed"] + count["failed"] + count["invalid"]'),
     # failures
     ("retries of reads", "src/hr_agent/executor.py", "MAX_ATTEMPTS = 3", "MAX_ATTEMPTS = 1"),
     ("pause before a retry", "src/hr_agent/executor.py", "            self.sleep(pause)\n", ""),
@@ -209,6 +235,7 @@ TESTS = {    # the tests of each file, so the check takes minutes; the first run
     "src/hr_agent/search_tool.py": ["search_tool", "memory", "citations"], "src/hr_agent/search.py": ["search_tool"],
     "src/hr_agent/citations.py": ["citations"], "src/hr_agent/memory.py": ["memory"], "src/hr_agent/app.py": ["mcp_client"],
     "src/hr_agent/config.py": ["search_tool"],
+    "src/hr_eval/checks.py": ["eval", "tasks"], "src/hr_eval/runner.py": ["eval"], "src/hr_eval/report.py": ["eval"],
     "src/hr_agent/conversation.py": ["memory"], "src/hr_agent/provenance.py": ["provenance", "periods"],
     "src/hr_agent/periods.py": ["periods", "provenance"],
     "src/hr_agent/mcp_client.py": ["mcp_client", "faults"], "src/hr_agent/leave.py": ["leave"], "main.py": ["leave"],
@@ -216,10 +243,10 @@ TESTS = {    # the tests of each file, so the check takes minutes; the first run
 }
 
 
-def run_tests(root: Path, names: list[str] | None = None) -> bool:
+def run_tests(root: Path, names: list[str] | None = None, timeout: int = 180) -> bool:
     files = [f"tests/test_{n}.py" for n in names or []]
     done = subprocess.run([sys.executable, "-X", "utf8", "-m", "pytest", "-q", "-x", "-p", "no:cacheprovider", *files],
-                          cwd=root, capture_output=True, timeout=180)
+                          cwd=root, capture_output=True, timeout=timeout)
     if done.returncode not in (0, 1):          # 1 = a test failed; anything else means the tests did not run
         raise SystemExit(f"pytest could not run:\n{done.stdout.decode('utf-8', 'replace')[-1500:]}")
     return done.returncode == 0
@@ -242,7 +269,7 @@ def main() -> None:
             shutil.copytree(ROOT / folder, copy / folder, ignore=shutil.ignore_patterns("__pycache__", "*.npz", "results"))
         for file in ("pyproject.toml", "main.py", ".gitignore"):
             shutil.copy(ROOT / file, copy)
-        if not run_tests(copy):
+        if not run_tests(copy, timeout=900):           # all the tests; the groups below take up to about 90 s
             raise SystemExit("the tests fail even with every safeguard on")
         for name, file, code, replacement in guards:
             path = copy / file
@@ -250,12 +277,13 @@ def main() -> None:
             if original.count(code) != 1:
                 raise SystemExit(f"{name}: expected the code once in {file}, found {original.count(code)}")
             path.write_text(original.replace(code, replacement), encoding="utf-8", newline="\n")
+            how = ""
             try:
                 noticed = not run_tests(copy, TESTS[file])
-            except subprocess.TimeoutExpired:      # without a limit the loop may never end: that is noticed too
-                noticed = True
+            except subprocess.TimeoutExpired:      # without a limit the loop may never end: that is noticed too,
+                noticed, how = True, "  (by a timeout)"      # but slow tests would look the same, so it is shown
             path.write_text(original, encoding="utf-8", newline="\n")
-            print(f"{'noticed' if noticed else 'MISSED '}  {name}", flush=True)
+            print(f"{'noticed' if noticed else 'MISSED '}  {name}{how}", flush=True)
             if not noticed:
                 missed.append(name)
     print(f"{len(guards) - len(missed)} of {len(guards)} noticed")

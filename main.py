@@ -3,7 +3,10 @@
     python main.py --as E-0005         # chat; /help shows the commands of the memory and the feedback
     python main.py ask "Скільки днів відпустки в мене лишилось?" --as E-0005
     python main.py bad-answers --as E-0005         # answers marked with /bad, as candidates for the task set (JSON lines)
-    python main.py lint                # check the tool descriptions, no model calls
+    python main.py lint                # check the tool descriptions and the tasks, no model calls
+    python main.py eval                # the dev tasks once, with the real model (paid)
+    python main.py eval --help         # other models, some of the tasks, more runs, the final run
+    python main.py report evals/results/<run>      # count the numbers of a saved run again, no model calls
 
 --as is the signed-in user (or HR_CALLER_ID). It stands for a login: the chat cannot change it. E-0003 manages the
 development department, E-0006 manages sales, the others are ordinary employees.
@@ -22,13 +25,16 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from hr_agent.app import open_agent  # noqa: E402
+from hr_agent.app import open_agent, run_info  # noqa: E402
 from hr_agent.citations import cited  # noqa: E402
 from hr_agent.config import load_settings  # noqa: E402
 from hr_agent.conversation import Conversation, Output  # noqa: E402
 from hr_agent.mcp_client import McpStartError, caller_from_environment  # noqa: E402
 from hr_agent.memory import MemoryStore  # noqa: E402
 from hr_agent.search_tool import warm_up  # noqa: E402
+from hr_eval.report import write_report  # noqa: E402
+from hr_eval.runner import check_allowed  # noqa: E402
+from hr_eval.tasks import NAMES, load_tasks  # noqa: E402
 
 
 def confirm_in_console(tool: str, preview: dict) -> bool:
@@ -84,6 +90,34 @@ def chat(caller: str) -> None:
                 return
 
 
+def evaluate(args) -> None:
+    from hr_agent.llm import OpenRouterModel
+    from hr_eval.runner import RESULTS, run_all
+    settings = load_settings()
+    if args.model:
+        if args.model not in settings.prices:
+            raise ValueError(f"no price for {args.model} in config/agent.yaml")
+        settings = settings.model_copy(update={"model": args.model})
+    tasks = load_tasks("dev") + (load_tasks("holdout") if args.final else [])
+    if args.tasks:
+        if args.final:
+            raise ValueError("the final run has all the tasks")
+        if unknown := sorted(set(args.tasks) - {t.id for t in tasks}):
+            raise ValueError(f"unknown dev tasks: {unknown}")
+        tasks = [t for t in tasks if t.id in args.tasks]
+    runs = args.runs or (3 if args.final else 1)
+    kind = "final" if args.final else "dev"
+    out = Path(args.out).resolve() if args.out else RESULTS / f"{kind}_{datetime.now():%Y-%m-%d_%H%M%S}"
+    check_allowed(tasks, runs, out, args.final, run_info())      # before the key and the search models
+    OpenRouterModel(settings)                                    # fails fast without a key
+    print(f"{len(tasks)} tasks x {runs}, {settings.model}, at most about ${args.max_usd}: {out}")
+    print("Loading the search index and models...", flush=True)
+    warm_up()
+    summary = run_all(tasks, runs, out, settings, OpenRouterModel, args.final, args.max_usd)
+    print(f"\n{summary['all']}  ${summary['usd']}  {out / 'summary.md'}")
+    sys.exit(0 if summary["complete"] else 1)
+
+
 def main() -> None:
     for stream in (sys.stdout, sys.stderr):
         stream.reconfigure(encoding="utf-8")
@@ -95,6 +129,15 @@ def main() -> None:
         if name == "ask":
             command.add_argument("question")
     commands.add_parser("lint")
+    command = commands.add_parser("eval", description="Run the tasks with the real model. It costs money.")
+    command.add_argument("--tasks", nargs="+", metavar="ID", help="only these dev tasks, for example d01 d24")
+    command.add_argument("--runs", type=int, choices=range(1, 11), metavar="N", help="1 by default, 3 for --final")
+    command.add_argument("--model", help="another model from config/agent.yaml")
+    command.add_argument("--out", help="a new folder inside evals/results")
+    command.add_argument("--max-usd", type=float, default=1.0, help="no new task starts after this much (default 1)")
+    command.add_argument("--final", action="store_true",
+                         help="dev and holdout x 3, only once: needs HR_HOLDOUT_DOCS=1 and a clean commit")
+    commands.add_parser("report").add_argument("folder")
     argv = sys.argv[1:]
     if not argv or argv[0].startswith("--as"):
         argv = ["chat", *argv]
@@ -106,6 +149,10 @@ def main() -> None:
             with open_conversation(caller_from_environment(args.caller)) as conversation:
                 result = conversation.ask(args.question)
                 show(Output(result.answer, result))
+        elif args.command == "eval":
+            evaluate(args)
+        elif args.command == "report":
+            print(write_report(Path(args.folder))["all"])
         elif args.command == "bad-answers":
             store = MemoryStore(ROOT / "runtime" / "memory.db", load_settings().memory)
             for r in store.records(caller_from_environment(args.caller)):
@@ -115,6 +162,7 @@ def main() -> None:
         else:
             with open_agent(None, load_settings(), "E-0003") as agent:       # open_agent stops on a lint problem
                 print("tool descriptions: ok:", ", ".join(agent.tools))
+            print("tasks: ok:", {name: len(load_tasks(name)) for name in NAMES})
     except (McpStartError, ValueError) as e:
         sys.exit(f"error: {e}")
 
