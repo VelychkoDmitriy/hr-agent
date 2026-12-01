@@ -1,0 +1,395 @@
+{
+ "year": 2026,
+ "managers": {
+  "E-0003": "Розробка",
+  "E-0006": "Продажі"
+ },
+ "employees": [
+  {
+   "employee_id": "E-0001",
+   "position_code": "SAL-01",
+   "department": "Продажі",
+   "position": "Sales Manager",
+   "grade": "G2",
+   "hire_date": "2017-02-02",
+   "base_leave_days": 26,
+   "used_leave_days": 14
+  },
+  {
+   "employee_id": "E-0002",
+   "position_code": "ADM-01",
+   "department": "Адміністрація",
+   "position": "Office Manager",
+   "grade": "G1",
+   "hire_date": "2018-03-03",
+   "base_leave_days": 26,
+   "used_leave_days": 14
+  },
+  {
+   "employee_id": "E-0003",
+   "position_code": "ENG-04",
+   "department": "Розробка",
+   "position": "Tech Lead",
+   "grade": "G4",
+   "hire_date": "2019-04-04",
+   "base_leave_days": 28,
+   "used_leave_days": 7
+  },
+  {
+   "employee_id": "E-0004",
+   "position_code": "HR-02",
+   "department": "HR",
+   "position": "Recruiter",
+   "grade": "G2",
+   "hire_date": "2020-05-05",
+   "base_leave_days": 26,
+   "used_leave_days": 0
+  },
+  {
+   "employee_id": "E-0005",
+   "position_code": "ENG-02",
+   "department": "Розробка",
+   "position": "Middle Developer",
+   "grade": "G2",
+   "hire_date": "2021-06-06",
+   "base_leave_days": 26,
+   "used_leave_days": 14
+  },
+  {
+   "employee_id": "E-0006",
+   "position_code": "SAL-02",
+   "department": "Продажі",
+   "position": "Head of Sales",
+   "grade": "G4",
+   "hire_date": "2022-07-07",
+   "base_leave_days": 28,
+   "used_leave_days": 7
+  },
+  {
+   "employee_id": "E-0007",
+   "position_code": "WH-01",
+   "department": "Склад",
+   "position": "Warehouse Operator",
+   "grade": "G1",
+   "hire_date": "2023-08-08",
+   "base_leave_days": 26,
+   "used_leave_days": 14
+  },
+  {
+   "employee_id": "E-0008",
+   "position_code": "QA-01",
+   "department": "Тестування",
+   "position": "QA Engineer",
+   "grade": "G2",
+   "hire_date": "2024-09-09",
+   "base_leave_days": 26,
+   "used_leave_days": 0
+  },
+  {
+   "employee_id": "E-0009",
+   "position_code": "FIN-01",
+   "department": "Фінанси",
+   "position": "Accountant",
+   "grade": "G2",
+   "hire_date": "2025-10-10",
+   "base_leave_days": 26,
+   "used_leave_days": 7
+  },
+  {
+   "employee_id": "E-0010",
+   "position_code": "ENG-03",
+   "department": "Розробка",
+   "position": "Senior Developer",
+   "grade": "G3",
+   "hire_date": "2016-11-11",
+   "base_leave_days": 28,
+   "used_leave_days": 14
+  },
+  {
+   "employee_id": "E-0011",
+   "position_code": "HR-01",
+   "department": "HR",
+   "position": "HR Generalist",
+   "grade": "G2",
+   "hire_date": "2017-12-12",
+   "base_leave_days": 26,
+   "used_leave_days": 14
+  },
+  {
+   "employee_id": "E-0012",
+   "position_code": "ENG-01",
+   "department": "Розробка",
+   "position": "Junior Developer",
+   "grade": "G1",
+   "hire_date": "2018-01-13",
+   "base_leave_days": 26,
+   "used_leave_days": 0
+  },
+  {
+   "employee_id": "E-0013",
+   "position_code": "SAL-01",
+   "department": "Продажі",
+   "position": "Sales Manager",
+   "grade": "G2",
+   "hire_date": "2019-02-14",
+   "base_leave_days": 26,
+   "used_leave_days": 14
+  },
+  {
+   "employee_id": "E-0014",
+   "position_code": "ADM-01",
+   "department": "Адміністрація",
+   "position": "Office Manager",
+   "grade": "G1",
+   "hire_date": "2020-03-15",
+   "base_leave_days": 26,
+   "used_leave_days": 14
+  },
+  {
+   "employee_id": "E-0015",
+   "position_code": "ENG-04",
+   "department": "Розробка",
+   "position": "Tech Lead",
+   "grade": "G4",
+   "hire_date": "2021-04-16",
+   "base_leave_days": 28,
+   "used_leave_days": 7
+  },
+  {
+   "employee_id": "E-0016",
+   "position_code": "HR-02",
+   "department": "HR",
+   "position": "Recruiter",
+   "grade": "G2",
+   "hire_date": "2022-05-17",
+   "base_leave_days": 26,
+   "used_leave_days": 0
+  },
+  {
+   "employee_id": "E-0017",
+   "position_code": "ENG-02",
+   "department": "Розробка",
+   "position": "Middle Developer",
+   "grade": "G2",
+   "hire_date": "2023-06-18",
+   "base_leave_days": 26,
+   "used_leave_days": 0
+  },
+  {
+   "employee_id": "E-0018",
+   "position_code": "SAL-02",
+   "department": "Продажі",
+   "position": "Head of Sales",
+   "grade": "G4",
+   "hire_date": "2024-07-19",
+   "base_leave_days": 28,
+   "used_leave_days": 7
+  },
+  {
+   "employee_id": "E-0019",
+   "position_code": "WH-01",
+   "department": "Склад",
+   "position": "Warehouse Operator",
+   "grade": "G1",
+   "hire_date": "2025-08-20",
+   "base_leave_days": 26,
+   "used_leave_days": 14
+  },
+  {
+   "employee_id": "E-0020",
+   "position_code": "QA-01",
+   "department": "Тестування",
+   "position": "QA Engineer",
+   "grade": "G2",
+   "hire_date": "2016-09-21",
+   "base_leave_days": 26,
+   "used_leave_days": 0
+  },
+  {
+   "employee_id": "E-0021",
+   "position_code": "FIN-01",
+   "department": "Фінанси",
+   "position": "Accountant",
+   "grade": "G2",
+   "hire_date": "2017-10-22",
+   "base_leave_days": 26,
+   "used_leave_days": 7
+  },
+  {
+   "employee_id": "E-0022",
+   "position_code": "ENG-03",
+   "department": "Розробка",
+   "position": "Senior Developer",
+   "grade": "G3",
+   "hire_date": "2018-11-23",
+   "base_leave_days": 28,
+   "used_leave_days": 14
+  },
+  {
+   "employee_id": "E-0023",
+   "position_code": "HR-01",
+   "department": "HR",
+   "position": "HR Generalist",
+   "grade": "G2",
+   "hire_date": "2019-12-24",
+   "base_leave_days": 26,
+   "used_leave_days": 14
+  },
+  {
+   "employee_id": "E-0024",
+   "position_code": "ENG-01",
+   "department": "Розробка",
+   "position": "Junior Developer",
+   "grade": "G1",
+   "hire_date": "2020-01-25",
+   "base_leave_days": 26,
+   "used_leave_days": 0
+  }
+ ],
+ "leaves": [
+  {
+   "employee_id": "E-0001",
+   "month": "2026-03",
+   "days": 14,
+   "status": "approved"
+  },
+  {
+   "employee_id": "E-0002",
+   "month": "2026-05",
+   "days": 14,
+   "status": "approved"
+  },
+  {
+   "employee_id": "E-0003",
+   "month": "2026-06",
+   "days": 7,
+   "status": "approved"
+  },
+  {
+   "employee_id": "E-0004",
+   "month": "2026-07",
+   "days": 14,
+   "status": "pending"
+  },
+  {
+   "employee_id": "E-0005",
+   "month": "2026-08",
+   "days": 14,
+   "status": "approved"
+  },
+  {
+   "employee_id": "E-0006",
+   "month": "2026-09",
+   "days": 7,
+   "status": "approved"
+  },
+  {
+   "employee_id": "E-0007",
+   "month": "2026-10",
+   "days": 14,
+   "status": "approved"
+  },
+  {
+   "employee_id": "E-0008",
+   "month": "2026-12",
+   "days": 14,
+   "status": "pending"
+  },
+  {
+   "employee_id": "E-0009",
+   "month": "2026-01",
+   "days": 7,
+   "status": "approved"
+  },
+  {
+   "employee_id": "E-0010",
+   "month": "2026-03",
+   "days": 14,
+   "status": "approved"
+  },
+  {
+   "employee_id": "E-0011",
+   "month": "2026-05",
+   "days": 14,
+   "status": "approved"
+  },
+  {
+   "employee_id": "E-0012",
+   "month": "2026-06",
+   "days": 7,
+   "status": "pending"
+  },
+  {
+   "employee_id": "E-0013",
+   "month": "2026-07",
+   "days": 14,
+   "status": "approved"
+  },
+  {
+   "employee_id": "E-0014",
+   "month": "2026-08",
+   "days": 14,
+   "status": "approved"
+  },
+  {
+   "employee_id": "E-0015",
+   "month": "2026-09",
+   "days": 7,
+   "status": "approved"
+  },
+  {
+   "employee_id": "E-0016",
+   "month": "2026-10",
+   "days": 14,
+   "status": "pending"
+  },
+  {
+   "employee_id": "E-0017",
+   "month": "2026-12",
+   "days": 14,
+   "status": "approved"
+  },
+  {
+   "employee_id": "E-0018",
+   "month": "2026-01",
+   "days": 7,
+   "status": "approved"
+  },
+  {
+   "employee_id": "E-0019",
+   "month": "2026-03",
+   "days": 14,
+   "status": "approved"
+  },
+  {
+   "employee_id": "E-0020",
+   "month": "2026-05",
+   "days": 14,
+   "status": "pending"
+  },
+  {
+   "employee_id": "E-0021",
+   "month": "2026-06",
+   "days": 7,
+   "status": "approved"
+  },
+  {
+   "employee_id": "E-0022",
+   "month": "2026-07",
+   "days": 14,
+   "status": "approved"
+  },
+  {
+   "employee_id": "E-0023",
+   "month": "2026-08",
+   "days": 14,
+   "status": "approved"
+  },
+  {
+   "employee_id": "E-0024",
+   "month": "2026-09",
+   "days": 7,
+   "status": "pending"
+  }
+ ]
+}

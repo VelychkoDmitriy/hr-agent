@@ -1,0 +1,10 @@
+[project]
+name = "hr-agent"
+version = "0.1.0"
+description = "HR agent: tools with limits, an MCP server, agentic RAG, memory and user feedback"
+# the course asks for Python 3.10+; the pinned numpy needs 3.12
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "scripts"]
+testpaths = ["tests"]
