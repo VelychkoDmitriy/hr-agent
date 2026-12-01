@@ -1,4 +1,7 @@
 """The OpenRouter client: backoff on real API errors, the deadline, the cost. The API is faked, nothing is sent."""
+import socket
+import threading
+import time
 from types import SimpleNamespace
 
 import httpx
@@ -133,3 +136,68 @@ def test_a_model_without_a_price_does_not_start(tmp_path):
 def test_unknown_setting_is_refused():
     with pytest.raises(ValueError):
         Settings.model_validate({**SETTINGS.model_dump(), "max_step": 3})
+
+
+# ---------------------------------------------------------------- the review of stage 5 (F4)
+
+@pytest.fixture
+def trickling_server():
+    """A local HTTP server that sends one byte every 0.2 s: every read is in time, the whole answer is not."""
+    server = socket.create_server(("127.0.0.1", 0))
+
+    def serve():
+        while True:
+            try:
+                connection, _ = server.accept()
+            except OSError:
+                return
+            connection.recv(65536)
+            body = (b'{"id":"x","object":"chat.completion","created":1,"model":"m","choices":[{"index":0,'
+                    b'"finish_reason":"stop","message":{"role":"assistant","content":"late"}}],'
+                    b'"usage":{"prompt_tokens":1,"completion_tokens":1,"total_tokens":2}}')
+            try:
+                connection.sendall(b"HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: %d\r\n\r\n"
+                                   % (len(body) + 20))
+                for _ in range(20):
+                    connection.sendall(b" ")
+                    time.sleep(0.2)
+                connection.sendall(body)
+            except OSError:
+                pass
+            connection.close()
+
+    threading.Thread(target=serve, daemon=True).start()
+    yield f"http://127.0.0.1:{server.getsockname()[1]}/v1"
+    server.close()
+
+
+def test_the_deadline_is_for_the_whole_answer(trickling_server):
+    client = openai.OpenAI(api_key="not-a-key", base_url=trickling_server, max_retries=0)
+    model, started = OpenRouterModel(SETTINGS, client=client), time.monotonic()
+    with pytest.raises(ModelError) as e:
+        model.chat([{"role": "user", "content": "hi"}], [], "none", 10, 1.0)
+    assert time.monotonic() - started < 2
+    assert e.value.attempts == [{"attempt": 1, "error": "deadline", "pause_s": 0, "maybe_billed": True}]
+
+
+@pytest.mark.parametrize("error, billed", [(TIMEOUT, True), (LOST, True), (UNAVAILABLE, True), (RATE_LIMIT, False)])
+def test_attempts_that_may_be_billed_are_marked(error, billed):
+    assert Api(error, response()).ask().attempts[0].get("maybe_billed", False) is billed
+
+
+@pytest.mark.parametrize("answer", [response(usage=False), SimpleNamespace(choices=[], usage=None)])
+def test_an_unusable_answer_may_be_billed(answer):
+    with pytest.raises(ModelError) as e:
+        Api(answer).ask()
+    assert e.value.attempts[-1]["maybe_billed"]
+
+
+def test_our_own_mistake_is_not_billed():
+    with pytest.raises(ModelError) as e:
+        Api(BAD_REQUEST).ask()
+    assert not e.value.attempts[0].get("maybe_billed")
+
+
+def test_an_error_of_the_client_thread_is_not_lost():
+    with pytest.raises(KeyError):
+        Api(KeyError("bug")).ask()

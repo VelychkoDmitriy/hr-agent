@@ -1,6 +1,8 @@
 """The chat model with tool calling, through OpenRouter. The loop needs only `chat`, so tests use a scripted model."""
 import os
+import queue
 import random
+import threading
 import time
 from dataclasses import dataclass, field
 from typing import Protocol
@@ -10,6 +12,9 @@ from .config import ROOT, Settings
 BASE_URL = "https://openrouter.ai/api/v1"
 MAX_ATTEMPTS = 3
 PAUSES = (1.0, 2.0)            # seconds before attempts 2 and 3, plus up to 25% of jitter
+# the request may have reached the model, so its cost is unknown; loop.py keeps that much of the dollar budget free
+MAYBE_BILLED = {"APITimeoutError", "APIConnectionError", "InternalServerError", "deadline", "empty response",
+                "no usage in the response"}
 
 
 @dataclass
@@ -37,6 +42,15 @@ class ModelError(Exception):
     def __init__(self, message: str, attempts: list[dict]):
         super().__init__(message)
         self.attempts = attempts
+
+
+class _Deadline(Exception):
+    pass
+
+
+def _attempt(n: int, error: str, pause: float = 0) -> dict:
+    return {"attempt": n, "error": error, "pause_s": round(pause, 2),
+            **({"maybe_billed": True} if error in MAYBE_BILLED else {})}
 
 
 class ChatModel(Protocol):
@@ -73,27 +87,51 @@ class OpenRouterModel:
             kwargs.update(tools=tools, tool_choice=tool_choice)
         for n in range(1, MAX_ATTEMPTS + 1):
             try:
-                response = self.client.chat.completions.create(**kwargs, timeout=max(deadline - self.clock(), 0.1))
-                return self._reply(response, attempts)
+                return self._reply(self._create(kwargs, max(deadline - self.clock(), 0.1)), attempts, n)
+            except _Deadline:
+                attempts.append(_attempt(n, "deadline"))
+                raise ModelError("deadline", attempts) from None
             except (openai.APITimeoutError, openai.APIConnectionError, openai.RateLimitError,
                     openai.InternalServerError) as e:
                 error = type(e).__name__
             except openai.APIError as e:               # a bad request or a bad key: waiting does not help
-                attempts.append({"attempt": n, "error": type(e).__name__, "pause_s": 0})
+                attempts.append(_attempt(n, type(e).__name__))
                 raise ModelError(type(e).__name__, attempts) from e
             pause = PAUSES[n - 1] * (1 + random.random() / 4) if n < MAX_ATTEMPTS else 0
             if n == MAX_ATTEMPTS or self.clock() + pause >= deadline:
-                attempts.append({"attempt": n, "error": error, "pause_s": 0})
+                attempts.append(_attempt(n, error))
                 raise ModelError(error, attempts)
-            attempts.append({"attempt": n, "error": error, "pause_s": round(pause, 2)})
+            attempts.append(_attempt(n, error, pause))
             self.sleep(pause)
         raise AssertionError("unreachable")
 
-    def _reply(self, response, attempts: list[dict]) -> Reply:
+    def _create(self, kwargs: dict, timeout_s: float):
+        """The whole answer within timeout_s. The client's own timeout is for one read, so an answer that comes bit by
+        bit would pass it. Python cannot stop a thread: the abandoned call may still be billed."""
+        box: queue.Queue = queue.Queue(maxsize=1)
+
+        def call():
+            try:
+                box.put((True, self.client.chat.completions.create(**kwargs, timeout=timeout_s)))
+            except Exception as e:
+                box.put((False, e))
+
+        threading.Thread(target=call, daemon=True).start()
+        try:
+            ok, value = box.get(timeout=timeout_s + 0.25)     # a little later, so that the client's own error comes first
+        except queue.Empty:
+            raise _Deadline from None
+        if ok:
+            return value
+        raise value
+
+    def _reply(self, response, attempts: list[dict], n: int) -> Reply:
         if not response.choices:
+            attempts.append(_attempt(n, "empty response"))
             raise ModelError("empty response", attempts)
         choice, usage = response.choices[0], response.usage
         if usage is None:      # without usage the budget cannot be checked, so the request must not go on
+            attempts.append(_attempt(n, "no usage in the response"))
             raise ModelError("no usage in the response", attempts)
         calls = [ToolCall(c.id, c.function.name, c.function.arguments or "") for c in (choice.message.tool_calls or [])]
         ours = self.settings.price.usd(usage.prompt_tokens, usage.completion_tokens)

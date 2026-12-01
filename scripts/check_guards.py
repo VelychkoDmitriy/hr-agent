@@ -147,6 +147,13 @@ GUARDS = [   # (what is switched off, file, code, replacement)
     ("no pause past the deadline", "src/hr_agent/executor.py",
      "if self.clock() + pause >= self._deadline", "if False"),
     ("MCP restart after a crash", "src/hr_agent/mcp_client.py", "if not self._connection.alive", "if False"),
+    ("MCP restart after a hang", "src/hr_agent/mcp_client.py",
+     "            connection.broken = True                           # the next call starts the server again\n            if",
+     "            if"),
+    ("the deadline of the whole answer", "src/hr_agent/llm.py", "box.get(timeout=timeout_s + 0.25)", "box.get()"),
+    ("unknown cost stays in the dollar budget", "src/hr_agent/loop.py",
+     "r.usd + r.unconfirmed_usd + self.price", "r.usd + self.price"),
+    ("failed attempts may be billed", "src/hr_agent/llm.py", "if error in MAYBE_BILLED", "if False"),
     ("the same tools after a restart", "src/hr_agent/mcp_client.py",
      "if _offer(listed) != self._offer or connection.instructions != self.instructions", "if False"),
     # the action

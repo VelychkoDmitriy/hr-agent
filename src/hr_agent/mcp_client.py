@@ -108,8 +108,8 @@ class _Connection:
 class HrDataClient:
     """with HrDataClient(params, version) as hr: tools = hr.tools
 
-    `server` is StdioServerParameters, or an in-memory MCPServer in tests. If the server process dies, the next call
-    starts it again. The executor makes that call: it retries read-only tools with backoff.
+    `server` is StdioServerParameters, or an in-memory MCPServer in tests. If the server process dies or does not
+    answer in time, the next call starts a new one. A late answer of the old process goes to its old connection. The executor makes that call: it retries read-only tools with backoff.
     """
 
     def __init__(self, server: Any, expected_version: str, log_path: Path = LOG, timeout_s: float = TIMEOUT_S):
@@ -200,11 +200,12 @@ class HrDataClient:
             result = future.result(self.timeout_s + 1)        # a margin: the SDK's own timeout should come first
         except concurrent.futures.TimeoutError:
             future.cancel()
+            connection.broken = True                           # it may hang: waiting for the same process does not help
             raise ToolError("timeout", f"no response in {self.timeout_s} s") from None
         except (MCPError, concurrent.futures.CancelledError, OSError) as e:
+            connection.broken = True                           # the next call starts the server again
             if "timed out" in str(e).lower():
                 raise ToolError("timeout", f"no response in {self.timeout_s} s") from None
-            connection.broken = True                           # the next call starts the server again
             raise ToolError("unavailable", "the HR data service does not respond", f"{type(e).__name__}: {e}") from e
         if result.is_error:
             raise _tool_error(" ".join(c.text for c in result.content if c.type == "text"))

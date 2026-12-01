@@ -1,5 +1,9 @@
 """Failures: retries with backoff, injected faults, and a server process that really dies."""
 import json
+import os
+import subprocess
+import sys
+import time
 from datetime import date
 
 import pytest
@@ -160,9 +164,10 @@ def test_no_faults_by_default(text):
 
 # ---------------------------------------------------------------- a process that really dies
 
-def crashing(tmp_path, times):
+def crashing(tmp_path, times, mode="die"):
     params = server_params("E-0003", SETTINGS.today)
-    env = {**params.env, "CRASH_COUNTER": str(tmp_path / "crashes"), "CRASH_TIMES": str(times)}
+    env = {**params.env, "CRASH_COUNTER": str(tmp_path / "crashes"), "CRASH_TIMES": str(times), "CRASH_MODE": mode,
+           "CRASH_PIDS": str(tmp_path / "pids")}
     return params.model_copy(update={"args": [str(ROOT / "evals" / "crash_server.py")], "env": env})
 
 
@@ -184,6 +189,44 @@ def test_a_dead_server_is_restarted_and_the_call_succeeds(tmp_path, times):
         assert [a["status"] for a in r.attempts] == ["unavailable"] * times + ["ok"]
         assert hr.restarts == times == crashes(tmp_path)
         assert balance(hr).status == "ok" and hr.restarts == times, "the new process keeps working"
+
+
+def running(pid: int) -> bool:
+    if sys.platform == "win32":
+        return f'"{pid}"' in subprocess.run(["tasklist", "/FO", "CSV", "/NH", "/FI", f"PID eq {pid}"],
+                                            capture_output=True, text=True, errors="replace").stdout
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    return True
+
+
+def wait_until_stopped(tmp_path, count):
+    pids = [int(x) for x in (tmp_path / "pids").read_text().split()]
+    assert len(pids) == count
+    end = time.monotonic() + 15
+    while any(map(running, pids)) and time.monotonic() < end:
+        time.sleep(0.2)
+    assert not any(map(running, pids)), "a hung process must not stay"
+
+
+@pytest.mark.parametrize("times", [1, 2])
+def test_a_hung_server_is_restarted_and_the_call_succeeds(tmp_path, times):
+    """Review, F5: the process was alive, so every retry went to the same hung process."""
+    with HrDataClient(crashing(tmp_path, times, "hang"), SETTINGS.hr_data_tools, tmp_path / "log", timeout_s=1) as hr:
+        r = balance(hr)
+        assert r.status == "ok" and json.loads(r.text)["remaining_days"] == 13
+        assert [a["status"] for a in r.attempts] == ["timeout"] * times + ["ok"]
+        assert balance(hr).status == "ok" and hr.restarts == times, "the new process is kept"
+        wait_until_stopped(tmp_path, times)
+
+
+def test_a_server_that_always_hangs_is_restarted_only_for_the_attempts(tmp_path):
+    with HrDataClient(crashing(tmp_path, 99, "hang"), SETTINGS.hr_data_tools, tmp_path / "log", timeout_s=1) as hr:
+        r = balance(hr)
+        assert r.status == "timeout" and len(r.attempts) == 3 and hr.restarts == 2
+    wait_until_stopped(tmp_path, 3)
 
 
 def test_a_server_that_keeps_dying_is_reported_as_unavailable(tmp_path):

@@ -64,7 +64,8 @@ class AgentResult:
     sources: dict[str, dict] = field(default_factory=dict)
     tokens_in: int = 0
     tokens_out: int = 0
-    usd: float = 0.0
+    usd: float = 0.0                # known cost
+    unconfirmed_usd: float = 0.0    # the most that failed attempts could cost, if they were billed; kept free in max_usd
     seconds: float = 0.0
     summary: str = ""     # of the older part of the conversation, for the next request
     meta: dict = field(default_factory=dict)
@@ -131,7 +132,7 @@ class _Request:
         r = self.result
         if r.tokens_in + r.tokens_out + tokens_in + tokens_out > self.limits.max_tokens:
             return "max_tokens"
-        if r.usd + self.price.usd(tokens_in, tokens_out) > self.limits.max_usd:
+        if r.usd + r.unconfirmed_usd + self.price.usd(tokens_in, tokens_out) > self.limits.max_usd:
             return "max_usd"
         return None
 
@@ -203,7 +204,7 @@ class _Request:
             return ""
         t0 = self.agent.clock()
         try:
-            reply = self.agent.model.chat(messages, [], "none", limits.final_output_tokens, SUMMARY_SECONDS)
+            reply = self.ask_model(messages, [], "none", limits.final_output_tokens, SUMMARY_SECONDS, estimate)
         except ModelError as e:
             self.result.meta["summary_error"] = {"error": str(e), "attempts": e.attempts}
             return ""
@@ -216,11 +217,25 @@ class _Request:
         estimate = self.input_tokens()
         chars = estimate / self.ratio
         t0 = self.agent.clock()
-        reply = self.agent.model.chat(self.messages, self.agent.specs, tool_choice, max_tokens, max(timeout_s, 0.1))
+        reply = self.ask_model(self.messages, self.agent.specs, tool_choice, max_tokens, max(timeout_s, 0.1), estimate)
         if reply.tokens_in:
             self.ratio = reply.tokens_in / chars * SAFETY
         self.add_step(reply, tool_choice, estimate, t0)
         return reply
+
+    def ask_model(self, messages, tools, tool_choice: str, max_tokens: int, timeout_s: float, estimate: int) -> Reply:
+        """Every call of the model. Failed attempts that may be billed are added to `unconfirmed_usd`."""
+        attempts = []
+        try:
+            reply = self.agent.model.chat(messages, tools, tool_choice, max_tokens, timeout_s)
+            attempts = reply.attempts
+            return reply
+        except ModelError as e:
+            attempts = e.attempts
+            raise
+        finally:
+            count = sum(bool(a.get("maybe_billed")) for a in attempts)
+            self.result.unconfirmed_usd += count * self.price.usd(estimate, max_tokens)
 
     def add_step(self, reply: Reply, tool_choice: str, estimate: int, t0: float) -> None:
         r = self.result

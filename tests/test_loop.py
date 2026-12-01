@@ -1,12 +1,13 @@
 """The loop and its limits with a scripted model and a fake clock: no network, no key, no search models."""
 import json
+from dataclasses import replace
 
 import pytest
 from pydantic import BaseModel, ConfigDict, Field
 
 from hr_agent.config import load_settings, load_system_prompt
 from hr_agent.llm import ModelError, Reply, ToolCall
-from hr_agent.loop import CUT, Agent
+from hr_agent.loop import CUT, Agent, Memory
 from hr_agent.tools import Prepared, ToolError, local_tool
 
 REAL = load_settings()
@@ -353,3 +354,45 @@ def test_empty_final_answer_is_replaced_by_code():
 
 def test_system_prompt_file_exists():
     assert "source_id" in load_system_prompt(BASE.system_prompt)
+
+
+# ---------------------------------------------------------------- calls that may be billed although they failed
+
+FAILED = {"attempt": 1, "error": "APITimeoutError", "pause_s": 0, "maybe_billed": True}
+
+
+def test_a_failed_attempt_that_may_be_billed_counts_in_the_dollar_budget():
+    """It is not added to the known cost, but the next calls must still fit into what is left."""
+    class Retried(Model):
+        def chat(self, *args):
+            return replace(super().chat(*args), attempts=[FAILED, FAILED])
+
+    r = make(Retried(calls({"q": "one"}), Reply("done")), max_usd=0.02).run("question")
+    first = r.steps[0]
+    expected = 2 * BASE.price.usd(first["estimated_in"], BASE.limits.max_output_tokens)
+    assert r.stop == "answered" and r.unconfirmed_usd == pytest.approx(
+        expected + 2 * BASE.price.usd(r.steps[1]["estimated_in"], BASE.limits.max_output_tokens))
+    assert r.usd == pytest.approx(sum(s["usd"] for s in r.steps)), "the known cost has no guesses"
+    small = make(Retried(calls({"q": "one"}), Reply("done")), max_usd=expected + 0.0008).run("question")
+    assert small.stop == "max_usd" and make(Model(calls({"q": "one"}), Reply("done")),
+                                            max_usd=expected + 0.0008).run("question").stop == "answered"
+
+
+def test_a_failed_call_and_a_failed_summary_count_too():
+    error = ModelError("APITimeoutError", [FAILED])
+    r = make(Model(error)).run("question")
+    assert r.status == "error" and r.unconfirmed_usd > 0 and r.usd == 0
+
+    class NoSummary(Model):
+        def chat(self, messages, tools, *rest):
+            if not tools:
+                raise error
+            return super().chat(messages, tools, *rest)
+
+    r = make(NoSummary(Reply("done"))).run("question", memory=Memory(to_summarize="old text", fallback="f"))
+    assert r.answer == "done" and r.unconfirmed_usd > 0
+
+
+def test_a_failed_attempt_that_is_not_billed_does_not_count():
+    r = make(Model(ModelError("RateLimitError", [{"attempt": 1, "error": "RateLimitError", "pause_s": 0}]))).run("q")
+    assert r.unconfirmed_usd == 0
