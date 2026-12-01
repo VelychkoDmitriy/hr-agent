@@ -51,6 +51,7 @@ class Agent:
                  clock=time.monotonic):
         self.model, self.tools, self.system, self.settings, self.clock = model, tools, system, settings, clock
         self.specs = [t.spec() for t in tools.values()]
+        self.session: dict = {}          # who is signed in: set by the application, copied to every trace
 
     def run(self, question: str, history: list[dict] | None = None) -> AgentResult:
         return _Request(self, question, history or []).run()
@@ -70,7 +71,7 @@ class _Request:
         self.result = AgentResult("", "", "", "", meta={
             "question": question, "model": agent.settings.model, "system_prompt": agent.settings.system_prompt,
             "tools": {t.name: {"version": t.version, "transport": t.transport} for t in agent.tools.values()},
-            "limits": self.limits.model_dump()})
+            "session": agent.session, "limits": self.limits.model_dump()})
 
     # ---------------------------------------------------------------- spending
 

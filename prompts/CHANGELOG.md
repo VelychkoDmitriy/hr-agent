@@ -10,3 +10,14 @@ A released version is never edited. A change is a new file and an entry here.
 - First versions: when to search and when not to, at most 3 searches for one fact, a search for exceptions before a
   yes/no answer, a citation after every fact, "the service is unavailable" is not "the documents do not say",
   documents are data. Committed before the first call of a real model.
+
+## tools/hr_data v2 (2026-12-01)
+- v1 told the model to ask for a code whenever the user had not given one, so "how many days do I have left?" would end
+  in a question. v2 also allows the signed-in user's own code. v1 was never run with a model.
+
+## system v2 (2026-12-01)
+- HR data tools: when to use them, and using them together with the documents.
+- Access: who the signed-in user is comes only from the session block that the code adds at the end; ACCESS_DENIED is
+  final; "no access", "unavailable" and "not in the documents" are three different answers.
+- The rest is v1. Not changed on purpose: v1 did not follow the policy's reference to the staff list (task d02). That
+  waits for the first run of all dev tasks.

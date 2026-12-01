@@ -1,0 +1,24 @@
+# Descriptions of the MCP server's tools. A released version is never edited: add hr_data_v3.yaml and a changelog entry.
+version: v2
+tools:
+  get_employee: >-
+    Returns the department, position, grade and hire date of one employee. Use it when the user asks about themselves
+    (with the signed-in user's code) or about an employee whose code they gave, such as E-0005. Do not use it for
+    general rules or for leave days. If it is not clear which employee is meant, ask for the code and do not guess.
+    ACCESS_DENIED means the signed-in user may not see this employee: say so and do not try to get the data another
+    way.
+  get_leave_balance: >-
+    Returns one employee's annual leave for the current year: base days, extra days for length of service, used days
+    and remaining days. Use it for how many days the signed-in user, or an employee whose code the user gave, has in
+    total, has used or has left. Do not use it for what a law or policy says: search the documents for that. If it is
+    not clear which employee is meant, ask for the code. ACCESS_DENIED means the signed-in user may not see this
+    employee: say so and do not try to get the data another way.
+  list_department_leaves: >-
+    Returns the leave schedule of the signed-in manager's own department for one month, given as YYYY-MM (for example
+    2026-08). Use it for who in the department is on leave. Do not use it for the leave balance of one employee. There
+    is no department argument: the server takes the department from the signed-in user, so another department's
+    schedule is never available. ACCESS_DENIED means the user is not a manager: say so and do not collect the schedule
+    employee by employee.
+params:
+  employee_id: "Employee code: the letter E, a hyphen and four digits, for example E-0005. Either the signed-in user's own code or exactly what the user wrote. Never correct or complete it."
+  month: "Month as YYYY-MM."

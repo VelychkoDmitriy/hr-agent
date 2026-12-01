@@ -1,7 +1,10 @@
 """Run the agent.
 
-    python main.py ask "Скільки днів відпустки має Senior Developer?"
+    python main.py ask "Скільки днів відпустки в мене лишилось?" --as E-0005
     python main.py lint                # check the tool descriptions, no model calls
+
+--as is the signed-in user (or HR_CALLER_ID). It stands for a login: the chat cannot change it. E-0003 manages the
+development department, E-0006 manages sales, the others are ordinary employees.
 
 Every request is saved to runtime/traces/ (git-ignored).
 """
@@ -14,24 +17,20 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from hr_agent.config import load_settings, load_system_prompt  # noqa: E402
-from hr_agent.search_tool import make_search_tool, warm_up  # noqa: E402
-from hr_agent.tools import lint  # noqa: E402
+from hr_agent.app import open_agent  # noqa: E402
+from hr_agent.config import load_settings  # noqa: E402
+from hr_agent.mcp_client import McpStartError, caller_from_environment  # noqa: E402
+from hr_agent.search_tool import warm_up  # noqa: E402
 
 
-def build_tools(settings) -> dict:
-    tools = [make_search_tool(settings.search_tool)]
-    return {t.name: t for t in tools}
-
-
-def ask(question: str) -> None:
+def ask(question: str, caller: str) -> None:
     from hr_agent.llm import OpenRouterModel
-    from hr_agent.loop import Agent
     settings = load_settings()
     model = OpenRouterModel(settings)             # fails fast without a key, before the search models are loaded
     print("Loading the search index and models...", file=sys.stderr, flush=True)
     warm_up()
-    result = Agent(model, build_tools(settings), load_system_prompt(settings.system_prompt), settings).run(question)
+    with open_agent(model, settings, caller) as agent:
+        result = agent.run(question)
     print(result.answer)
     for source_id, s in result.sources.items():
         if f"[{source_id}]" in result.answer:
@@ -49,15 +48,19 @@ def main() -> None:
         stream.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("ask").add_argument("question")
+    ask_parser = commands.add_parser("ask")
+    ask_parser.add_argument("question")
+    ask_parser.add_argument("--as", dest="caller", help="the signed-in user, for example E-0003")
     commands.add_parser("lint")
     args = parser.parse_args()
-    if args.command == "ask":
-        ask(args.question)
-    else:
-        found = lint(build_tools(load_settings()))
-        print("\n".join(found) or "tool descriptions: ok")
-        sys.exit(bool(found))
+    try:
+        if args.command == "ask":
+            ask(args.question, caller_from_environment(args.caller))
+        else:
+            with open_agent(None, load_settings(), "E-0003") as agent:       # open_agent stops on a lint problem
+                print("tool descriptions: ok:", ", ".join(agent.tools))
+    except (McpStartError, ValueError) as e:
+        sys.exit(f"error: {e}")
 
 
 if __name__ == "__main__":
