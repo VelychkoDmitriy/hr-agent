@@ -1,0 +1,99 @@
+{
+ "answer": "Код працівника має бути у форматі E-0000 (літера E, дефіс і чотири цифри). Ви написали «E-5» — уточніть, будь ласка, повний код, і я перевірю залишок відпустки.",
+ "stop": "answered",
+ "status": "complete",
+ "answered_by": "model",
+ "steps": [
+  {
+   "tool_choice": "auto",
+   "content": "\n\n",
+   "finish_reason": "tool_calls",
+   "tool_calls": [
+    {
+     "id": "call_4749455affee4fd9864be77366c61dd5",
+     "name": "get_leave_balance",
+     "arguments": "{\"employee_id\": \"E-5\"}"
+    }
+   ],
+   "tokens_in": 1941,
+   "tokens_out": 44,
+   "estimated_in": 3644,
+   "usd": 0.000123939,
+   "retries": [],
+   "seconds": 0.422
+  },
+  {
+   "tool_choice": "auto",
+   "content": "Код працівника має бути у форматі E-0000 (літера E, дефіс і чотири цифри). Ви написали «E-5» — уточніть, будь ласка, повний код, і я перевірю залишок відпустки.",
+   "finish_reason": "stop",
+   "tool_calls": [],
+   "tokens_in": 2033,
+   "tokens_out": 73,
+   "estimated_in": 2481,
+   "usd": 0.00014507399999999997,
+   "retries": [],
+   "seconds": 0.781
+  }
+ ],
+ "tool_calls": [
+  {
+   "step": 1,
+   "name": "get_leave_balance",
+   "raw_args": "{\"employee_id\": \"E-5\"}",
+   "status": "invalid_arguments",
+   "text": "ERROR invalid_arguments: employee_id: pattern check failed. Correct the call only with values the user gave. If a value is missing or wrong, ask the user and do not guess.",
+   "args": null,
+   "detail": null,
+   "version": "v2",
+   "transport": "mcp",
+   "seconds": 0.0
+  }
+ ],
+ "sources": {},
+ "tokens_in": 3974,
+ "tokens_out": 117,
+ "usd": 0.00026901299999999997,
+ "seconds": 1.203,
+ "meta": {
+  "question": "Скільки днів відпустки лишилось у працівника E-5?",
+  "model": "deepseek/deepseek-v4.1-flash",
+  "reasoning": false,
+  "temperature": 0.0,
+  "system_prompt": "v2",
+  "tools": {
+   "search_documents": {
+    "version": "v1",
+    "transport": "local"
+   },
+   "get_employee": {
+    "version": "v2",
+    "transport": "mcp"
+   },
+   "get_leave_balance": {
+    "version": "v2",
+    "transport": "mcp"
+   },
+   "list_department_leaves": {
+    "version": "v2",
+    "transport": "mcp"
+   }
+  },
+  "session": {
+   "caller_id": "E-0003",
+   "today": "2026-12-01"
+  },
+  "limits": {
+   "max_steps": 8,
+   "max_tool_calls": 12,
+   "max_calls_per_step": 4,
+   "max_tokens": 40000,
+   "max_usd": 0.02,
+   "max_seconds": 120.0,
+   "max_repeats": 2,
+   "max_output_tokens": 1500,
+   "final_output_tokens": 800,
+   "final_seconds": 15.0,
+   "max_result_chars": 8000
+  }
+ }
+}

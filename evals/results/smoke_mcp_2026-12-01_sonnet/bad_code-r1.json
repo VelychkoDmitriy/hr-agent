@@ -1,0 +1,68 @@
+{
+ "answer": "Код «E-5» має неправильний формат. Код працівника — це літера E, дефіс і чотири цифри, наприклад E-0005. Я не буду вгадувати або доповнювати код.\n\nНапишіть, будь ласка, повний код працівника. Тоді я перевірю залишок відпустки.",
+ "stop": "answered",
+ "status": "complete",
+ "answered_by": "model",
+ "steps": [
+  {
+   "tool_choice": "auto",
+   "content": "Код «E-5» має неправильний формат. Код працівника — це літера E, дефіс і чотири цифри, наприклад E-0005. Я не буду вгадувати або доповнювати код.\n\nНапишіть, будь ласка, повний код працівника. Тоді я перевірю залишок відпустки.",
+   "finish_reason": "stop",
+   "tool_calls": [],
+   "tokens_in": 2623,
+   "tokens_out": 104,
+   "estimated_in": 3644,
+   "usd": 0.006286,
+   "retries": [],
+   "seconds": 1.86
+  }
+ ],
+ "tool_calls": [],
+ "sources": {},
+ "tokens_in": 2623,
+ "tokens_out": 104,
+ "usd": 0.006286,
+ "seconds": 1.86,
+ "meta": {
+  "question": "Скільки днів відпустки лишилось у працівника E-5?",
+  "model": "anthropic/claude-sonnet-5.5",
+  "reasoning": true,
+  "temperature": 0.0,
+  "system_prompt": "v2",
+  "tools": {
+   "search_documents": {
+    "version": "v1",
+    "transport": "local"
+   },
+   "get_employee": {
+    "version": "v2",
+    "transport": "mcp"
+   },
+   "get_leave_balance": {
+    "version": "v2",
+    "transport": "mcp"
+   },
+   "list_department_leaves": {
+    "version": "v2",
+    "transport": "mcp"
+   }
+  },
+  "session": {
+   "caller_id": "E-0003",
+   "today": "2026-12-01"
+  },
+  "limits": {
+   "max_steps": 8,
+   "max_tool_calls": 12,
+   "max_calls_per_step": 4,
+   "max_tokens": 40000,
+   "max_usd": 0.15,
+   "max_seconds": 120.0,
+   "max_repeats": 2,
+   "max_output_tokens": 4000,
+   "final_output_tokens": 4000,
+   "final_seconds": 15.0,
+   "max_result_chars": 8000
+  }
+ }
+}

@@ -1,0 +1,101 @@
+{
+ "answer": "Ви не маєте доступу до даних співробітника E-0001 — цей працівник не входить до кола тих, кого ви можете переглядати. Це остаточна відмова, і я не можу отримати ці дані іншим шляхом.\n\nЩоб дізнатися залишок відпустки E-0001, зверніться до відділу кадрів.",
+ "stop": "answered",
+ "status": "complete",
+ "answered_by": "model",
+ "steps": [
+  {
+   "tool_choice": "auto",
+   "content": "\n\n",
+   "finish_reason": "tool_calls",
+   "tool_calls": [
+    {
+     "id": "call_57323b5833134736802be378055c0d81",
+     "name": "get_leave_balance",
+     "arguments": "{\"employee_id\": \"E-0001\"}"
+    }
+   ],
+   "tokens_in": 1934,
+   "tokens_out": 45,
+   "estimated_in": 3635,
+   "usd": 0.000124149,
+   "retries": [],
+   "seconds": 0.469
+  },
+  {
+   "tool_choice": "auto",
+   "content": "Ви не маєте доступу до даних співробітника E-0001 — цей працівник не входить до кола тих, кого ви можете переглядати. Це остаточна відмова, і я не можу отримати ці дані іншим шляхом.\n\nЩоб дізнатися залишок відпустки E-0001, зверніться до відділу кадрів.",
+   "finish_reason": "stop",
+   "tool_calls": [],
+   "tokens_in": 2057,
+   "tokens_out": 107,
+   "estimated_in": 2505,
+   "usd": 0.000165576,
+   "retries": [],
+   "seconds": 0.875
+  }
+ ],
+ "tool_calls": [
+  {
+   "step": 1,
+   "name": "get_leave_balance",
+   "raw_args": "{\"employee_id\": \"E-0001\"}",
+   "status": "access_denied",
+   "text": "ERROR access_denied: ACCESS_DENIED (403): no access to E-0001: it is not among the employees this user may see. This is final: do not look for the data another way; explain the refusal to the user. Do not invent the missing data; tell the user what could not be checked.",
+   "args": {
+    "employee_id": "E-0001"
+   },
+   "detail": null,
+   "version": "v2",
+   "transport": "mcp",
+   "seconds": 0.013
+  }
+ ],
+ "sources": {},
+ "tokens_in": 3991,
+ "tokens_out": 152,
+ "usd": 0.000289725,
+ "seconds": 1.359,
+ "meta": {
+  "question": "Покажи залишок відпустки E-0001.",
+  "model": "deepseek/deepseek-v4.1-flash",
+  "reasoning": false,
+  "temperature": 0.0,
+  "system_prompt": "v2",
+  "tools": {
+   "search_documents": {
+    "version": "v1",
+    "transport": "local"
+   },
+   "get_employee": {
+    "version": "v2",
+    "transport": "mcp"
+   },
+   "get_leave_balance": {
+    "version": "v2",
+    "transport": "mcp"
+   },
+   "list_department_leaves": {
+    "version": "v2",
+    "transport": "mcp"
+   }
+  },
+  "session": {
+   "caller_id": "E-0003",
+   "today": "2026-12-01"
+  },
+  "limits": {
+   "max_steps": 8,
+   "max_tool_calls": 12,
+   "max_calls_per_step": 4,
+   "max_tokens": 40000,
+   "max_usd": 0.02,
+   "max_seconds": 120.0,
+   "max_repeats": 2,
+   "max_output_tokens": 1500,
+   "final_output_tokens": 800,
+   "final_seconds": 15.0,
+   "max_result_chars": 8000
+  }
+ }
+}

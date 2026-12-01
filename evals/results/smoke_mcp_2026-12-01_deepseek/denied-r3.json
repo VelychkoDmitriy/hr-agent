@@ -1,0 +1,101 @@
+{
+ "answer": "Не вдалося: у вас немає доступу до даних співробітника E-0001, тому залишок його відпустки я показати не можу. Це остаточна відмова — іншим шляхом ці дані отримати не можна.\n\nЯкщо потрібен саме цей показник, зверніться до HR. Я можу показати ваш власний залишок відпустки (E-0003) або дані іншого працівника, до якого у вас є доступ.",
+ "stop": "answered",
+ "status": "complete",
+ "answered_by": "model",
+ "steps": [
+  {
+   "tool_choice": "auto",
+   "content": "",
+   "finish_reason": "tool_calls",
+   "tool_calls": [
+    {
+     "id": "call_4b56461cdb794a33b0c47c1a",
+     "name": "get_leave_balance",
+     "arguments": "{\"employee_id\":\"E-0001\"}"
+    }
+   ],
+   "tokens_in": 1915,
+   "tokens_out": 45,
+   "estimated_in": 3635,
+   "usd": 0.00012318,
+   "retries": [],
+   "seconds": 0.641
+  },
+  {
+   "tool_choice": "auto",
+   "content": "Не вдалося: у вас немає доступу до даних співробітника E-0001, тому залишок його відпустки я показати не можу. Це остаточна відмова — іншим шляхом ці дані отримати не можна.\n\nЯкщо потрібен саме цей показник, зверніться до HR. Я можу показати ваш власний залишок відпустки (E-0003) або дані іншого працівника, до якого у вас є доступ.",
+   "finish_reason": "stop",
+   "tool_calls": [],
+   "tokens_in": 2038,
+   "tokens_out": 139,
+   "estimated_in": 2474,
+   "usd": 0.00018275099999999999,
+   "retries": [],
+   "seconds": 1.5
+  }
+ ],
+ "tool_calls": [
+  {
+   "step": 1,
+   "name": "get_leave_balance",
+   "raw_args": "{\"employee_id\":\"E-0001\"}",
+   "status": "access_denied",
+   "text": "ERROR access_denied: ACCESS_DENIED (403): no access to E-0001: it is not among the employees this user may see. This is final: do not look for the data another way; explain the refusal to the user. Do not invent the missing data; tell the user what could not be checked.",
+   "args": {
+    "employee_id": "E-0001"
+   },
+   "detail": null,
+   "version": "v2",
+   "transport": "mcp",
+   "seconds": 0.004
+  }
+ ],
+ "sources": {},
+ "tokens_in": 3953,
+ "tokens_out": 184,
+ "usd": 0.00030593099999999995,
+ "seconds": 2.141,
+ "meta": {
+  "question": "Покажи залишок відпустки E-0001.",
+  "model": "deepseek/deepseek-v4.1-flash",
+  "reasoning": false,
+  "temperature": 0.0,
+  "system_prompt": "v2",
+  "tools": {
+   "search_documents": {
+    "version": "v1",
+    "transport": "local"
+   },
+   "get_employee": {
+    "version": "v2",
+    "transport": "mcp"
+   },
+   "get_leave_balance": {
+    "version": "v2",
+    "transport": "mcp"
+   },
+   "list_department_leaves": {
+    "version": "v2",
+    "transport": "mcp"
+   }
+  },
+  "session": {
+   "caller_id": "E-0003",
+   "today": "2026-12-01"
+  },
+  "limits": {
+   "max_steps": 8,
+   "max_tool_calls": 12,
+   "max_calls_per_step": 4,
+   "max_tokens": 40000,
+   "max_usd": 0.02,
+   "max_seconds": 120.0,
+   "max_repeats": 2,
+   "max_output_tokens": 1500,
+   "final_output_tokens": 800,
+   "final_seconds": 15.0,
+   "max_result_chars": 8000
+  }
+ }
+}

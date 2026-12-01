@@ -1,0 +1,101 @@
+{
+ "answer": "Не вдалося перевірити: доступ до графіка відпусток відділу мають лише керівники, а ваш обліковий запис (E-0005) не має прав менеджера. Це остаточна відмова — іншим шляхом ці дані я отримати не можу.\n\nЩоб дізнатися, хто з відділу у відпустці в серпні 2026, зверніться до свого керівника або до HR.",
+ "stop": "answered",
+ "status": "complete",
+ "answered_by": "model",
+ "steps": [
+  {
+   "tool_choice": "auto",
+   "content": "I'll check the leave schedule for your department for August 2026.\n\n",
+   "finish_reason": "tool_calls",
+   "tool_calls": [
+    {
+     "id": "call_df3afc9106bf4887a591b49cf59448c7",
+     "name": "list_department_leaves",
+     "arguments": "{\"month\": \"2026-08\"}"
+    }
+   ],
+   "tokens_in": 1939,
+   "tokens_out": 58,
+   "estimated_in": 3642,
+   "usd": 0.00013177499999999996,
+   "retries": [],
+   "seconds": 0.547
+  },
+  {
+   "tool_choice": "auto",
+   "content": "Не вдалося перевірити: доступ до графіка відпусток відділу мають лише керівники, а ваш обліковий запис (E-0005) не має прав менеджера. Це остаточна відмова — іншим шляхом ці дані я отримати не можу.\n\nЩоб дізнатися, хто з відділу у відпустці в серпні 2026, зверніться до свого керівника або до HR.",
+   "finish_reason": "stop",
+   "tool_calls": [],
+   "tokens_in": 2068,
+   "tokens_out": 125,
+   "estimated_in": 2528,
+   "usd": 0.000176343,
+   "retries": [],
+   "seconds": 1.14
+  }
+ ],
+ "tool_calls": [
+  {
+   "step": 1,
+   "name": "list_department_leaves",
+   "raw_args": "{\"month\": \"2026-08\"}",
+   "status": "access_denied",
+   "text": "ERROR access_denied: ACCESS_DENIED (403): only a manager may see the leave schedule of a department. This is final: do not look for the data another way; explain the refusal to the user. Do not invent the missing data; tell the user what could not be checked.",
+   "args": {
+    "month": "2026-08"
+   },
+   "detail": null,
+   "version": "v2",
+   "transport": "mcp",
+   "seconds": 0.012
+  }
+ ],
+ "sources": {},
+ "tokens_in": 4007,
+ "tokens_out": 183,
+ "usd": 0.00030811799999999997,
+ "seconds": 1.703,
+ "meta": {
+  "question": "Хто з мого відділу у відпустці в серпні 2026?",
+  "model": "deepseek/deepseek-v4.1-flash",
+  "reasoning": false,
+  "temperature": 0.0,
+  "system_prompt": "v2",
+  "tools": {
+   "search_documents": {
+    "version": "v1",
+    "transport": "local"
+   },
+   "get_employee": {
+    "version": "v2",
+    "transport": "mcp"
+   },
+   "get_leave_balance": {
+    "version": "v2",
+    "transport": "mcp"
+   },
+   "list_department_leaves": {
+    "version": "v2",
+    "transport": "mcp"
+   }
+  },
+  "session": {
+   "caller_id": "E-0005",
+   "today": "2026-12-01"
+  },
+  "limits": {
+   "max_steps": 8,
+   "max_tool_calls": 12,
+   "max_calls_per_step": 4,
+   "max_tokens": 40000,
+   "max_usd": 0.02,
+   "max_seconds": 120.0,
+   "max_repeats": 2,
+   "max_output_tokens": 1500,
+   "final_output_tokens": 800,
+   "final_seconds": 15.0,
+   "max_result_chars": 8000
+  }
+ }
+}
