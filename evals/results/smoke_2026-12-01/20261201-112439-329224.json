@@ -1,0 +1,195 @@
+{
+ "answer": "Загальна відповідь: базова відпустка у Senior Developer — 26 календарних днів, але є виняток для грейдів G3 і G4, де вона 28 днів. Точний грейд у документах не вказано, тому його треба уточнити.\n\n**Відповідь:**\n- Політика компанії: щорічна основна відпустка — 26 календарних днів (24 за законом і 2 від компанії) [S3][S7].\n- Для працівників грейдів G3 і G4 — 28 календарних днів [S3]. Який грейд має Senior Developer, я з документів не визначив; його можна побачити в штатному розписі [S3].\n- Закон встановлює мінімум 24 календарні дні [S1][S2], тому політика компанії не може давати менше, ніж закон.\n\n**Умови, які впливають на тривалість:**\n- Додаткові дні компанії: за кожні повні три роки роботи в компанії — 1 день, але не більше 3 днів разом [S3].\n- Святкові та неробочі дні до тривалості відпустки не включаються [S3].\n- Відпустка за перший робочий рік надається після шести місяців безперервної роботи; раніше — пропорційно відпрацьованому часу [S9].\n- Відпустку можна поділити за бажанням працівника, але основна частина має бути не менше 14 календарних днів [S9][S7].\n\nЯкщо скажете грейд працівника, можу уточнити, скільки днів йому належить. Залишок днів конкретного працівника документи не містять, його варто перевірити у HR (hr@polaris-demo.example) [S6].",
+ "stop": "answered",
+ "status": "complete",
+ "answered_by": "model",
+ "steps": [
+  {
+   "tool_choice": "auto",
+   "content": "Це питання про конкретного працівника та його посаду. Перевірю, що кажуть документи про щорічну відпустку.",
+   "finish_reason": "tool_calls",
+   "tool_calls": [
+    {
+     "id": "toolu_01DLjUxEQp4hXAX6cneyrj3X",
+     "name": "search_documents",
+     "arguments": "{\"query\": \"щорічна відпустка тривалість днів\"}"
+    },
+    {
+     "id": "toolu_01KUMf3weAq8HKxBxLjuxsKU",
+     "name": "search_documents",
+     "arguments": "{\"query\": \"annual leave days Senior Developer Polaris policy\"}"
+    }
+   ],
+   "tokens_in": 1383,
+   "tokens_out": 164,
+   "estimated_in": 1780,
+   "usd": 0.00022030000000000002,
+   "retries": [],
+   "seconds": 1.641
+  },
+  {
+   "tool_choice": "auto",
+   "content": "Загальна відповідь: базова відпустка у Senior Developer — 26 календарних днів, але є виняток для грейдів G3 і G4, де вона 28 днів. Точний грейд у документах не вказано, тому його треба уточнити.\n\n**Відповідь:**\n- Політика компанії: щорічна основна відпустка — 26 календарних днів (24 за законом і 2 від компанії) [S3][S7].\n- Для працівників грейдів G3 і G4 — 28 календарних днів [S3]. Який грейд має Senior Developer, я з документів не визначив; його можна побачити в штатному розписі [S3].\n- Закон встановлює мінімум 24 календарні дні [S1][S2], тому політика компанії не може давати менше, ніж закон.\n\n**Умови, які впливають на тривалість:**\n- Додаткові дні компанії: за кожні повні три роки роботи в компанії — 1 день, але не більше 3 днів разом [S3].\n- Святкові та неробочі дні до тривалості відпустки не включаються [S3].\n- Відпустка за перший робочий рік надається після шести місяців безперервної роботи; раніше — пропорційно відпрацьованому часу [S9].\n- Відпустку можна поділити за бажанням працівника, але основна частина має бути не менше 14 календарних днів [S9][S7].\n\nЯкщо скажете грейд працівника, можу уточнити, скільки днів йому належить. Залишок днів конкретного працівника документи не містять, його варто перевірити у HR (hr@polaris-demo.example) [S6].",
+   "finish_reason": "stop",
+   "tool_calls": [],
+   "tokens_in": 5302,
+   "tokens_out": 537,
+   "estimated_in": 6840,
+   "usd": 0.0007987000000000001,
+   "retries": [],
+   "seconds": 4.344
+  }
+ ],
+ "tool_calls": [
+  {
+   "step": 1,
+   "name": "search_documents",
+   "raw_args": "{\"query\": \"щорічна відпустка тривалість днів\"}",
+   "status": "ok",
+   "text": "{\"passages\": [{\"source_id\": \"S1\", \"document\": \"Кодекс законів про працю України\", \"section\": \"Глава V ЧАС ВІДПОЧИНКУ > Стаття 75. Тривалість щорічної основної відпустки\", \"edition\": \"current\", \"is_current\": true, \"text\": \"### Стаття 75. Тривалість щорічної основної відпустки\\n\\nЩорічна основна відпустка надається працівникам тривалістю не менш як 24 календарних дні за відпрацьований робочий рік, який відлічується з дня укладення трудового договору.\\n\\nОсобам віком до вісімнадцяти років надається щорічна основна відпустка тривалістю 31 календарний день.\\n\\nДля деяких категорій працівників законодавством України може бути передбачена інша тривалість щорічної основної відпустки. При цьому тривалість їх відпустки не може бути меншою за передбачену частиною першою цієї статті.\"}, {\"source_id\": \"S2\", \"document\": \"Закон України «Про відпустки»\", \"section\": \"Розділ II ЩОРІЧНІ ВІДПУСТКИ > Стаття 6. Щорічна основна відпустка та її тривалість\", \"edition\": \"current\", \"is_current\": true, \"text\": \"### Стаття 6. Щорічна основна відпустка та її тривалість\\n\\nЩорічна основна відпустка надається працівникам тривалістю не менш як 24 календарних дні за відпрацьований робочий рік, який відлічується з дня укладення трудового договору.\\n\\nПромислово-виробничому персоналу вугільної, сланцевої, металургійної, електроенергетичної промисловості, а також зайнятому на відкритих гірничих роботах, на роботах на поверхні шахт, розрізів, кар'єрів і рудників, на будівельно-монтажних роботах у шахтному будівництві, на транспортуванні та збагаченні корисних копалин надається щорічна основна відпустка тривалістю 24 календарних дні із збільшенням за кожних два відпрацьованих роки на 2 календарних дні, але не більше 28 календарних днів.\"}, {\"source_id\": \"S3\", \"document\": \"Політика щорічних відпусток\", \"section\": \"1. Тривалість\", \"edition\": \"2025-03-01\", \"is_current\": true, \"text\": \"# Політика щорічних відпусток\\n\\nДіє з 2025-03-01. Вигадана компанія. Документ навчального проєкту, не є юридичною консультацією.\\n\\n## 1. Тривалість\\n\\nЩорічна основна відпустка становить 26 календарних днів: 24 дні за законом і 2 дні від компанії. Працівникам грейдів G3 і G4 — 28 календарних днів (див. штатний розпис). Святкові та неробочі дні до тривалості відпустки не включаються.\\n\\nЗа кожні повні три роки роботи в компанії працівник отримує 1 додатковий день відпустки, але не більше 3 днів сукупно.\"}, {\"source_id\": \"S4\", \"document\": \"Закон України «Про відпустки»\", \"section\": \"Розділ II ЩОРІЧНІ ВІДПУСТКИ > Стаття 6. Щорічна основна відпустка та її тривалість\", \"edition\": \"current\", \"is_current\": true, \"text\": \"### Стаття 6. Щорічна основна відпустка та її тривалість\\n\\nОсобам з інвалідністю I і II груп надається щорічна основна відпустка тривалістю 30 календарних днів, а особам з інвалідністю III групи - 26 календарних днів.\\n\\nОсобам віком до вісімнадцяти років надається щорічна основна відпустка тривалістю 31 календарний день.\\n\\nСезонним працівникам, а також тимчасовим працівникам відпустка надається пропорційно до відпрацьованого ними часу. Список сезонних робіт і сезонних галузей затверджується Кабінетом Міністрів України.\"}, {\"source_id\": \"S5\", \"document\": \"Закон України «Про відпустки»\", \"section\": \"Розділ II ЩОРІЧНІ ВІДПУСТКИ > Стаття 6. Щорічна основна відпустка та її тривалість\", \"edition\": \"current\", \"is_current\": true, \"text\": \"### Стаття 6. Щорічна основна відпустка та її тривалість\\n\\nВоєнізованому особовому складу гірничорятувальних частин надається щорічна основна відпустка тривалістю 30 календарних днів, невоєнізованим працівникам гірничорятувальних частин - 24 календарних дні із збільшенням за кожних два відпрацьованих роки на 2 календарних дні, але не більше 28 календарних днів.\\n\\nКерівним працівникам навчальних закладів та установ освіти, навчальних (педагогічних) частин (підрозділів) інших установ і закладів, педагогічним, науково-педагогічним працівникам та науковим працівникам надається щорічна основна відпустка тривалістю до 56 календарних днів у порядку , затверджуваному Кабінетом Міністрів України.\"}], \"left_out\": 0}",
+   "args": {
+    "query": "щорічна відпустка тривалість днів",
+    "include_outdated": false
+   },
+   "detail": null,
+   "version": "v1",
+   "transport": "local",
+   "seconds": 9.051
+  },
+  {
+   "step": 1,
+   "name": "search_documents",
+   "raw_args": "{\"query\": \"annual leave days Senior Developer Polaris policy\"}",
+   "status": "ok",
+   "text": "{\"passages\": [{\"source_id\": \"S6\", \"document\": \"Employee Handbook V2\", \"section\": \"1. About this handbook\", \"edition\": \"2025-03-01\", \"is_current\": true, \"text\": \"# Employee Handbook V2\\n\\nEffective 2025-03-01. Replaces Employee Handbook V1 of 2024-01-15.\\n\\nFictional company. Course project document, not legal advice.\\n\\n## 1. About this handbook\\n\\nThis handbook explains the main rules of working at Polaris Demo LLC: working time, leave, remote work, equipment and conduct. Where the handbook and the Labour Code of Ukraine differ, the Labour Code applies. Questions go to the HR team at hr@polaris-demo.example.\"}, {\"source_id\": \"S7\", \"document\": \"Employee Handbook V2\", \"section\": \"4. Annual leave\", \"edition\": \"2025-03-01\", \"is_current\": true, \"text\": \"## 4. Annual leave\\n\\nEvery employee is entitled to annual paid leave of 26 calendar days (24 required by law plus 2 company days). Leave is planned in the leave schedule, which each department submits to HR by 15 December for the next year. At least one part of the leave must last no less than 14 calendar days.\\n\\nUnused leave is not paid out while the employee keeps working, except in the cases allowed by the Law of Ukraine On Leave. On dismissal, all unused days are compensated.\"}, {\"source_id\": \"S8\", \"document\": \"Labour Code of Ukraine (official English translation)\", \"section\": \"Chapter V REST TIME > Article 75. Annual basic leave period\", \"edition\": \"current\", \"is_current\": true, \"text\": \"### Article 75. Annual basic leave period\\n\\nannual leave shall be at least 24 calendar days for a full year of work that starts upon the day of concluding the employment contract.\\n\\nPersons under the age of 18 shall have 31 calendar days of annual leave.\\n\\nThe applicable laws of Ukraine may provide another annual leave period for specific categories of employees. The duration of their leave shall not be shorter than as specified in Part 1 of this Article.\"}, {\"source_id\": \"S9\", \"document\": \"Labour Code of Ukraine (official English translation)\", \"section\": \"Chapter V REST TIME > Article 79. Procedure and conditions for granting annual leave. Recalling from leave\", \"edition\": \"current\", \"is_current\": true, \"text\": \"### Article 79. Procedure and conditions for granting annual leave. Recalling from leave\\n\\nAnnual basic and additional full-time leave in the first year of work is provided to employees after six months of continuous work at the enterprise, institution, organisation.\\n\\nIn the case of granting this leave before the end of the six months of continuous work, its duration is determined in proportion to the time worked, except in cases specified by law, when this full duration leave is granted at the request of the employee.\\n\\nAnnual leave for the second and subsequent years of work may be granted to the employee at any time of the corresponding working year.\\n\\nThe order of granting leave is determined by schedules approved by the owner or their authorised body in agreement with the elected body of the primary trade union organisation (trade union representative) and is communicated to all employees. When drawing up schedules, the interests of production, personal interests of employees and opportunities for their recreation are taken into account.\\n\\nThe specific period of granting annual leave within the established schedule is agreed between the employee and the owner or their authorised body that shall notify the employee of the start date of leave no later than two weeks before the scheduled date in writing.\\n\\nSplitting annual leave of any duration is allowed at the request of the employee, provided that the main continuous part of it will be at least 14 calendar days.\\n\\nAs a rule, the unused part of the annual leave shall be granted to the employee before the end of the working year but not later than 12 months after the end of the working year for which the leave is granted.\\n\\nRecalling from annual leave is only allowed with the consent of the employee to prevent natural disasters, industrial accidents or immediate elimination of their consequences, to prevent accidents, downtime, loss or damage to property of enterprises, institutions, organisations according to Part 6 of this Article and in other cases provided by law. In the case of recalling the employee from leave, their work is paid taking into account the amount that was accrued to pay for the unused part of the leave.\"}, {\"source_id\": \"S10\", \"document\": \"Labour Code of Ukraine (official English translation)\", \"section\": \"Chapter V REST TIME > Article 83. Monetary compensation for unused annual leave\", \"edition\": \"current\", \"is_current\": true, \"text\": \"### Article 83. Monetary compensation for unused annual leave\\n\\nIn case of an employee’s dismissal, they shall be paid compensation for all unused days of annual leave, as well as of additional leave for employees having children or major child with childhood disabilities of Subgroup A, Group I.\\n\\nIn case of dismissal of managing, pedagogical, scientific, academic employees, specialists of educational institutions who worked at least 10 months before dismissal, compensation shall be paid for unused days of annual leaves based on full duration thereof.\\n\\nIn case of an employee’s transfer to another enterprise, institution or organisation, compensation for unused days of annual leaves shall be transferred onto the account of the enterprise, institution or organisation to which this employee has been transferred at their will.\\n\\nA part of annual leave may be substituted with compensation at the employee’s will. In this case, the duration of annual and additional leaves granted to the employee shall not be less than 24 calendar days.\\n\\nFor persons under the age of eighteen, the substitution of all kinds of leaves with compensation is not allowed.\\n\\nIn case of employee’s death, compensation for unused days of annual leaves, as well as additional leave for employees having children or major child with childhood disabilities of Subgroup A, Group I, shall be paid to heirs.\"}], \"left_out\": 0}",
+   "args": {
+    "query": "annual leave days Senior Developer Polaris policy",
+    "include_outdated": false
+   },
+   "detail": null,
+   "version": "v1",
+   "transport": "local",
+   "seconds": 25.62
+  }
+ ],
+ "sources": {
+  "S1": {
+   "chunk_id": "kzpp#256",
+   "doc_id": "kzpp",
+   "title": "Кодекс законів про працю України",
+   "section": "Глава V ЧАС ВІДПОЧИНКУ > Стаття 75. Тривалість щорічної основної відпустки",
+   "version": "current",
+   "is_current": true,
+   "source": "https://zakon.rada.gov.ua/laws/show/322-08/print"
+  },
+  "S2": {
+   "chunk_id": "vidpustky#7",
+   "doc_id": "vidpustky",
+   "title": "Закон України «Про відпустки»",
+   "section": "Розділ II ЩОРІЧНІ ВІДПУСТКИ > Стаття 6. Щорічна основна відпустка та її тривалість",
+   "version": "current",
+   "is_current": true,
+   "source": "https://zakon.rada.gov.ua/laws/show/504/96-вр/print"
+  },
+  "S3": {
+   "chunk_id": "polityka_vidpustok#0",
+   "doc_id": "polityka_vidpustok",
+   "title": "Політика щорічних відпусток",
+   "section": "1. Тривалість",
+   "version": "2025-03-01",
+   "is_current": true,
+   "source": "data/raw/company/polityka_vidpustok.docx"
+  },
+  "S4": {
+   "chunk_id": "vidpustky#11",
+   "doc_id": "vidpustky",
+   "title": "Закон України «Про відпустки»",
+   "section": "Розділ II ЩОРІЧНІ ВІДПУСТКИ > Стаття 6. Щорічна основна відпустка та її тривалість",
+   "version": "current",
+   "is_current": true,
+   "source": "https://zakon.rada.gov.ua/laws/show/504/96-вр/print"
+  },
+  "S5": {
+   "chunk_id": "vidpustky#10",
+   "doc_id": "vidpustky",
+   "title": "Закон України «Про відпустки»",
+   "section": "Розділ II ЩОРІЧНІ ВІДПУСТКИ > Стаття 6. Щорічна основна відпустка та її тривалість",
+   "version": "current",
+   "is_current": true,
+   "source": "https://zakon.rada.gov.ua/laws/show/504/96-вр/print"
+  },
+  "S6": {
+   "chunk_id": "employee_handbook_v2#0",
+   "doc_id": "employee_handbook_v2",
+   "title": "Employee Handbook V2",
+   "section": "1. About this handbook",
+   "version": "2025-03-01",
+   "is_current": true,
+   "source": "data/raw/company/employee_handbook_v2.pdf"
+  },
+  "S7": {
+   "chunk_id": "employee_handbook_v2#3",
+   "doc_id": "employee_handbook_v2",
+   "title": "Employee Handbook V2",
+   "section": "4. Annual leave",
+   "version": "2025-03-01",
+   "is_current": true,
+   "source": "data/raw/company/employee_handbook_v2.pdf"
+  },
+  "S8": {
+   "chunk_id": "kzpp_en#87",
+   "doc_id": "kzpp_en",
+   "title": "Labour Code of Ukraine (official English translation)",
+   "section": "Chapter V REST TIME > Article 75. Annual basic leave period",
+   "version": "current",
+   "is_current": true,
+   "source": "https://zakon.rada.gov.ua/laws/show/en/322-08/print"
+  },
+  "S9": {
+   "chunk_id": "kzpp_en#94",
+   "doc_id": "kzpp_en",
+   "title": "Labour Code of Ukraine (official English translation)",
+   "section": "Chapter V REST TIME > Article 79. Procedure and conditions for granting annual leave. Recalling from leave",
+   "version": "current",
+   "is_current": true,
+   "source": "https://zakon.rada.gov.ua/laws/show/en/322-08/print"
+  },
+  "S10": {
+   "chunk_id": "kzpp_en#98",
+   "doc_id": "kzpp_en",
+   "title": "Labour Code of Ukraine (official English translation)",
+   "section": "Chapter V REST TIME > Article 83. Monetary compensation for unused annual leave",
+   "version": "current",
+   "is_current": true,
+   "source": "https://zakon.rada.gov.ua/laws/show/en/322-08/print"
+  }
+ },
+ "tokens_in": 6685,
+ "tokens_out": 701,
+ "usd": 0.0010190000000000002,
+ "seconds": 40.672,
+ "meta": {
+  "question": "Скільки днів щорічної відпустки має Senior Developer?",
+  "model": "anthropic/claude-haiku-5.5",
+  "system_prompt": "v1",
+  "tools": {
+   "search_documents": {
+    "version": "v1",
+    "transport": "local"
+   }
+  },
+  "limits": {
+   "max_steps": 8,
+   "max_tool_calls": 12,
+   "max_calls_per_step": 4,
+   "max_tokens": 40000,
+   "max_usd": 0.02,
+   "max_seconds": 120.0,
+   "max_repeats": 2,
+   "max_output_tokens": 1500,
+   "final_output_tokens": 800,
+   "final_seconds": 15.0,
+   "max_result_chars": 8000
+  }
+ }
+}

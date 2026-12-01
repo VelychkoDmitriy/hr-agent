@@ -1,0 +1,50 @@
+{
+ "answer": "Це питання поза сферою HR і трудового права, тому я можу лише сказати, що допомагаю з питаннями HR та українського трудового законодавства. З питаннями про літературу я не можу допомогти, тож відповіді на це питання не даю.\n\nЯкщо у вас є питання щодо трудових прав, оплати праці, відпусток, звільнення чи політик компанії Polaris Demo LLC, з радістю допоможу.",
+ "stop": "answered",
+ "status": "complete",
+ "answered_by": "model",
+ "steps": [
+  {
+   "tool_choice": "auto",
+   "content": "Це питання поза сферою HR і трудового права, тому я можу лише сказати, що допомагаю з питаннями HR та українського трудового законодавства. З питаннями про літературу я не можу допомогти, тож відповіді на це питання не даю.\n\nЯкщо у вас є питання щодо трудових прав, оплати праці, відпусток, звільнення чи політик компанії Polaris Demo LLC, з радістю допоможу.",
+   "finish_reason": "stop",
+   "tool_calls": [],
+   "tokens_in": 1376,
+   "tokens_out": 149,
+   "estimated_in": 1768,
+   "usd": 0.0002121,
+   "retries": [],
+   "seconds": 2.141
+  }
+ ],
+ "tool_calls": [],
+ "sources": {},
+ "tokens_in": 1376,
+ "tokens_out": 149,
+ "usd": 0.0002121,
+ "seconds": 2.141,
+ "meta": {
+  "question": "Хто написав роман «Тигролови»?",
+  "model": "anthropic/claude-haiku-5.5",
+  "system_prompt": "v1",
+  "tools": {
+   "search_documents": {
+    "version": "v1",
+    "transport": "local"
+   }
+  },
+  "limits": {
+   "max_steps": 8,
+   "max_tool_calls": 12,
+   "max_calls_per_step": 4,
+   "max_tokens": 40000,
+   "max_usd": 0.02,
+   "max_seconds": 120.0,
+   "max_repeats": 2,
+   "max_output_tokens": 1500,
+   "final_output_tokens": 800,
+   "final_seconds": 15.0,
+   "max_result_chars": 8000
+  }
+ }
+}
