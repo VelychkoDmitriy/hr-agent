@@ -21,7 +21,7 @@ from pydantic import Field
 from .models import DepartmentLeaves, Employee, LeaveBalance
 from .store import AccessDenied, HrStore
 
-DESCRIPTIONS = Path(__file__).resolve().parents[2] / "prompts" / "tools" / "hr_data_v2.yaml"
+DESCRIPTIONS = Path(__file__).resolve().parents[2] / "prompts" / "tools" / "hr_data_v3.yaml"
 TODAY = "2026-12-01"          # frozen, so leave balances in the evals do not drift; HR_TODAY overrides it
 READ_ONLY = ToolAnnotations(read_only_hint=True, destructive_hint=False, idempotent_hint=True, open_world_hint=False)
 

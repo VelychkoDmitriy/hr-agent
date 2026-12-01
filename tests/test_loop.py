@@ -78,7 +78,7 @@ def endless():
 
 def make(model, run=lambda a, c: {"text": "found " + a["q"]}, clock=None, timeout_s=5, read_only=True, **limits):
     settings = BASE.model_copy(update={"limits": BASE.limits.model_copy(update=limits)})
-    tool = local_tool("lookup", "d", "v1", Args, Out, run, timeout_s, read_only)
+    tool = local_tool("lookup", "d", "v1", Args, Out, run, timeout_s, {"q": "free"}, read_only)
     return Agent(model, {"lookup": tool}, "system", settings, clock or Clock())
 
 

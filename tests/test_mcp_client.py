@@ -30,13 +30,17 @@ def real(caller="E-0003"):
 
 @pytest.fixture
 def connect(tmp_path):
-    def make(server, version=VERSION, caller="E-0003", **kwargs):
-        return HrDataClient(server, version, caller, log_path=tmp_path / "server.log", **kwargs)
+    def make(server, version=VERSION, **kwargs):
+        return HrDataClient(server, version, log_path=tmp_path / "server.log", **kwargs)
     return make
 
 
+def said(text, caller="E-0003"):
+    return RequestContext(text, caller_id=caller, today=TODAY)
+
+
 def execute(hr, name, args, ctx=None):
-    ctx = ctx or RequestContext(f"question about {args}")          # by default the user wrote the code
+    ctx = ctx or said(f"question about {args}")                    # by default the user wrote the code
     return Executor(hr.tools, ctx, 5, 8000).run(name, json.dumps(args), 10)
 
 
@@ -84,30 +88,51 @@ def test_argument_error_from_the_server_is_recognised():
 def test_a_guessed_code_never_reaches_the_server(connect, tmp_path, text):
     """First live run: the model turned "E-5" into E-0005. The manager may see E-0005, so the server cannot stop it."""
     with connect(real()) as hr:
-        r = execute(hr, "get_leave_balance", {"employee_id": "E-0005"}, RequestContext(text))
-    assert r.status == "not_from_user" and "ask the user" in r.text and "remaining_days" not in r.text
+        r = execute(hr, "get_leave_balance", {"employee_id": "E-0005"}, said(text))
+    assert r.status == "not_from_user" and "Ask the user" in r.text and "remaining_days" not in r.text
+    assert "E-0005" not in r.text, "the refusal must not hint at a code"
+    assert not (tmp_path / "server.log").read_text(encoding="utf-8")
 
 
 @pytest.mark.parametrize("text", ["у E-0005?", "у e-0005", "у Е-0005 (кирилиця)", "у е-0005", "для E–0005.", "E-0005-го",
                                   "E-0010, E-0005"])
 def test_a_code_the_user_wrote_is_accepted(connect, text):
     with connect(real()) as hr:
-        assert execute(hr, "get_leave_balance", {"employee_id": "E-0005"}, RequestContext(text)).status == "ok"
+        assert execute(hr, "get_leave_balance", {"employee_id": "E-0005"}, said(text)).status == "ok"
 
 
 def test_own_code_needs_no_mention(connect):
-    with connect(real("E-0005"), caller="E-0005") as hr:
-        ctx = RequestContext("Скільки днів у мене лишилось?")
+    with connect(real("E-0005")) as hr:
+        ctx = said("Скільки днів у мене лишилось?", "E-0005")
         assert execute(hr, "get_leave_balance", {"employee_id": "E-0005"}, ctx).status == "ok"
 
 
 def test_codes_from_the_schedule_can_be_followed_up(connect):
-    ctx = RequestContext("Хто у відпустці в серпні й скільки днів у них лишилось?")
+    ctx = said("Хто у відпустці в серпні й скільки днів у них лишилось?")
     with connect(real()) as hr:
         assert execute(hr, "get_leave_balance", {"employee_id": "E-0005"}, ctx).status == "not_from_user"
         assert execute(hr, "list_department_leaves", {"month": "2026-08"}, ctx).status == "ok"
         assert "E-0005" in ctx.seen_ids
         assert execute(hr, "get_leave_balance", {"employee_id": "E-0005"}, ctx).status == "ok"
+
+
+def test_a_month_the_user_did_not_name_is_asked_for(connect):
+    with connect(real()) as hr:
+        assert execute(hr, "list_department_leaves", {"month": "2026-08"}, said("Хто у відпустці?")).status \
+            == "not_from_user"
+        assert execute(hr, "list_department_leaves", {"month": "2026-12"}, said("Хто зараз у відпустці?")).status == "ok"
+
+
+def test_a_new_parameter_on_the_server_stops_the_start(connect):
+    server = MCPServer("changed")
+
+    def tool(employee_id: str = "", month: str = "", department: str = "") -> Balance:
+        return Balance(days=1)
+    for name in ALLOWED_TOOLS:
+        server.tool(name=name, description="d", meta={"version": VERSION}, structured_output=True,
+                    annotations=ToolAnnotations(read_only_hint=True))(tool)
+    with pytest.raises(McpStartError, match="unexpected parameters"):
+        connect(server).__enter__()
 
 
 def test_a_code_from_a_document_or_the_model_does_not_count():
@@ -132,8 +157,12 @@ class Balance(BaseModel):
 def other_server(version=VERSION, read_only=True, names=ALLOWED_TOOLS, structured=True, run=lambda: {"days": 1}):
     server = MCPServer("other")
     for name in names:
-        def tool():
-            return run()
+        if name == "list_department_leaves":
+            def tool(month: str = ""):
+                return run()
+        else:
+            def tool(employee_id: str = ""):
+                return run()
         tool.__annotations__["return"] = Balance if structured else str
         server.tool(name=name, description="d", meta={"version": version}, structured_output=structured,
                     annotations=ToolAnnotations(read_only_hint=read_only))(tool)
@@ -149,7 +178,7 @@ def test_tools_outside_the_allowlist_are_ignored(connect):
     (other_server(version="v999"), "version"),
     (other_server(read_only=False), "read-only"),
     (other_server(structured=False), "output schema"),
-    (other_server(names=ALLOWED_TOOLS[:2]), "no tools"),
+    (other_server(names=list(ALLOWED_TOOLS)[:2]), "no tools"),
 ])
 def test_an_unexpected_server_stops_the_start(connect, server, message):
     with pytest.raises(McpStartError, match=message):
@@ -172,13 +201,18 @@ def test_response_is_checked_by_the_client_too(connect):
 def test_slow_server_is_a_timeout(connect):
     import anyio
 
-    async def slow() -> Balance:
+    async def slow(employee_id: str = "") -> Balance:
+        await anyio.sleep(3)
+        return Balance(days=1)
+
+    async def slow_month(month: str = "") -> Balance:
         await anyio.sleep(3)
         return Balance(days=1)
     server = MCPServer("slow")
     for name in ALLOWED_TOOLS:
         server.tool(name=name, description="d", meta={"version": VERSION}, structured_output=True,
-                    annotations=ToolAnnotations(read_only_hint=True))(slow)
+                    annotations=ToolAnnotations(read_only_hint=True))(
+            slow_month if name == "list_department_leaves" else slow)
     with connect(server, timeout_s=0.3) as hr:
         t0 = time.perf_counter()
         r = execute(hr, "get_employee", {})
@@ -206,10 +240,11 @@ def test_subprocess_works_and_gets_no_api_key(connect, monkeypatch, tmp_path):
     probe.write_text(
         "import os\nfrom mcp.server.mcpserver import MCPServer\nfrom mcp_types import ToolAnnotations\n"
         "s = MCPServer('probe', instructions=' '.join(sorted(os.environ)))\n"
-        "def t() -> dict[str, int]:\n    return {}\n"
-        f"for n in {ALLOWED_TOOLS!r}:\n"
+        "def t(employee_id: str = '') -> dict[str, int]:\n    return {}\n"
+        "def m(month: str = '') -> dict[str, int]:\n    return {}\n"
+        f"for n in {list(ALLOWED_TOOLS)!r}:\n"
         f"    s.tool(name=n, description='d', meta={{'version': {VERSION!r}}}, structured_output=True,\n"
-        "           annotations=ToolAnnotations(read_only_hint=True))(t)\n"
+        "           annotations=ToolAnnotations(read_only_hint=True))(m if n.startswith('list') else t)\n"
         "s.run()\n", encoding="utf-8")
     with connect(params.model_copy(update={"args": [str(probe)]})) as hr:
         names = hr.instructions.split()
@@ -219,7 +254,7 @@ def test_subprocess_works_and_gets_no_api_key(connect, monkeypatch, tmp_path):
 @pytest.mark.parametrize("caller", ["", "E-9999"])
 def test_no_agent_for_an_unknown_user(connect, caller):
     with pytest.raises(McpStartError, match="did not start"):
-        connect(server_params(caller), caller=caller).__enter__()
+        connect(server_params(caller)).__enter__()
 
 
 # ---------------------------------------------------------------- the whole agent

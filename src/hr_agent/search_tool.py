@@ -52,7 +52,8 @@ def make_search_tool(version: str, search: Callable[[str, dict | None], list[dic
             used += size
         return {"passages": passages, "left_out": len(chunks[:TOP_K]) - len(passages)}
 
-    return local_tool("search_documents", spec["description"], spec["version"], SearchArgs, Passages, run, TIMEOUT_S)
+    return local_tool("search_documents", spec["description"], spec["version"], SearchArgs, Passages, run, TIMEOUT_S,
+                      sources={"query": "free", "include_outdated": "free"})
 
 
 def _passage(chunk: dict, source_id: str) -> dict:

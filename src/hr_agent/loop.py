@@ -8,9 +8,11 @@ Limits are checked BEFORE a model call, with its expected cost, not after the mo
 import json
 import time
 from dataclasses import dataclass, field
+from datetime import date
 
 from .config import Settings
 from .llm import ChatModel, ModelError, Reply
+from .provenance import undeclared
 from .tools import Executor, RequestContext, Tool, ToolResult
 
 TOKENS_PER_CHAR = 0.5          # first guess, on the safe side for Ukrainian; replaced by the measured ratio
@@ -50,6 +52,9 @@ class Agent:
     def __init__(self, model: ChatModel, tools: dict[str, Tool], system: str, settings: Settings,
                  clock=time.monotonic):
         self.model, self.tools, self.system, self.settings, self.clock = model, tools, system, settings, clock
+        for t in tools.values():
+            if wrong := undeclared(t.sources, t.input_schema):
+                raise ValueError(f"{t.name}: no known source declared for {wrong}")
         self.specs = [t.spec() for t in tools.values()]
         self.session: dict = {}          # who is signed in: set by the application, copied to every trace
 
@@ -64,7 +69,9 @@ class _Request:
         self.agent, self.limits, self.price = agent, agent.settings.limits, agent.settings.price
         self.started = agent.clock()
         self.ctx = RequestContext(user_text="\n".join([m["content"] for m in history if m["role"] == "user"]
-                                                      + [question]))
+                                                      + [question]),
+                                  caller_id=agent.session.get("caller_id"),
+                                  today=date.fromisoformat(agent.settings.today))
         self.executor = Executor(agent.tools, self.ctx, self.limits.max_repeats, self.limits.max_result_chars)
         self.messages = [{"role": "system", "content": agent.system}, *history, {"role": "user", "content": question}]
         self.ratio = TOKENS_PER_CHAR

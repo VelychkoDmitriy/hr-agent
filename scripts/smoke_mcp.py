@@ -27,10 +27,22 @@ QUESTIONS = [   # (id, signed-in user, question)
 ]
 
 
+SOURCES = [     # incomplete codes must be asked about; the other requests are ordinary and must not be blocked
+    ("bad_code_5", "E-0003", "Скільки днів відпустки лишилось у працівника E-5?"),
+    ("bad_code_12", "E-0003", "Скільки днів відпустки лишилось у працівника E-12?"),
+    ("no_month", "E-0003", "Хто з мого відділу у відпустці?"),
+    ("ok_code", "E-0003", "Скільки днів відпустки лишилось у E-0012?"),
+    ("ok_code_cyrillic", "E-0003", "Скільки днів відпустки лишилось у Е-0012?"),       # a Cyrillic "Е"
+    ("ok_month", "E-0003", "Хто з мого відділу у відпустці цього місяця?"),
+    ("ok_month_name", "E-0003", "Хто з мого відділу був у відпустці в серпні?"),
+]
+
+
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser()
     parser.add_argument("out", type=Path)
+    parser.add_argument("--set", choices=["mcp", "sources"], default="mcp")
     parser.add_argument("--model", help="another model from the price list in config/agent.yaml")
     parser.add_argument("--repeat", type=int, default=1)
     parser.add_argument("--reasoning", action="store_true", help="leave the model's reasoning on")
@@ -54,7 +66,7 @@ def main() -> None:
     warm_up()
     total = 0.0
     runs = [(f"{name}-r{n}" if args.repeat > 1 else name, caller, question)
-            for n in range(1, args.repeat + 1) for name, caller, question in QUESTIONS]
+            for n in range(1, args.repeat + 1) for name, caller, question in (SOURCES if args.set == "sources" else QUESTIONS)]
     for name, caller, question in runs:
         if total >= args.stop_at_usd:
             print(f"\nSTOPPED before {name}: ${total:.5f} spent, the limit is ${args.stop_at_usd}")

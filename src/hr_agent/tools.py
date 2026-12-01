@@ -1,6 +1,6 @@
 """Tool contract and the executor: every call goes through `Executor.run`, so no tool can skip a check.
 
-unknown tool -> arguments -> run with a timeout -> response schema. A failure never raises: it becomes a ToolResult
+unknown tool -> arguments -> where their values came from -> run with a timeout -> response schema. A failure never raises: it becomes a ToolResult
 whose text tells the model what went wrong and what it may do.
 """
 import json
@@ -9,9 +9,12 @@ import threading
 import time
 from collections.abc import Callable
 from dataclasses import dataclass, field
+from datetime import date
 from typing import Any
 
 from pydantic import BaseModel, ValidationError
+
+from .provenance import unconfirmed
 
 
 class ToolError(Exception):
@@ -26,6 +29,8 @@ class ToolError(Exception):
 class RequestContext:
     """State of one user request. The model cannot write to it."""
     user_text: str                                             # only what the person wrote
+    caller_id: str | None = None                               # the signed-in user, set by the application
+    today: date = field(default_factory=date.today)
     sources: dict[str, dict] = field(default_factory=dict)     # "S1" -> the chunk a search returned
     seen_ids: set[str] = field(default_factory=set)            # employee codes the HR system itself returned
 
@@ -40,6 +45,7 @@ class Tool:
     check_output: Callable[[Any], dict]          # raises ValueError
     run: Callable[[dict, RequestContext], Any]
     timeout_s: float
+    sources: dict[str, str]                      # parameter -> where its value may come from, see provenance.py
     read_only: bool = True
     transport: str = "local"
 
@@ -49,7 +55,8 @@ class Tool:
 
 
 def local_tool(name: str, description: str, version: str, args: type[BaseModel], output: type[BaseModel],
-               run: Callable[[dict, RequestContext], Any], timeout_s: float, read_only: bool = True) -> Tool:
+               run: Callable[[dict, RequestContext], Any], timeout_s: float, sources: dict[str, str],
+               read_only: bool = True) -> Tool:
     """A tool whose arguments and response are Pydantic models (both must forbid extra fields)."""
     for model in (args, output):
         if model.model_config.get("extra") != "forbid":
@@ -57,14 +64,14 @@ def local_tool(name: str, description: str, version: str, args: type[BaseModel],
     return Tool(name=name, description=description, version=version, input_schema=args.model_json_schema(),
                 check_args=lambda a: args.model_validate(a).model_dump(mode="json"),
                 check_output=lambda o: output.model_validate(o).model_dump(mode="json"),
-                run=run, timeout_s=timeout_s, read_only=read_only)
+                run=run, timeout_s=timeout_s, sources=sources, read_only=read_only)
 
 
 @dataclass
 class ToolResult:
     name: str
     raw_args: str
-    status: str            # ok | unknown_tool | invalid_arguments | timeout | error | bad_response | repeated | not_run
+    status: str            # ok | unknown_tool | invalid_arguments | not_from_user | timeout | error | bad_response | repeated | not_run
     text: str              # what the model reads
     args: dict | None = None
     detail: str | None = None      # for the trace only
@@ -135,6 +142,12 @@ class Executor:
             return result("invalid_arguments",
                           f"ERROR invalid_arguments: {problems(e)}. Correct the call only with values the user gave. "
                           "If a value is missing or wrong, ask the user and do not guess.")
+
+        if asked := unconfirmed(tool.sources, args, self.ctx):
+            return result("not_from_user",
+                          f"ERROR not_from_user: the call did not run. The user did not give: {', '.join(asked)}. Ask "
+                          f"the user for {' and '.join(asked.values())}. Do not guess a value, complete it or suggest "
+                          "one.", args)
 
         key = (name, json.dumps(args, ensure_ascii=False, sort_keys=True))
         self._seen[key] = self._seen.get(key, 0) + 1

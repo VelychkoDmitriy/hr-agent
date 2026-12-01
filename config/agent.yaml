@@ -4,7 +4,7 @@ temperature: 0               # OpenRouter does not list this parameter for the C
 reasoning: false             # false: ask the provider to turn hidden reasoning off; true: the model's default
 system_prompt: v2
 search_tool: v1
-hr_data_tools: v2            # the MCP server must offer exactly this version
+hr_data_tools: v3            # the MCP server must offer exactly this version
 today: "2026-12-01"          # frozen for the demo and the evals, so leave balances do not drift
 
 # USD per 1M tokens, openrouter.ai/api/v1/models on 2026-12-01: check them again before the final runs
