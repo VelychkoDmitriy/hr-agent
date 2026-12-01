@@ -50,6 +50,7 @@ class Tool:
     sources: dict[str, str]                      # parameter -> where its value may come from, see provenance.py
     read_only: bool = True
     transport: str = "local"
+    personal_data: bool = True                   # if it was called, feedback text is not saved; False only for documents
     # a tool that writes must have both; run() is called only after a person's yes, see executor.py
     prepare: Callable[[dict, RequestContext], Prepared] | None = None    # checks everything, writes nothing
     find: Callable[[dict, RequestContext], dict | None] | None = None    # the record of this very action
@@ -61,7 +62,8 @@ class Tool:
 
 def local_tool(name: str, description: str, version: str, args: type[BaseModel], output: type[BaseModel],
                run: Callable[[dict, RequestContext], Any], timeout_s: float, sources: dict[str, str],
-               read_only: bool = True, prepare=None, find=None) -> Tool:
+               read_only: bool = True, prepare=None, find=None,
+               personal_data: bool = True) -> Tool:
     """A tool whose arguments and response are Pydantic models (both must forbid extra fields)."""
     for model in (args, output):
         if model.model_config.get("extra") != "forbid":
@@ -70,7 +72,7 @@ def local_tool(name: str, description: str, version: str, args: type[BaseModel],
                 check_args=lambda a: args.model_validate(a).model_dump(mode="json"),
                 check_output=lambda o: output.model_validate(o).model_dump(mode="json"),
                 run=run, timeout_s=timeout_s, sources=sources, read_only=read_only, prepare=prepare,
-                find=find)
+                find=find, personal_data=personal_data)
 
 
 def problems(e: ValueError) -> str:

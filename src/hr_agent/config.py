@@ -26,6 +26,17 @@ class Limits(Strict):
     max_result_chars: int = Field(ge=200)
 
 
+class MemorySettings(Strict):
+    history_tokens: int = Field(ge=1)
+    keep_tokens: int = Field(ge=1)
+    summary_tokens: int = Field(ge=1)
+    long_term_tokens: int = Field(ge=1)
+    preference_days: int = Field(ge=1)
+    feedback_days: int = Field(ge=1)
+    max_records: int = Field(ge=3)
+    max_chars: int = Field(ge=20)
+
+
 class Price(Strict):
     input: float = Field(ge=0)
     output: float = Field(ge=0)
@@ -42,9 +53,11 @@ class Settings(Strict):
     search_tool: str
     hr_data_tools: str
     leave_tool: str
+    summary_prompt: str
     today: str = Field(pattern=r"^\d{4}-\d{2}-\d{2}$")
     prices: dict[str, Price]
     limits: Limits
+    memory: MemorySettings
 
     @property
     def price(self) -> Price:
@@ -60,3 +73,7 @@ def load_settings(path: Path = ROOT / "config" / "agent.yaml") -> Settings:
 
 def load_system_prompt(version: str) -> str:
     return (PROMPTS / "system" / f"{version}.md").read_text(encoding="utf-8").strip()
+
+
+def load_summary_prompt(version: str) -> str:
+    return (PROMPTS / "summary" / f"{version}.md").read_text(encoding="utf-8").strip()

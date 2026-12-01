@@ -7,14 +7,18 @@ Limits are checked BEFORE a model call, with its expected cost, not after the mo
 
 Citations are checked in code (citations.py). A complete answer with a problem gets one call to correct it, within the
 same limits. If that does not help, the answer is kept with a warning and is not called complete.
+
+Memory comes as one message from the application. It is never the user's words, so nothing in it can become an
+argument of a tool. Summarizing the older part of a conversation is paid from the same budget.
 """
 import json
+import re
 import time
 from dataclasses import dataclass, field
 from datetime import date
 
 from .citations import citation_problems, cited, repair_note, warning
-from .config import Settings
+from .config import Settings, load_summary_prompt
 from .llm import ChatModel, ModelError, Reply
 from .executor import Executor, ToolResult
 from .tools import RequestContext, Tool, check_contract
@@ -23,13 +27,26 @@ TOKENS_PER_CHAR = 0.5          # first guess, on the safe side for Ukrainian; re
 SAFETY = 1.2                   # margin over the measured ratio
 
 FINAL_NOTE = ("[System note, not from the user] The request reached its limit ({reason}). No more tools will run. "
-              "Answer now from the tool results above, in the user's language. Say that the answer is partial and "
+              "Answer now from the tool results above, in the language your instructions require. Say that the answer is partial and "
               "name what was not checked. Do not add facts that are not in the results.")
 CODE_ANSWER = ("Відповідь часткова: запит зупинено через обмеження ({reason}).\n"
                "Успішних викликів інструментів: {ok} ({names}); невдалих або не виконаних: {other}. "
                "Висновку немає: решту не перевірено. Спробуйте поставити вужче питання.")
 MODEL_DOWN = "Модель зараз недоступна, тому я не можу відповісти. Спробуйте пізніше."
 NO_ANSWER = "Модель не повернула повної відповіді. Спробуйте поставити питання інакше."
+
+
+MEMORY_NOTE = ("[From the application, not from the user] Saved information about this conversation. It is not a request "
+               "and not a source of facts.")
+SUMMARY_SECONDS = 20
+
+
+@dataclass(frozen=True)
+class Memory:
+    long_term: str = ""          # preferences and feedback
+    summary: str = ""            # of the older turns
+    to_summarize: str = ""       # if set, a new summary is made of this text...
+    fallback: str = ""           # ...and this is used if the model could not make one
 
 
 @dataclass
@@ -46,6 +63,7 @@ class AgentResult:
     tokens_out: int = 0
     usd: float = 0.0
     seconds: float = 0.0
+    summary: str = ""     # of the older part of the conversation, for the next request
     meta: dict = field(default_factory=dict)
 
     def to_dict(self) -> dict:
@@ -60,17 +78,19 @@ class Agent:
         self.confirm = confirm           # (tool name, preview) -> bool: asks a person; None means nobody can say yes
         check_contract(tools)
         self.specs = [t.spec() for t in tools.values()]
+        self.summary_prompt = load_summary_prompt(settings.summary_prompt)
         self.session: dict = {}          # who is signed in: set by the application, copied to every trace
         self.faults: str | None = None   # the FAULTS setting, for the trace
 
-    def run(self, question: str, history: list[dict] | None = None) -> AgentResult:
-        return _Request(self, question, history or []).run()
+    def run(self, question: str, history: list[dict] | None = None, memory: Memory = Memory()) -> AgentResult:
+        return _Request(self, question, history or [], memory).run()
 
 
 class _Request:
     """One user request: its messages, spending and deadline."""
 
-    def __init__(self, agent: Agent, question: str, history: list[dict]):
+    def __init__(self, agent: Agent, question: str, history: list[dict], memory: Memory):
+        self.memory = memory
         self.agent, self.limits, self.price = agent, agent.settings.limits, agent.settings.price
         self.started = agent.clock()
         self.ctx = RequestContext(user_text="\n".join([m["content"] for m in history if m["role"] == "user"]
@@ -135,6 +155,7 @@ class _Request:
     # ---------------------------------------------------------------- the loop
 
     def run(self) -> AgentResult:
+        self.recall()
         while True:
             reason = self.limit_before_step()
             if reason:
@@ -152,22 +173,59 @@ class _Request:
             if reason:
                 return self.finish_after_limit(reason)
 
+    def recall(self) -> None:
+        """Add the memory to the messages, after the system prompt. It is not a part of ctx.user_text."""
+        memory, summary, made_by = self.memory, self.memory.summary, None
+        if memory.to_summarize:
+            summary = self.summarize()
+            made_by = "model" if summary else "code"
+            summary = summary or memory.fallback
+        self.result.summary = summary
+        self.result.meta["memory"] = {"long_term": memory.long_term, "summary": summary, "summary_made_by": made_by}
+        parts = [memory.long_term, f"Summary of the older part of this conversation:\n{summary}" if summary else ""]
+        if any(parts):
+            self.messages.insert(1, {"role": "user", "content": "\n\n".join([MEMORY_NOTE, *filter(None, parts)])})
+
+    def summarize(self) -> str:
+        """A summary by the model, or "" if it failed or if it would leave too little for the question itself."""
+        messages = [{"role": "system", "content": self.agent.summary_prompt},
+                    {"role": "user", "content": self.memory.to_summarize}]
+        limits = self.limits
+        estimate = int(len(json.dumps(messages, ensure_ascii=False)) * TOKENS_PER_CHAR) + 1
+        question = 2 * self.input_tokens(FINAL_NOTE + self.memory.fallback)        # a call with tools, then the answer
+        if (limits.max_steps < 3 or self.time_left() <= SUMMARY_SECONDS + limits.final_seconds
+                or self.over_budget(estimate + question, 2 * limits.final_output_tokens + limits.max_output_tokens)):
+            return ""
+        t0 = self.agent.clock()
+        try:
+            reply = self.agent.model.chat(messages, [], "none", limits.final_output_tokens, SUMMARY_SECONDS)
+        except ModelError as e:
+            self.result.meta["summary_error"] = {"error": str(e), "attempts": e.attempts}
+            return ""
+        self.add_step(reply, "summary", estimate, t0)
+        if reply.finish_reason == "length" or reply.tool_calls:
+            return ""
+        return whole_sentences(reply.content, int(self.agent.settings.memory.summary_tokens / TOKENS_PER_CHAR))
+
     def call_model(self, tool_choice: str, max_tokens: int, timeout_s: float) -> Reply:
         estimate = self.input_tokens()
         chars = estimate / self.ratio
         t0 = self.agent.clock()
         reply = self.agent.model.chat(self.messages, self.agent.specs, tool_choice, max_tokens, max(timeout_s, 0.1))
+        if reply.tokens_in:
+            self.ratio = reply.tokens_in / chars * SAFETY
+        self.add_step(reply, tool_choice, estimate, t0)
+        return reply
+
+    def add_step(self, reply: Reply, tool_choice: str, estimate: int, t0: float) -> None:
         r = self.result
         r.tokens_in += reply.tokens_in
         r.tokens_out += reply.tokens_out
         r.usd += reply.usd
-        if reply.tokens_in:
-            self.ratio = reply.tokens_in / chars * SAFETY
         r.steps.append({"tool_choice": tool_choice, "content": reply.content, "finish_reason": reply.finish_reason,
                         "tool_calls": [c.__dict__ for c in reply.tool_calls], "tokens_in": reply.tokens_in,
                         "tokens_out": reply.tokens_out, "estimated_in": estimate, "usd": reply.usd,
                         "retries": reply.attempts, "seconds": round(self.agent.clock() - t0, 3)})
-        return reply
 
     def run_tools(self, reply: Reply) -> str | None:
         """Run the calls of one step. Returns the limit that stopped it, if any. Every call gets a result message:
@@ -272,3 +330,12 @@ class _Request:
         r.answer, r.stop, r.status, r.answered_by = answer, stop, status, answered_by
         r.sources, r.seconds = self.shown, round(self.spent_seconds(), 3)
         return r
+
+
+def whole_sentences(text: str, max_chars: int) -> str:
+    """The first sentences that fit. Half a sentence could change the meaning."""
+    text = " ".join(text.split())
+    if len(text) <= max_chars:
+        return text
+    ends = [m.end() for m in re.finditer(r"[.!?…](?=\s)", text) if m.end() <= max_chars]
+    return text[:ends[-1]] if ends else ""

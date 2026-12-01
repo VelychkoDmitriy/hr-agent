@@ -71,7 +71,7 @@ def make_search_tool(version: str, search: Callable[[str, dict | None], Found] |
                 "left_out": sum(c["chunk_id"] not in shown for c, _ in found)}
 
     return local_tool("search_documents", spec["description"], spec["version"], SearchArgs, Passages, run, TIMEOUT_S,
-                      sources={"query": "free", "include_outdated": "free"})
+                      sources={"query": "free", "include_outdated": "free"}, personal_data=False)
 
 
 def _passage(chunk: dict, source_id: str, other_versions: list[str]) -> dict:

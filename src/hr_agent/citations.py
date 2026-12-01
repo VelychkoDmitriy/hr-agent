@@ -36,7 +36,7 @@ def repair_note(found: dict) -> str:
     for source_id, others in found.get("missing_versions", {}).items():
         lines.append(f"- {source_id} has another version that is also marked as current: {', '.join(others)}. Give "
                      "both rules with their edition dates, cite both, say that they conflict, and suggest asking HR.")
-    return "\n".join([*lines, "Write the whole corrected answer in the language of the user's question. Keep the other "
+    return "\n".join([*lines, "Write the whole corrected answer in the same language as that answer. Keep the other "
                               "facts and citations. Do not mention this check."])
 
 
