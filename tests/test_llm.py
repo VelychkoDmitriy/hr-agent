@@ -201,3 +201,10 @@ def test_our_own_mistake_is_not_billed():
 def test_an_error_of_the_client_thread_is_not_lost():
     with pytest.raises(KeyError):
         Api(KeyError("bug")).ask()
+
+
+def test_the_answer_says_which_model_and_provider_made_it():
+    answer = response()
+    answer.model, answer.provider, answer.id = "anthropic/claude-haiku-5.5", "Anthropic", "gen-1"
+    assert Api(answer).ask().served_by == {"model": "anthropic/claude-haiku-5.5", "provider": "Anthropic", "id": "gen-1"}
+    assert Api(response()).ask().served_by == {"model": None, "provider": None, "id": None}

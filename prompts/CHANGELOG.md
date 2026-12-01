@@ -63,3 +63,8 @@ A released version is never edited. A change is a new file and an entry here.
 - Two answers were cut by the length limits, some had over 200 words: usually up to 150 words. The limits stay.
 - summary v1 repeated the answers and was cut at 800 tokens: summary v2 has at most 100 words, what the user said goes
   first, and answers are left out because facts are checked again anyway.
+
+## tools/create_leave_request v2 (2026-12-01)
+- The year limit: the agent offered to create a request for next March, but the code accepts only the year of the known
+  balance (review of stage 5, F11).
+- Ask for the whole period in one message: the code takes it from one phrase or a short answer (F3).

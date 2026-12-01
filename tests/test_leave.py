@@ -358,3 +358,28 @@ def test_a_pipe_cannot_confirm(monkeypatch):
 def test_the_database_is_not_in_git():
     ignored = (Path(cli.ROOT) / ".gitignore").read_text(encoding="utf-8")
     assert "runtime/" in ignored
+
+
+# ---------------------------------------------------------------- the review of stage 5 (F9, F11)
+
+def test_the_same_period_from_another_person_is_not_the_same_request(world):
+    assert statuses(world.run(create(), Reply("ok"), person=Person(True))) == ["ok"]
+    person = Person(True)
+    r = world.run(create(), Reply("no"), person=person, caller="E-0005", question="Подай заявку з 14 по 20 грудня")
+    assert statuses(r) == ["overlap"] and person.asked == [], "the request of the manager is not shown as one's own"
+    assert [x["created_by"] for x in world.rows()] == ["E-0003"]
+
+
+def test_rights_are_checked_before_an_existing_request_is_shown(world):
+    """The rights may have changed after the request was made."""
+    start, end = date(2026, 12, 14), date(2026, 12, 20)
+    LeaveStore(world.db).create(idempotency_key("E-0003", "E-0001", start, end), "E-0003", "E-0001", start, end, 20)
+    r = world.run(create(employee_id="E-0001"), Reply("no"), person=Person(True),
+                  question="Подай заявку для E-0001 з 14 по 20 грудня")
+    assert statuses(r) == ["access_denied"] and "LR-" not in r.tool_calls[0]["text"]
+
+
+def test_the_description_tells_the_model_about_the_year_limit(world):
+    world.run(Reply("ok"))
+    tool = next(t["function"] for t in world.model.calls[0]["tools"] if t["function"]["name"] == "create_leave_request")
+    assert "another year" in tool["description"] and "2026" not in tool["description"]

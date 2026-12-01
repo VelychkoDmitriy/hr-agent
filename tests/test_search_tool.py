@@ -176,8 +176,43 @@ def test_holdout_documents_are_searched_only_in_the_final_run(monkeypatch):
     assert "holdout.jsonl" in corpus_files()
 
 
+def is_final_run(path, results):
+    return path.relative_to(results).parts[0].startswith("final_")
+
+
 def test_no_saved_run_has_seen_a_holdout_document():
+    results = ROOT / "evals/results"
     names = [p.stem for p in (ROOT / "data/added/holdout").glob("*.md")]
-    seen = [str(p) for p in (ROOT / "evals/results").rglob("*.json") if not p.name.startswith("search_")
-            and "final" not in p.as_posix() and any(n in p.read_text(encoding="utf-8") for n in names)]
-    assert names and not seen
+    runs = [p for p in results.rglob("*.json") if not p.name.startswith("search_") and not is_final_run(p, results)]
+    assert names and not [str(p) for p in runs if any(n in p.read_text(encoding="utf-8") for n in names)]
+
+
+@pytest.mark.parametrize("weak, strong", [("company_policy", "law"), ("law", "company_policy")])
+def test_each_group_has_a_guaranteed_place_at_the_top(weak, strong):
+    """Review, F9: the main decision about the search had no test. One group is always less relevant here."""
+    from hr_agent.search import Hit, Index
+    asked = {}
+
+    def hybrid(q, n, filters):
+        kind = weak if weak in filters["doc_type"] else strong
+        asked[kind] = n
+        assert filters["is_current"] is True
+        return [Hit({"chunk_id": f"{kind}#{i}", "doc_type": kind}, 0.0, i) for i in range(n)]
+
+    def rerank(q, pool, k):
+        scored = [Hit(h.chunk, (10 if h.chunk["doc_type"] == strong else -10) - h.rank / 100, 0) for h in pool]
+        return sorted(scored, key=lambda h: -h.score)[:k]
+
+    index = Index.__new__(Index)
+    index.hybrid, index.rerank = hybrid, rerank
+    hits = index.agent_search("q", 5, {"is_current": True})
+    assert [h.chunk["doc_type"] for h in hits] == [strong, weak, strong, strong, strong]
+    assert [h.rank for h in hits] == [1, 2, 3, 4, 5] and len({h.chunk["chunk_id"] for h in hits}) == 5
+    assert asked == {"company_policy": 10, "law": 20}
+
+
+def test_only_folders_of_final_runs_may_have_holdout_documents(tmp_path):
+    """The word "final" in a parent folder of the project must not switch the check off."""
+    root = tmp_path / "final" / "evals" / "results"
+    assert not is_final_run(root / "smoke" / "a.json", root) and not is_final_run(root / "smoke" / "final.json", root)
+    assert is_final_run(root / "final_2026-12-05" / "run1" / "a.json", root)

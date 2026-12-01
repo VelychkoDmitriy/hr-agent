@@ -1,9 +1,11 @@
 """Puts the agent together for one signed-in user: the model, the search, the HR data server and the system prompt."""
+import hashlib
+import subprocess
 from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
 
-from .config import ROOT, Settings, load_system_prompt
+from .config import CORPUS, ROOT, Settings, corpus_files, load_system_prompt
 from .faults import parse_faults, with_faults
 from .leave import LeaveStore, make_leave_tool
 from .llm import ChatModel
@@ -18,6 +20,28 @@ def session_prompt(settings: Settings, caller_id: str, server_instructions: str)
     return (f"{load_system_prompt(settings.system_prompt)}\n\n"
             f"HR data server\n{server_instructions}\n\n"
             f"Session\nToday: {settings.today}. Signed-in user: {caller_id}.")
+
+
+def git_state(root: Path = ROOT) -> dict:
+    """The commit, and whether anything else changed. The results that a run writes do not count."""
+    def git(*args: str) -> str | None:
+        try:
+            done = subprocess.run(["git", *args], cwd=root, capture_output=True, text=True, encoding="utf-8",
+                                  errors="replace", timeout=10)
+        except (OSError, subprocess.TimeoutExpired):
+            return None
+        return done.stdout.strip() if done.returncode == 0 else None
+
+    commit = git("rev-parse", "HEAD")
+    changes = git("status", "--porcelain", "--", ".", ":(exclude)evals/results") if commit else None
+    return {"commit": commit, "uncommitted_changes": None if changes is None else bool(changes)}
+
+
+def run_info() -> dict:
+    """What a saved run used besides its settings."""
+    files = corpus_files()
+    return {**git_state(), "holdout_documents": "holdout.jsonl" in files,
+            "corpus_sha256": {name: hashlib.sha256((CORPUS / name).read_bytes()).hexdigest() for name in files}}
 
 
 @contextmanager
@@ -36,5 +60,6 @@ def open_agent(model: ChatModel, settings: Settings, caller_id: str, search_tool
         agent = Agent(model, tools, session_prompt(settings, caller_id, hr.instructions), settings,
                       confirm=confirm, **agent_options)
         agent.faults = faults or None
+        agent.run_info = run_info()
         agent.session = {"caller_id": caller_id, "today": settings.today}
         yield agent

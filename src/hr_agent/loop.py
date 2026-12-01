@@ -85,6 +85,7 @@ class Agent:
         self.summary_prompt = load_summary_prompt(settings.summary_prompt)
         self.session: dict = {}          # who is signed in: set by the application, copied to every trace
         self.faults: str | None = None   # the FAULTS setting, for the trace
+        self.run_info: dict = {}         # the commit and the documents, for the trace
 
     def run(self, question: str, history: list[dict] | None = None, memory: Memory = Memory()) -> AgentResult:
         return _Request(self, question, history or [], memory).run()
@@ -111,7 +112,8 @@ class _Request:
             "reasoning": agent.settings.reasoning, "temperature": agent.settings.temperature,
             "system_prompt": agent.settings.system_prompt,
             "tools": {t.name: {"version": t.version, "transport": t.transport} for t in agent.tools.values()},
-            "session": agent.session, "faults": agent.faults, "limits": self.limits.model_dump()})
+            "session": agent.session, "faults": agent.faults, "run": agent.run_info,
+            "limits": self.limits.model_dump()})
 
     # ---------------------------------------------------------------- spending
 
@@ -245,7 +247,7 @@ class _Request:
         r.steps.append({"tool_choice": tool_choice, "content": reply.content, "finish_reason": reply.finish_reason,
                         "tool_calls": [c.__dict__ for c in reply.tool_calls], "tokens_in": reply.tokens_in,
                         "tokens_out": reply.tokens_out, "estimated_in": estimate, "usd": reply.usd,
-                        "retries": reply.attempts, "seconds": round(self.agent.clock() - t0, 3)})
+                        "retries": reply.attempts, "served_by": reply.served_by, "seconds": round(self.agent.clock() - t0, 3)})
 
     def run_tools(self, reply: Reply) -> str | None:
         """Run the calls of one step. Returns the limit that stopped it, if any. Every call gets a result message:

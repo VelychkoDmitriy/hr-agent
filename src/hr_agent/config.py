@@ -1,4 +1,5 @@
 """Settings from config/agent.yaml. Unknown or missing keys stop the start."""
+import os
 from pathlib import Path
 
 import yaml
@@ -6,6 +7,14 @@ from pydantic import BaseModel, ConfigDict, Field
 
 ROOT = Path(__file__).resolve().parents[2]
 PROMPTS = ROOT / "prompts"
+CORPUS = ROOT / "data" / "corpus"
+
+
+def corpus_files(holdout: bool | None = None) -> tuple[str, ...]:
+    """The holdout documents are searched only in the final run (HR_HOLDOUT_DOCS=1)."""
+    if holdout is None:
+        holdout = os.environ.get("HR_HOLDOUT_DOCS") == "1"
+    return ("chunks.jsonl", "added.jsonl") + (("holdout.jsonl",) if holdout else ())
 
 
 class Strict(BaseModel):

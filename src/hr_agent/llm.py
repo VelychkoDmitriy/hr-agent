@@ -33,6 +33,7 @@ class Reply:
     usd: float = 0.0
     finish_reason: str = "stop"
     attempts: list[dict] = field(default_factory=list)       # failed attempts and the pauses after them
+    served_by: dict | None = None      # the model and provider that really answered, and the id of the answer
     reasoning_details: list | None = None                    # goes back to the model unchanged with its tool calls
 
 
@@ -138,4 +139,5 @@ class OpenRouterModel:
         reported = getattr(usage, "cost", None)        # OpenRouter's own figure; the budget uses the larger one
         return Reply(choice.message.content or "", calls, usage.prompt_tokens, usage.completion_tokens,
                      max(ours, float(reported or 0)), choice.finish_reason or "", attempts,
+                     {k: getattr(response, k, None) for k in ("model", "provider", "id")},
                      getattr(choice.message, "reasoning_details", None))

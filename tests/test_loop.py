@@ -396,3 +396,37 @@ def test_a_failed_call_and_a_failed_summary_count_too():
 def test_a_failed_attempt_that_is_not_billed_does_not_count():
     r = make(Model(ModelError("RateLimitError", [{"attempt": 1, "error": "RateLimitError", "pause_s": 0}]))).run("q")
     assert r.unconfirmed_usd == 0
+
+
+# ---------------------------------------------------------------- the review of stage 5 (F9, F10)
+
+def test_the_next_estimate_has_a_margin_over_the_measured_ratio():
+    r = make(Model(calls({"q": "one"}), Reply("done"))).run("question")
+    assert r.steps[1]["estimated_in"] >= 1.19 * r.steps[1]["tokens_in"]
+
+
+def test_a_summary_cannot_take_the_time_of_the_question():
+    asked = []
+
+    class Timed(Model):
+        def chat(self, messages, tools, tool_choice, max_tokens, timeout_s):
+            asked.append((bool(tools), timeout_s))
+            return super().chat(messages, tools, tool_choice, max_tokens, timeout_s)
+
+    make(Timed(Reply("done")), max_seconds=120).run("question", memory=Memory(to_summarize="old", fallback="f"))
+    assert asked[0] == (False, 20) and asked[1][0]
+    asked.clear()
+    make(Timed(Reply("done")), max_seconds=30).run("question", memory=Memory(to_summarize="old", fallback="f"))
+    assert [tools for tools, _ in asked] == [True], "no time for a summary"
+
+
+def test_the_trace_shows_who_answered_and_what_the_run_used():
+    class Served(Model):
+        def chat(self, *args):
+            return replace(super().chat(*args), served_by={"model": "m-1", "provider": "p", "id": "gen-1"})
+
+    agent = make(Served(Reply("done")))
+    agent.run_info = {"commit": "abc"}
+    r = agent.run("question")
+    assert r.steps[0]["served_by"] == {"model": "m-1", "provider": "p", "id": "gen-1"}
+    assert r.to_dict()["meta"]["run"] == {"commit": "abc"}

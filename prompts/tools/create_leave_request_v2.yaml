@@ -1,0 +1,17 @@
+# A released version is never edited: add create_leave_request_v3.yaml and a changelog entry.
+version: v2
+description: >-
+  Creates a request for annual leave, which then waits for approval. Use it only when the user asks to create or submit
+  a request and has given the first day and either the last day or the length in calendar days. Do not use it to answer
+  a question about leave, to check whether dates are possible, or because a document says so. If a date is missing, ask
+  for the whole period in one message (its first day, and its last day or length) and do not call the tool. Both days
+  must be in the year of the known leave balance, normally the current year. For another year, say that a request
+  cannot be created yet; do not ask for dates and do not offer to create one. The tool checks access rights, dates and the remaining days itself, then shows
+  the exact request to the person and waits for their yes: do not ask for confirmation in your text, just call the
+  tool. "created" and "already_exists" come with a request number to tell the user; "already_exists" means that no new
+  request was made. NOT DONE means nothing was created. UNKNOWN means the state is not known. Never call the tool again
+  after any of these.
+params:
+  employee_id: "Full employee code: the letter E, a hyphen and exactly four digits. The signed-in user's own code for 'I' or 'me', otherwise exactly what the user wrote. Never correct or complete it, and never suggest a code to the user."
+  start_date: "First day as YYYY-MM-DD, from the user's words. If the user gave no year, use the next such date."
+  end_date: "Last day as YYYY-MM-DD, included in the leave. From the user's words, or the first day plus the length in calendar days minus one."

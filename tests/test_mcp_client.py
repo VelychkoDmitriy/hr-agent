@@ -303,3 +303,39 @@ def test_signed_in_user_must_be_set(monkeypatch, value):
     with pytest.raises(McpStartError):
         caller_from_environment(value)
     assert caller_from_environment("E-0003") == "E-0003"
+
+
+# ---------------------------------------------------------------- what a run used (review, F10)
+
+def test_a_run_records_its_code_and_documents(monkeypatch, tmp_path):
+    from hr_agent.app import run_info
+    monkeypatch.delenv("HR_HOLDOUT_DOCS", raising=False)
+    ordinary = run_info()
+    monkeypatch.setenv("HR_HOLDOUT_DOCS", "1")
+    final = run_info()
+    assert ordinary["holdout_documents"] is False and final["holdout_documents"] is True
+    assert set(ordinary["corpus_sha256"]) == {"chunks.jsonl", "added.jsonl"}
+    assert final["corpus_sha256"] == {**ordinary["corpus_sha256"], "holdout.jsonl": final["corpus_sha256"]["holdout.jsonl"]}
+    with open_agent(Model(Reply("ok")), SETTINGS, "E-0003", make_search_tool(SETTINGS.search_tool, lambda q, f: []),
+                    real(), leave_db=tmp_path / "leave.db") as agent:
+        assert agent.run("Привіт").meta["run"] == run_info()
+
+
+def test_git_state_of_a_run(tmp_path):
+    import subprocess
+    from hr_agent.app import git_state
+    assert git_state(tmp_path) == {"commit": None, "uncommitted_changes": None}, "a copy without Git still works"
+
+    def git(*args):
+        subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.com", *args], cwd=tmp_path, check=True,
+                       capture_output=True)
+    git("init")
+    (tmp_path / "a.txt").write_text("1")
+    git("add", "."), git("commit", "-m", "x")
+    clean = git_state(tmp_path)
+    assert len(clean["commit"]) == 40 and clean["uncommitted_changes"] is False
+    (tmp_path / "evals/results/run").mkdir(parents=True)
+    (tmp_path / "evals/results/run/new.json").write_text("{}")
+    assert git_state(tmp_path) == clean, "the results of the run itself are not a change"
+    (tmp_path / "a.txt").write_text("2")
+    assert git_state(tmp_path)["uncommitted_changes"] is True

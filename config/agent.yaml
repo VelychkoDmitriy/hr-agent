@@ -8,7 +8,7 @@ reasoning: true
 system_prompt: v6
 search_tool: v2
 hr_data_tools: v3            # the MCP server must offer exactly this version
-leave_tool: v1
+leave_tool: v2
 summary_prompt: v2
 today: "2026-12-01"          # frozen for the demo and the evals, so leave balances do not drift
 

@@ -22,8 +22,9 @@ from qdrant_client import QdrantClient
 from qdrant_client.models import Distance, FieldCondition, Filter, MatchAny, MatchValue, PointStruct, VectorParams
 from rank_bm25 import BM25Okapi
 
-ROOT = Path(__file__).resolve().parents[2]
-PROCESSED = ROOT / "data" / "corpus"
+from .config import CORPUS, ROOT, corpus_files
+
+PROCESSED = CORPUS
 INDEX = ROOT / "data" / "index"
 CACHE = ROOT / "runtime" / "cache"     # git-ignored: a query is what a user wrote, it must not be committed
 
@@ -168,13 +169,6 @@ class Hit:
     chunk: dict
     score: float
     rank: int
-
-
-def corpus_files(holdout: bool | None = None) -> tuple[str, ...]:
-    """The holdout documents are searched only in the final run (HR_HOLDOUT_DOCS=1)."""
-    if holdout is None:
-        holdout = os.environ.get("HR_HOLDOUT_DOCS") == "1"
-    return ("chunks.jsonl", "added.jsonl") + (("holdout.jsonl",) if holdout else ())
 
 
 class Index:

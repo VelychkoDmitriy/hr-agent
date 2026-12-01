@@ -25,6 +25,7 @@ CREATE TABLE IF NOT EXISTS records (
 PREFERENCES = ("language", "style")
 FEEDBACK = ("good", "bad", "fix")
 LANGUAGES = {"українська": "Ukrainian", "англійська": "English", "ukrainian": "Ukrainian", "english": "English"}
+STYLES = ("коротко", "дуже коротко", "докладно", "списком", "простими словами")      # free text could hold personal data
 
 # wider than the code the HR system accepts: a code with a typo or a space is still about an employee
 PERSONAL = [re.compile(r"(?<!\w)[EeЕе][\W_]{0,2}\d{3,}"), re.compile(r"\S@\S"), re.compile(r"\d(?:[\s().+-]{0,3}\d){8,}")]        # 9 digits: a full date has 8
@@ -79,8 +80,10 @@ class MemoryStore:
             if text.strip().lower() not in LANGUAGES:
                 raise MemoryRefused("мова відповідей може бути українською або англійською")
             text = LANGUAGES[text.strip().lower()]
-        elif not text.strip():
-            raise MemoryRefused("опишіть бажаний стиль")
+        else:
+            text = " ".join(text.lower().split())
+            if text not in STYLES:
+                raise MemoryRefused(f"стиль може бути таким: {', '.join(STYLES)}")
         self._save(user_id, kind, kind, "", clean(text, self.settings.max_chars), {},
                    self.settings.preference_days)
 
