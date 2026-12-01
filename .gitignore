@@ -1,0 +1,8 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# runtime state: memory, feedback, leave requests, traces of manual chats
+runtime/
+*.log

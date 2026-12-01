@@ -1,0 +1,16 @@
+# search (from block 2): local ONNX embeddings + reranker, in-memory Qdrant, BM25 over Ukrainian lemmas
+fastembed==0.9.1
+qdrant-client==1.20.0
+rank-bm25==0.2.2
+pymorphy3==2.0.6
+pymorphy3-dicts-uk==2.4.1.1.1663094765
+numpy==2.5.5
+# agent: model through OpenRouter, MCP server and client
+openai==3.57.0
+mcp==2.3.0
+pydantic>=2.11,<3
+jsonschema>=4.23,<5
+python-dotenv==1.2.4
+PyYAML==6.0.4
+# tests
+pytest>=8.3,<10
