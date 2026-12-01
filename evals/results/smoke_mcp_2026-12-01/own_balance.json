@@ -1,0 +1,99 @@
+{
+ "answer": "Станом на 1 грудня 2026 року у вас залишилось **13 днів** відпустки за 2026 рік.\n\nДані з HR-системи: основна відпустка 26 днів, додатково 1 день за стаж, використано 14 днів.",
+ "stop": "answered",
+ "status": "complete",
+ "answered_by": "model",
+ "steps": [
+  {
+   "tool_choice": "auto",
+   "content": "Перевірю ваш залишок відпустки.",
+   "finish_reason": "tool_calls",
+   "tool_calls": [
+    {
+     "id": "toolu_01MLGXkpwP3m8iCuSRgZegHX",
+     "name": "get_leave_balance",
+     "arguments": "{\"employee_id\": \"E-0005\"}"
+    }
+   ],
+   "tokens_in": 2618,
+   "tokens_out": 74,
+   "estimated_in": 3639,
+   "usd": 0.0002988,
+   "retries": [],
+   "seconds": 1.375
+  },
+  {
+   "tool_choice": "auto",
+   "content": "Станом на 1 грудня 2026 року у вас залишилось **13 днів** відпустки за 2026 рік.\n\nДані з HR-системи: основна відпустка 26 днів, додатково 1 день за стаж, використано 14 днів.",
+   "finish_reason": "stop",
+   "tool_calls": [],
+   "tokens_in": 2765,
+   "tokens_out": 85,
+   "estimated_in": 3346,
+   "usd": 0.000319,
+   "retries": [],
+   "seconds": 1.125
+  }
+ ],
+ "tool_calls": [
+  {
+   "step": 1,
+   "name": "get_leave_balance",
+   "raw_args": "{\"employee_id\": \"E-0005\"}",
+   "status": "ok",
+   "text": "{\"employee_id\": \"E-0005\", \"year\": 2026, \"base_days\": 26, \"service_days\": 1, \"used_days\": 14, \"remaining_days\": 13, \"as_of\": \"2026-12-01\"}",
+   "args": {
+    "employee_id": "E-0005"
+   },
+   "detail": null,
+   "version": "v2",
+   "transport": "mcp",
+   "seconds": 0.01
+  }
+ ],
+ "sources": {},
+ "tokens_in": 5383,
+ "tokens_out": 159,
+ "usd": 0.0006178,
+ "seconds": 2.5,
+ "meta": {
+  "question": "Скільки днів відпустки в мене лишилось?",
+  "model": "anthropic/claude-haiku-5.5",
+  "system_prompt": "v2",
+  "tools": {
+   "search_documents": {
+    "version": "v1",
+    "transport": "local"
+   },
+   "get_employee": {
+    "version": "v2",
+    "transport": "mcp"
+   },
+   "get_leave_balance": {
+    "version": "v2",
+    "transport": "mcp"
+   },
+   "list_department_leaves": {
+    "version": "v2",
+    "transport": "mcp"
+   }
+  },
+  "session": {
+   "caller_id": "E-0005",
+   "today": "2026-12-01"
+  },
+  "limits": {
+   "max_steps": 8,
+   "max_tool_calls": 12,
+   "max_calls_per_step": 4,
+   "max_tokens": 40000,
+   "max_usd": 0.02,
+   "max_seconds": 120.0,
+   "max_repeats": 2,
+   "max_output_tokens": 1500,
+   "final_output_tokens": 800,
+   "final_seconds": 15.0,
+   "max_result_chars": 8000
+  }
+ }
+}

@@ -27,6 +27,7 @@ class RequestContext:
     """State of one user request. The model cannot write to it."""
     user_text: str                                             # only what the person wrote
     sources: dict[str, dict] = field(default_factory=dict)     # "S1" -> the chunk a search returned
+    seen_ids: set[str] = field(default_factory=set)            # employee codes the HR system itself returned
 
 
 @dataclass(frozen=True)

@@ -21,7 +21,8 @@ def session_prompt(settings: Settings, caller_id: str, server_instructions: str)
 def open_agent(model: ChatModel, settings: Settings, caller_id: str, search_tool: Tool | None = None,
                server=None) -> Iterator[Agent]:
     """`search_tool` and `server` are replaced in tests."""
-    with HrDataClient(server or server_params(caller_id, settings.today), settings.hr_data_tools) as hr:
+    with HrDataClient(server or server_params(caller_id, settings.today), settings.hr_data_tools,
+                      caller_id) as hr:
         search = search_tool or make_search_tool(settings.search_tool)
         tools = {search.name: search, **hr.tools}
         if found := lint(tools):

@@ -43,6 +43,8 @@ GUARDS = [   # (what is switched off, file, code, replacement)
      "check_args=lambda args: _checked(check_in, args)", "check_args=lambda args: args"),
     ("MCP response checked by the client", "src/hr_agent/mcp_client.py",
      "check_output=lambda output: _checked(check_out, output)", "check_output=lambda output: output"),
+    ("guessed employee code", "src/hr_agent/mcp_client.py",
+     "        self._refuse_guessed_code(args, ctx)\n", ""),
     ("no API key for the server", "src/hr_agent/mcp_client.py",
      'env = {"HR_CALLER_ID"', 'env = {**os.environ, "HR_CALLER_ID"'),
     ("access check", "src/hr_mcp/store.py", "if e is None or not (", "if e is None or False and not ("),

@@ -25,6 +25,8 @@ from .tools import RequestContext, Tool, ToolError
 ALLOWED_TOOLS = ("get_employee", "get_leave_balance", "list_department_leaves")
 TIMEOUT_S = 5
 START_TIMEOUT_S = 20
+# a code as people write it: any case, a Cyrillic "Е" (the other keyboard layout), any kind of hyphen
+WRITTEN_CODE = re.compile(r"(?<!\w)[EeЕе][-‐‑–](\d{4})(?!\w)")
 LOG = ROOT / "runtime" / "mcp_server.log"
 
 
@@ -45,8 +47,10 @@ class HrDataClient:
     `server` is StdioServerParameters, or an in-memory MCPServer in tests.
     """
 
-    def __init__(self, server: Any, expected_version: str, log_path: Path = LOG, timeout_s: float = TIMEOUT_S):
+    def __init__(self, server: Any, expected_version: str, caller_id: str, log_path: Path = LOG,
+                 timeout_s: float = TIMEOUT_S):
         self.server, self.expected_version, self.timeout_s = server, expected_version, timeout_s
+        self.caller_id = caller_id
         self.log_path = log_path
         self.tools: dict[str, Tool] = {}
         self.instructions = ""
@@ -126,6 +130,7 @@ class HrDataClient:
                     timeout_s=self.timeout_s, read_only=True, transport="mcp")
 
     def _call(self, name: str, args: dict, ctx: RequestContext) -> Any:
+        self._refuse_guessed_code(args, ctx)
         client, loop = self._client, self._loop
         if client is None or loop is None or loop.is_closed():
             raise ToolError("unavailable", "the HR data service is not running")
@@ -142,7 +147,22 @@ class HrDataClient:
             raise ToolError("unavailable", "the HR data service does not respond") from e
         if result.is_error:
             raise _tool_error(" ".join(c.text for c in result.content if c.type == "text"))
+        if isinstance(result.structured_content, dict):
+            ctx.seen_ids.update(x["employee_id"] for x in result.structured_content.get("leaves") or []
+                                if isinstance(x, dict) and "employee_id" in x)
         return result.structured_content
+
+    def _refuse_guessed_code(self, args: dict, ctx: RequestContext) -> None:
+        """The server checks whether the user MAY see an employee. Only the agent can check whether the user ASKED
+        about them: Haiku turned "E-5" into E-0005 and showed that employee's data, although the prompt and the tool
+        description both forbid it."""
+        code = args.get("employee_id")
+        if code is None:
+            return
+        written = {f"E-{digits}" for digits in WRITTEN_CODE.findall(ctx.user_text)}
+        if code not in {self.caller_id} | written | ctx.seen_ids:
+            raise ToolError("not_from_user", f"the user did not write the code {code}. Do not correct, complete or "
+                                             "guess a code: ask the user for the exact one (E- and four digits)")
 
 
 def _tool_error(text: str) -> ToolError:
