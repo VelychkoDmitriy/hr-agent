@@ -103,8 +103,9 @@ def test_users_do_not_see_or_delete_each_others_memory(world):
     assert store.records("E-0005") == [record]
 
 
+@pytest.mark.parametrize("late", [timedelta(seconds=1), timedelta(days=1)])      # at the moment of expiry and later
 @pytest.mark.parametrize("kind, days", [("language", 180), ("fix", 90)])
-def test_expired_records_are_deleted_from_the_file(world, kind, days):
+def test_expired_records_are_deleted_from_the_file(world, kind, days, late):
     store = world.store()
     if kind == "language":
         store.save_preference("E-0005", kind, "англійська")
@@ -112,7 +113,7 @@ def test_expired_records_are_deleted_from_the_file(world, kind, days):
         store.save_feedback("E-0005", kind, "Питання?", "Насправді так.", {})
     world.now.value += timedelta(days=days, seconds=-1)
     assert len(store.records("E-0005")) == 1
-    world.now.value += timedelta(seconds=1)
+    world.now.value += late
     assert store.records("E-0003") == []             # any read cleans the records of every user
     assert sqlite3.connect(world.path).execute("SELECT COUNT(*) FROM records").fetchone() == (0,)
 
