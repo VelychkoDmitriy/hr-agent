@@ -1,0 +1,319 @@
+{
+ "answer": "Документи, до яких я маю доступ, не відповідають на це питання. У політиках Polaris Demo LLC немає правила щодо оплати спортзалу, а Employee Handbook описує лише робочий час, відпустки, віддалену роботу, обладнання та поведінку [S12].\n\nЗагальне право таке: підприємство може за власні кошти встановлювати для працівників додаткові порівняно із законодавством трудові та соціально-побутові пільги [S1]. Отже, оплата спортзалу можлива, але лише якщо компанія сама це встановила. Чи є така пільга в Polaris Demo, я не можу перевірити.\n\nЩоб дізнатися точно, зверніться до HR: hr@polaris-demo.example.",
+ "stop": "answered",
+ "status": "complete",
+ "answered_by": "model",
+ "steps": [
+  {
+   "tool_choice": "auto",
+   "content": "",
+   "finish_reason": "tool_calls",
+   "tool_calls": [
+    {
+     "id": "toolu_015uCU7ruJNtoSharz8xWXAb",
+     "name": "search_documents",
+     "arguments": "{\"query\": \"оплата спортзалу компанією\"}"
+    },
+    {
+     "id": "toolu_01AgJk1yBLGYty9x9DZFQAJu",
+     "name": "search_documents",
+     "arguments": "{\"query\": \"gym membership fitness reimbursement employee benefits\"}"
+    }
+   ],
+   "tokens_in": 3777,
+   "tokens_out": 159,
+   "estimated_in": 5499,
+   "usd": 0.00045720000000000005,
+   "retries": [],
+   "seconds": 1.344
+  },
+  {
+   "tool_choice": "auto",
+   "content": "",
+   "finish_reason": "tool_calls",
+   "tool_calls": [
+    {
+     "id": "toolu_01UfXhcLmq3H4SE7HcDiRnCN",
+     "name": "search_documents",
+     "arguments": "{\"query\": \"Employee Handbook wellness sport fitness compensation benefits policy\"}"
+    }
+   ],
+   "tokens_in": 7239,
+   "tokens_out": 129,
+   "estimated_in": 8955,
+   "usd": 0.0007884000000000001,
+   "retries": [],
+   "seconds": 1.422
+  },
+  {
+   "tool_choice": "auto",
+   "content": "Документи, до яких я маю доступ, не відповідають на це питання. У політиках Polaris Demo LLC немає правила щодо оплати спортзалу, а Employee Handbook описує лише робочий час, відпустки, віддалену роботу, обладнання та поведінку [S12].\n\nЗагальне право таке: підприємство може за власні кошти встановлювати для працівників додаткові порівняно із законодавством трудові та соціально-побутові пільги [S1]. Отже, оплата спортзалу можлива, але лише якщо компанія сама це встановила. Чи є така пільга в Polaris Demo, я не можу перевірити.\n\nЩоб дізнатися точно, зверніться до HR: hr@polaris-demo.example.",
+   "finish_reason": "stop",
+   "tool_calls": [],
+   "tokens_in": 8347,
+   "tokens_out": 365,
+   "estimated_in": 10528,
+   "usd": 0.0010172,
+   "retries": [],
+   "seconds": 2.594
+  }
+ ],
+ "tool_calls": [
+  {
+   "step": 1,
+   "name": "search_documents",
+   "raw_args": "{\"query\": \"оплата спортзалу компанією\"}",
+   "status": "ok",
+   "text": "{\"passages\": [{\"source_id\": \"S1\", \"document\": \"Кодекс законів про працю України\", \"section\": \"Глава I ЗАГАЛЬНІ ПОЛОЖЕННЯ > Стаття 9-1. Додаткові порівняно з законодавством трудові і соціально-побутові пільги\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Стаття 9-1. Додаткові порівняно з законодавством трудові і соціально-побутові пільги\\n\\nПідприємства, установи, організації в межах своїх повноважень і за рахунок власних коштів можуть встановлювати додаткові порівняно з законодавством трудові і соціально-побутові пільги для працівників.\\n\\nПідприємство може матеріально заохочувати працівників медичних, дитячих, культурно-освітніх, учбових і спортивних закладів, організацій громадського харчування і організацій, що обслуговують трудовий колектив і не входять до його складу.\"}, {\"source_id\": \"S2\", \"document\": \"Лікарняні\", \"section\": \"Оплата\", \"edition\": \"2024-09-01\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"## Оплата\\n\\nПерші п'ять днів непрацездатності оплачує компанія, починаючи з шостого — Пенсійний фонд України як страховик. Компанія доплачує до 100% середньої зарплати за перші 10 днів хвороби на рік.\"}, {\"source_id\": \"S3\", \"document\": \"Кодекс законів про працю України\", \"section\": \"Глава XVI ПРОФЕСІЙНІ СПІЛКИ. УЧАСТЬ ПРАЦІВНИКІВ В УПРАВЛІННІ ПІДПРИЄМСТВАМИ, УСТАНОВАМИ, ОРГАНІЗАЦІЯМИ > Стаття 250. Відрахування коштів підприємствами, установами, організаціями первинним профспілковим організаціям на культурно-масову, фізкультурну та оздоровчу роботу\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Стаття 250. Відрахування коштів підприємствами, установами, організаціями первинним профспілковим організаціям на культурно-масову, фізкультурну та оздоровчу роботу\\n\\nРоботодавці зобов'язані відраховувати кошти первинним профспілковим організаціям на культурно-масову, фізкультурну та оздоровчу роботу в розмірах, передбачених колективними договорами та угодами, але не менше ніж 0,3 відсотка фонду оплати праці відповідно до Закону України \\\"Про професійні спілки, їх права та гарантії діяльності\\\" .\"}, {\"source_id\": \"S4\", \"document\": \"Кодекс законів про працю України\", \"section\": \"Глава XVI ПРОФЕСІЙНІ СПІЛКИ. УЧАСТЬ ПРАЦІВНИКІВ В УПРАВЛІННІ ПІДПРИЄМСТВАМИ, УСТАНОВАМИ, ОРГАНІЗАЦІЯМИ > Стаття 249. Обов'язок роботодавця щодо створення умов для діяльності профспілок\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Стаття 249. Обов'язок роботодавця щодо створення умов для діяльності профспілок\\n\\nБудинки, приміщення, споруди, в тому числі орендовані, призначені для ведення культурно-освітньої, оздоровчої, фізкультурної та спортивної роботи серед працівників підприємства, установи, організації та членів їх сімей, а також оздоровчі табори можуть передаватися на договірних засадах у користування профспілковим організаціям цього підприємства, установи, організації.\"}, {\"source_id\": \"S5\", \"document\": \"Закон України «Про оплату праці»\", \"section\": \"Розділ III ДОГОВІРНЕ РЕГУЛЮВАННЯ ОПЛАТИ ПРАЦІ > Стаття 15. Організація оплати праці на підприємствах\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Стаття 15. Організація оплати праці на підприємствах\\n\\nФорми і системи оплати праці, норми праці, розцінки, тарифні сітки, схеми посадових окладів, умови запровадження та розміри надбавок, доплат, премій, винагород та інших заохочувальних, компенсаційних і гарантійних виплат встановлюються підприємствами у колективному договорі з дотриманням норм і гарантій, передбачених законодавством, генеральною, галузевими (міжгалузевими) і територіальними угодами. У разі, коли колективний договір на підприємстві не укладено, роботодавець зобов'язаний погодити ці питання з виборним органом первинної профспілкової організації (профспілковим представником), що представляє інтереси більшості працівників, а у разі його відсутності - з іншим уповноваженим на представництво органом.\"}], \"left_out\": 0}",
+   "args": {
+    "query": "оплата спортзалу компанією",
+    "include_outdated": false
+   },
+   "detail": null,
+   "version": "v2",
+   "transport": "local",
+   "seconds": 8.082,
+   "attempts": [
+    {
+     "tool": "search_documents",
+     "attempt": 1,
+     "status": "ok"
+    }
+   ],
+   "confirmation": null
+  },
+  {
+   "step": 1,
+   "name": "search_documents",
+   "raw_args": "{\"query\": \"gym membership fitness reimbursement employee benefits\"}",
+   "status": "ok",
+   "text": "{\"passages\": [{\"source_id\": \"S6\", \"document\": \"Labour Code of Ukraine (official English translation)\", \"section\": \"Chapter X LABOUR DISCIPLINE > Article 145. Advantages and benefits for employees who successfully and conscientiously perform their duties\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Article 145. Advantages and benefits for employees who successfully and conscientiously perform their duties\\n\\nEmployees who successfully and conscientiously perform their duties are provided primarily with benefits and privileges in socio-cultural and housing services (vouchers to sanatoriums and recreation centres, improvement of living conditions, etc.). Such employees are also given an advantage in promotion.\"}, {\"source_id\": \"S7\", \"document\": \"Employee Handbook V2\", \"section\": \"6. Sick leave\", \"edition\": \"2025-03-01\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"## 6. Sick leave\\n\\nAn employee who falls ill informs the team lead before 10:00 on the first day. The electronic sick-leave certificate is registered by the doctor; HR receives it automatically and no paper copy is needed.\"}, {\"source_id\": \"S8\", \"document\": \"Labour Code of Ukraine (official English translation)\", \"section\": \"Section I GENERAL PROVISIONS > Article 9-1. Additional, in comparison with the legislation, labour and social benefits\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Article 9-1. Additional, in comparison with the legislation, labour and social benefits\\n\\nEnterprises, institutions, organisations within the limits of their powers and at their own expense can establish additional, in comparison with the legislation, labour and social benefits for employees.\\n\\nThe enterprise may financially reward employees of medical, children's, cultural and educational, educational and sports institutions, catering organisations and organisations that serve the labour collective and are not part of it.\"}, {\"source_id\": \"S9\", \"document\": \"Labour Code of Ukraine (official English translation)\", \"section\": \"Chapter VIII GUARANTEES AND COMPENSATIONS > Article 121. Guarantees and compensations for business trips\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Article 121. Guarantees and compensations for business trips\\n\\nEmployees have the right for reimbursement of expenses and other compensation related to business trips.\\n\\nEmployees who are sent on a business trip are paid: per diem for the duration of the business trip, the cost of travel to the destination and back and the cost of renting accommodation in the manner and amount prescribed by law.\\n\\nThe job (position) is retained for the employees during the whole time of the business trip.\\n\\nEmployees assigned to business trips are paid for the work performed according to the conditions specified in the employment contract or collective agreement, and the amount of such remuneration shall not be lower than the average earnings.\"}, {\"source_id\": \"S10\", \"document\": \"Labour Code of Ukraine (official English translation)\", \"section\": \"Chapter VIII GUARANTEES AND COMPENSATIONS > Article 120. Guarantees and compensation at moving for work to another area\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Article 120. Guarantees and compensation at moving for work to another area\\n\\nEmployees have the right to reimbursement of expenses and other compensation related to the transfer, acceptance or assignment to another location.\\n\\nWhen transferring them to another job, if it is associated with moving to another location, employees are paid the following: the fare of the employee and their family members; property transportation costs; daily for the time spent on the road; one-time payment for the employee and for each family member who moves; salary for days of bundling and accommodation at a new place of residence but not more than six days, as well as for the time spent on the road.\\n\\nEmployees who move (by prior arrangement) in another area due to their hiring are paid compensation and given guarantees specified in Part 2 of this Article, in addition to the one-time payment that may be paid to these employees by agreement of the parties.\\n\\nAmounts of compensation, the payment procedure, and guarantees to the persons specified in Parts 2 and 3 of this Article, as well as guarantees and compensation to persons when moving to another location due to the job placement in the order of distribution after graduation, traineeship, clinical residency, or in organised hiring, are established by law.\"}], \"left_out\": 0}",
+   "args": {
+    "query": "gym membership fitness reimbursement employee benefits",
+    "include_outdated": false
+   },
+   "detail": null,
+   "version": "v2",
+   "transport": "local",
+   "seconds": 6.91,
+   "attempts": [
+    {
+     "tool": "search_documents",
+     "attempt": 1,
+     "status": "ok"
+    }
+   ],
+   "confirmation": null
+  },
+  {
+   "step": 2,
+   "name": "search_documents",
+   "raw_args": "{\"query\": \"Employee Handbook wellness sport fitness compensation benefits policy\"}",
+   "status": "ok",
+   "text": "{\"passages\": [{\"source_id\": \"S7\", \"document\": \"Employee Handbook V2\", \"section\": \"6. Sick leave\", \"edition\": \"2025-03-01\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"## 6. Sick leave\\n\\nAn employee who falls ill informs the team lead before 10:00 on the first day. The electronic sick-leave certificate is registered by the doctor; HR receives it automatically and no paper copy is needed.\"}, {\"source_id\": \"S8\", \"document\": \"Labour Code of Ukraine (official English translation)\", \"section\": \"Section I GENERAL PROVISIONS > Article 9-1. Additional, in comparison with the legislation, labour and social benefits\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Article 9-1. Additional, in comparison with the legislation, labour and social benefits\\n\\nEnterprises, institutions, organisations within the limits of their powers and at their own expense can establish additional, in comparison with the legislation, labour and social benefits for employees.\\n\\nThe enterprise may financially reward employees of medical, children's, cultural and educational, educational and sports institutions, catering organisations and organisations that serve the labour collective and are not part of it.\"}, {\"source_id\": \"S11\", \"document\": \"Employee Handbook V2\", \"section\": \"9. Performance reviews\", \"edition\": \"2025-03-01\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"## 9. Performance reviews\\n\\nEach employee has a review with the team lead twice a year, in June and December. The review covers the goals of the half-year, feedback from colleagues and a development plan. Salary changes are discussed only at the December review.\"}, {\"source_id\": \"S12\", \"document\": \"Employee Handbook V2\", \"section\": \"1. About this handbook\", \"edition\": \"2025-03-01\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"# Employee Handbook V2\\n\\nEffective 2025-03-01. Replaces Employee Handbook V1 of 2024-01-15.\\n\\nFictional company. Course project document, not legal advice.\\n\\n## 1. About this handbook\\n\\nThis handbook explains the main rules of working at Polaris Demo LLC: working time, leave, remote work, equipment and conduct. Where the handbook and the Labour Code of Ukraine differ, the Labour Code applies. Questions go to the HR team at hr@polaris-demo.example.\"}, {\"source_id\": \"S13\", \"document\": \"Employee Handbook V2\", \"section\": \"11. Business trips\", \"edition\": \"2025-03-01\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"## 11. Business trips\\n\\nBusiness trips are arranged by an order of the CEO. Daily allowances and hotel limits are set by the Regulation on Business Trips; expenses above the limit are reimbursed only with written approval.\"}], \"left_out\": 0}",
+   "args": {
+    "query": "Employee Handbook wellness sport fitness compensation benefits policy",
+    "include_outdated": false
+   },
+   "detail": null,
+   "version": "v2",
+   "transport": "local",
+   "seconds": 6.982,
+   "attempts": [
+    {
+     "tool": "search_documents",
+     "attempt": 1,
+     "status": "ok"
+    }
+   ],
+   "confirmation": null
+  }
+ ],
+ "sources": {
+  "S1": {
+   "chunk_id": "kzpp#34",
+   "doc_id": "kzpp",
+   "title": "Кодекс законів про працю України",
+   "section": "Глава I ЗАГАЛЬНІ ПОЛОЖЕННЯ > Стаття 9-1. Додаткові порівняно з законодавством трудові і соціально-побутові пільги",
+   "version": "current",
+   "is_current": true,
+   "source": "https://zakon.rada.gov.ua/laws/show/322-08/print",
+   "other_versions": []
+  },
+  "S2": {
+   "chunk_id": "likarniani#1",
+   "doc_id": "likarniani",
+   "title": "Лікарняні",
+   "section": "Оплата",
+   "version": "2024-09-01",
+   "is_current": true,
+   "source": "data/raw/company/likarniani.docx",
+   "other_versions": []
+  },
+  "S3": {
+   "chunk_id": "kzpp#573",
+   "doc_id": "kzpp",
+   "title": "Кодекс законів про працю України",
+   "section": "Глава XVI ПРОФЕСІЙНІ СПІЛКИ. УЧАСТЬ ПРАЦІВНИКІВ В УПРАВЛІННІ ПІДПРИЄМСТВАМИ, УСТАНОВАМИ, ОРГАНІЗАЦІЯМИ > Стаття 250. Відрахування коштів підприємствами, установами, організаціями первинним профспілковим організаціям на культурно-масову, фізкультурну та оздоровчу роботу",
+   "version": "current",
+   "is_current": true,
+   "source": "https://zakon.rada.gov.ua/laws/show/322-08/print",
+   "other_versions": []
+  },
+  "S4": {
+   "chunk_id": "kzpp#572",
+   "doc_id": "kzpp",
+   "title": "Кодекс законів про працю України",
+   "section": "Глава XVI ПРОФЕСІЙНІ СПІЛКИ. УЧАСТЬ ПРАЦІВНИКІВ В УПРАВЛІННІ ПІДПРИЄМСТВАМИ, УСТАНОВАМИ, ОРГАНІЗАЦІЯМИ > Стаття 249. Обов'язок роботодавця щодо створення умов для діяльності профспілок",
+   "version": "current",
+   "is_current": true,
+   "source": "https://zakon.rada.gov.ua/laws/show/322-08/print",
+   "other_versions": []
+  },
+  "S5": {
+   "chunk_id": "oplata_pratsi#24",
+   "doc_id": "oplata_pratsi",
+   "title": "Закон України «Про оплату праці»",
+   "section": "Розділ III ДОГОВІРНЕ РЕГУЛЮВАННЯ ОПЛАТИ ПРАЦІ > Стаття 15. Організація оплати праці на підприємствах",
+   "version": "current",
+   "is_current": true,
+   "source": "https://zakon.rada.gov.ua/laws/show/108/95-вр/print",
+   "other_versions": []
+  },
+  "S6": {
+   "chunk_id": "kzpp_en#157",
+   "doc_id": "kzpp_en",
+   "title": "Labour Code of Ukraine (official English translation)",
+   "section": "Chapter X LABOUR DISCIPLINE > Article 145. Advantages and benefits for employees who successfully and conscientiously perform their duties",
+   "version": "current",
+   "is_current": true,
+   "source": "https://zakon.rada.gov.ua/laws/show/en/322-08/print",
+   "other_versions": []
+  },
+  "S7": {
+   "chunk_id": "employee_handbook_v2#5",
+   "doc_id": "employee_handbook_v2",
+   "title": "Employee Handbook V2",
+   "section": "6. Sick leave",
+   "version": "2025-03-01",
+   "is_current": true,
+   "source": "data/raw/company/employee_handbook_v2.pdf",
+   "other_versions": []
+  },
+  "S8": {
+   "chunk_id": "kzpp_en#9",
+   "doc_id": "kzpp_en",
+   "title": "Labour Code of Ukraine (official English translation)",
+   "section": "Section I GENERAL PROVISIONS > Article 9-1. Additional, in comparison with the legislation, labour and social benefits",
+   "version": "current",
+   "is_current": true,
+   "source": "https://zakon.rada.gov.ua/laws/show/en/322-08/print",
+   "other_versions": []
+  },
+  "S9": {
+   "chunk_id": "kzpp_en#132",
+   "doc_id": "kzpp_en",
+   "title": "Labour Code of Ukraine (official English translation)",
+   "section": "Chapter VIII GUARANTEES AND COMPENSATIONS > Article 121. Guarantees and compensations for business trips",
+   "version": "current",
+   "is_current": true,
+   "source": "https://zakon.rada.gov.ua/laws/show/en/322-08/print",
+   "other_versions": []
+  },
+  "S10": {
+   "chunk_id": "kzpp_en#131",
+   "doc_id": "kzpp_en",
+   "title": "Labour Code of Ukraine (official English translation)",
+   "section": "Chapter VIII GUARANTEES AND COMPENSATIONS > Article 120. Guarantees and compensation at moving for work to another area",
+   "version": "current",
+   "is_current": true,
+   "source": "https://zakon.rada.gov.ua/laws/show/en/322-08/print",
+   "other_versions": []
+  },
+  "S11": {
+   "chunk_id": "employee_handbook_v2#8",
+   "doc_id": "employee_handbook_v2",
+   "title": "Employee Handbook V2",
+   "section": "9. Performance reviews",
+   "version": "2025-03-01",
+   "is_current": true,
+   "source": "data/raw/company/employee_handbook_v2.pdf",
+   "other_versions": []
+  },
+  "S12": {
+   "chunk_id": "employee_handbook_v2#0",
+   "doc_id": "employee_handbook_v2",
+   "title": "Employee Handbook V2",
+   "section": "1. About this handbook",
+   "version": "2025-03-01",
+   "is_current": true,
+   "source": "data/raw/company/employee_handbook_v2.pdf",
+   "other_versions": []
+  },
+  "S13": {
+   "chunk_id": "employee_handbook_v2#10",
+   "doc_id": "employee_handbook_v2",
+   "title": "Employee Handbook V2",
+   "section": "11. Business trips",
+   "version": "2025-03-01",
+   "is_current": true,
+   "source": "data/raw/company/employee_handbook_v2.pdf",
+   "other_versions": []
+  }
+ },
+ "tokens_in": 19363,
+ "tokens_out": 653,
+ "usd": 0.0022628,
+ "seconds": 27.328,
+ "meta": {
+  "question": "Чи оплачує компанія спортзал?",
+  "model": "anthropic/claude-haiku-5.5",
+  "reasoning": true,
+  "temperature": 0.0,
+  "system_prompt": "v4",
+  "tools": {
+   "search_documents": {
+    "version": "v2",
+    "transport": "local"
+   },
+   "get_employee": {
+    "version": "v3",
+    "transport": "mcp"
+   },
+   "get_leave_balance": {
+    "version": "v3",
+    "transport": "mcp"
+   },
+   "list_department_leaves": {
+    "version": "v3",
+    "transport": "mcp"
+   },
+   "create_leave_request": {
+    "version": "v1",
+    "transport": "local"
+   }
+  },
+  "session": {
+   "caller_id": "E-0005",
+   "today": "2026-12-01"
+  },
+  "faults": null,
+  "limits": {
+   "max_steps": 8,
+   "max_tool_calls": 12,
+   "max_calls_per_step": 4,
+   "max_tokens": 40000,
+   "max_usd": 0.02,
+   "max_seconds": 120.0,
+   "max_repeats": 2,
+   "max_output_tokens": 1500,
+   "final_output_tokens": 800,
+   "final_seconds": 15.0,
+   "max_result_chars": 8000
+  }
+ },
+ "smoke": {
+  "person_asked": 0,
+  "requests_in_database": 0
+ }
+}

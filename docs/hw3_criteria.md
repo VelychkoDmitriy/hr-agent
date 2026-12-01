@@ -12,7 +12,7 @@
 | 4 | MCP | Робочий сервер, агент використовує ≥ 1 інструмент | 4 | `src/hr_mcp/`, `src/hr_agent/mcp_client.py`, `tests/test_mcp_server.py`, `tests/test_mcp_client.py`; живі виклики з `transport: mcp` — у двох прогонах `evals/results/smoke_mcp_*`. **Ще немає:** прогону задач d06–d07 |
 | 5 | MCP | Права, валідація і безпека; відмова в доступі без обходу | 3 | Таблиця обмежень у README, ті самі тести, `scripts/check_guards.py`; справжній 403 без обходу в трьох питаннях кожного з двох прогонів. **Ще немає:** прогону задач d12 і d24 |
 | 6 | MCP | Пояснено, чому MCP, а не function calling | 1 | README, розділ «Чому MCP, а не звичайний function calling» |
-| 7 | RAG | Retrieval як рішення агента; ін'єкція в документі; суперечливі версії | 5 | — |
+| 7 | RAG | Retrieval як рішення агента; ін'єкція в документі; суперечливі версії | 5 | README, розділ «Пошук у документах»; `src/hr_agent/search.py` (`agent_search`, `other_versions`), `search_tool.py`, `citations.py`; документи в `data/added/`; `tests/test_citations.py`, `tests/test_search_tool.py`, тест на ін'єкцію з автоматичним «так» у `tests/test_leave.py`; порівняння пошуку `evals/results/search_2026-12-01*.json`; живий прогін `evals/results/smoke_rag_2026-12-01/`. **Ще немає:** прогону задач d02–d05, d25, d26 |
 | 8 | Пам'ять | Короткострокова чи довгострокова | 3 | — |
 | 9 | Feedback | Обробка user feedback | 3 | — |
 | 10 | Набір і звіт | ≥ 15 задач з детермінованими перевірками, зокрема на збої; REPORT.md: метрики, 3 провали, таблиця збоїв | 2 | — |

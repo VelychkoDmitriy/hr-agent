@@ -1,6 +1,6 @@
 """Switch off one safeguard at a time in a temporary copy and check that the tests notice.
 
-    python scripts/check_guards.py             # all of them, about 12 minutes
+    python scripts/check_guards.py             # all of them, about 15 minutes
     python scripts/check_guards.py month       # only those with this word in the name
 
 A test that still passes without its safeguard proves nothing. The repository itself is never changed.

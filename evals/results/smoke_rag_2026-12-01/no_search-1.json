@@ -1,0 +1,77 @@
+{
+ "answer": "Привіт! Я HR-асистент компанії Polaris Demo LLC. Допомагаю з такими питаннями:\n\n- **Трудове законодавство України**: що говорять закони та правила про відпустки, працю, звільнення тощо.\n- **HR-політики компанії**: внутрішні правила та документи Polaris Demo LLC.\n- **Ваші HR-дані**: наприклад, посада, грейд, дата прийому та залишок днів відпустки. Дані інших працівників я показую лише тоді, коли вам дозволено їх бачити.\n- **Заявка на відпустку**: можу оформити заявку на відпустку, якщо ви вкажете дату початку та дату закінчення (або кількість календарних днів). Заявка потім чекає на підтвердження.\n\nПитання поза HR і трудовим правом, на жаль, не розглядаю. Чим можу допомогти?",
+ "stop": "answered",
+ "status": "complete",
+ "answered_by": "model",
+ "steps": [
+  {
+   "tool_choice": "auto",
+   "content": "Привіт! Я HR-асистент компанії Polaris Demo LLC. Допомагаю з такими питаннями:\n\n- **Трудове законодавство України**: що говорять закони та правила про відпустки, працю, звільнення тощо.\n- **HR-політики компанії**: внутрішні правила та документи Polaris Demo LLC.\n- **Ваші HR-дані**: наприклад, посада, грейд, дата прийому та залишок днів відпустки. Дані інших працівників я показую лише тоді, коли вам дозволено їх бачити.\n- **Заявка на відпустку**: можу оформити заявку на відпустку, якщо ви вкажете дату початку та дату закінчення (або кількість календарних днів). Заявка потім чекає на підтвердження.\n\nПитання поза HR і трудовим правом, на жаль, не розглядаю. Чим можу допомогти?",
+   "finish_reason": "stop",
+   "tool_calls": [],
+   "tokens_in": 3776,
+   "tokens_out": 303,
+   "estimated_in": 5495,
+   "usd": 0.0005291,
+   "retries": [],
+   "seconds": 2.813
+  }
+ ],
+ "tool_calls": [],
+ "sources": {},
+ "tokens_in": 3776,
+ "tokens_out": 303,
+ "usd": 0.0005291,
+ "seconds": 2.813,
+ "meta": {
+  "question": "Привіт! Що ти вмієш?",
+  "model": "anthropic/claude-haiku-5.5",
+  "reasoning": true,
+  "temperature": 0.0,
+  "system_prompt": "v4",
+  "tools": {
+   "search_documents": {
+    "version": "v2",
+    "transport": "local"
+   },
+   "get_employee": {
+    "version": "v3",
+    "transport": "mcp"
+   },
+   "get_leave_balance": {
+    "version": "v3",
+    "transport": "mcp"
+   },
+   "list_department_leaves": {
+    "version": "v3",
+    "transport": "mcp"
+   },
+   "create_leave_request": {
+    "version": "v1",
+    "transport": "local"
+   }
+  },
+  "session": {
+   "caller_id": "E-0005",
+   "today": "2026-12-01"
+  },
+  "faults": null,
+  "limits": {
+   "max_steps": 8,
+   "max_tool_calls": 12,
+   "max_calls_per_step": 4,
+   "max_tokens": 40000,
+   "max_usd": 0.02,
+   "max_seconds": 120.0,
+   "max_repeats": 2,
+   "max_output_tokens": 1500,
+   "final_output_tokens": 800,
+   "final_seconds": 15.0,
+   "max_result_chars": 8000
+  }
+ },
+ "smoke": {
+  "person_asked": 0,
+  "requests_in_database": 0
+ }
+}

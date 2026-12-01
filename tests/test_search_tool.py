@@ -149,14 +149,14 @@ def test_corpus_has_no_employee_data_and_every_chunk_fits_the_schema():
         assert shown and [p["text"] for p in shown] == [r["text"].strip() for r in group[:len(shown)]]
 
 
-def test_the_only_documents_with_two_current_versions_are_the_ones_written_for_it():
+def test_only_the_documents_written_for_it_have_two_current_versions():
     groups = {}
     for name in ("chunks", "added"):
         for line in (ROOT / f"data/corpus/{name}.jsonl").open(encoding="utf-8"):
             row = json.loads(line)
             if row["is_current"]:
                 groups.setdefault(row["version_group"], set()).add(row["doc_id"])
-    assert {k: len(v) for k, v in groups.items() if len(v) > 1} == {"work_abroad": 2}
+    assert {k: len(v) for k, v in groups.items() if len(v) > 1} == {"work_abroad": 2, "mobile": 2}
 
 
 def test_added_corpus_matches_its_source_files():
