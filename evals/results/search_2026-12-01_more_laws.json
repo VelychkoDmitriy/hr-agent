@@ -1,0 +1,627 @@
+{
+ "top_k": 5,
+ "variants": {
+  "two groups, 10 + 15 laws, 1 seat each": {
+   "chunks": 2966,
+   "block2_found": 15,
+   "block2_total": 15,
+   "block2_mrr": 0.902,
+   "policy_found": 12,
+   "policy_total": 13,
+   "law_found": 11,
+   "law_total": 12,
+   "both_found": 10,
+   "seconds_median": 9.0,
+   "seconds_max": 14.0,
+   "missed": [
+    "b03",
+    "b05"
+   ],
+   "rows": {
+    "r01": {
+     "top": [
+      "vidpustky#7",
+      "polityka_vidpustok#0",
+      "kzpp#256",
+      "dsp_south_faq#258",
+      "dsp_south_faq#259"
+     ],
+     "rank": 1
+    },
+    "r02": {
+     "top": [
+      "dsp_south_faq#235",
+      "onboarding#2",
+      "dsp_south_faq#236",
+      "dsp_south_faq#80",
+      "dsp_south_faq#305"
+     ],
+     "rank": 1
+    },
+    "r03": {
+     "top": [
+      "dsp_south_faq#264",
+      "poriadok_zvilnennia#0",
+      "kzpp#106",
+      "dsp_south_faq#136",
+      "kzpp#158"
+     ],
+     "rank": 1
+    },
+    "r04": {
+     "top": [
+      "kzpp#313",
+      "ponadnormova_robota#1",
+      "dsp_south_faq#148",
+      "dsp_south_faq#147",
+      "dsp_south_faq#313"
+     ],
+     "rank": 1
+    },
+    "r05": {
+     "top": [
+      "dsp_south_faq#219",
+      "polityka_navchannia#2",
+      "dsp_south_faq#282",
+      "dsp_south_faq#222",
+      "vidpustky#52"
+     ],
+     "rank": 5
+    },
+    "r06": {
+     "top": [
+      "voiennyi_stan#29",
+      "polityka_vidpustok#0",
+      "me_faq#60",
+      "voiennyi_stan#33",
+      "voiennyi_stan#31"
+     ],
+     "rank": 1
+    },
+    "r07": {
+     "top": [
+      "kzpp_en#87",
+      "employee_handbook_v2#3",
+      "kzpp_en#94",
+      "kzpp_en#97",
+      "kzpp_en#96"
+     ],
+     "rank": 1
+    },
+    "r08": {
+     "top": [
+      "polityka_dystantsiinoi_roboty#0",
+      "kzpp#56",
+      "kzpp#196",
+      "kzpp#197",
+      "kzpp#243"
+     ],
+     "rank": 1
+    },
+    "r09": {
+     "top": [
+      "polozhennia_vidriadzhennia#1",
+      "kzpp#340",
+      "polozhennia_vidriadzhennia#2",
+      "dsp_south_faq#242",
+      "dsp_south_faq#87"
+     ],
+     "rank": 1
+    },
+    "r10": {
+     "top": [
+      "shtatnyi_rozpys#0",
+      "kzpp#301",
+      "polityka_navchannia#1",
+      "polozhennia_premiiuvannia#1",
+      "oplata_pratsi#2"
+     ],
+     "rank": 1
+    },
+    "r11": {
+     "top": [
+      "polityka_vidpustok#1",
+      "vidpustky#28",
+      "kzpp#266",
+      "me_faq#57",
+      "dsp_south_faq#259"
+     ],
+     "rank": 1
+    },
+    "r12": {
+     "top": [
+      "likarniani#1",
+      "dsp_south_faq#203",
+      "dsp_south_faq#270",
+      "likarniani#0",
+      "me_faq#80"
+     ],
+     "rank": 1
+    },
+    "r13": {
+     "top": [
+      "kzpp#117",
+      "poriadok_zvilnennia#0",
+      "dsp_south_faq#136",
+      "dsp_south_faq#106",
+      "me_faq#67"
+     ],
+     "rank": 1
+    },
+    "r14": {
+     "top": [
+      "ilo_c132#11",
+      "polityka_vidpustok#2",
+      "ilo_c132#10",
+      "ilo_c132#4",
+      "ilo_c132#8"
+     ],
+     "rank": 3
+    },
+    "r15": {
+     "top": [
+      "kzpp#240",
+      "ponadnormova_robota#0",
+      "kzpp#233",
+      "dsp_south_faq#312",
+      "dsp_south_faq#313"
+     ],
+     "rank": 1
+    },
+    "b01": {
+     "top": [
+      "vidpustky#37",
+      "polityka_vidpustok#2",
+      "vidpustky#36",
+      "kzpp#271",
+      "kzpp#272"
+     ],
+     "law": 3,
+     "policy": 2
+    },
+    "b02": {
+     "top": [
+      "vidpustky#38",
+      "polityka_vidpustok#2",
+      "kzpp#267",
+      "ilo_r_holidays#4",
+      "dsp_south_faq#259"
+     ],
+     "law": 1,
+     "policy": 2
+    },
+    "b03": {
+     "top": [
+      "dsp_south_faq#137",
+      "poriadok_zvilnennia#0",
+      "kzpp#108",
+      "dsp_south_faq#136",
+      "dsp_south_faq#264"
+     ],
+     "law": null,
+     "policy": 2
+    },
+    "b04": {
+     "top": [
+      "ponadnormova_robota#1",
+      "dsp_south_faq#148",
+      "dsp_south_faq#147",
+      "kzpp#313",
+      "dsp_south_faq#314"
+     ],
+     "law": 4,
+     "policy": 1
+    },
+    "b05": {
+     "top": [
+      "kzpp#76",
+      "onboarding#2",
+      "dsp_south_faq#159",
+      "kzpp#74",
+      "dsp_south_faq#235"
+     ],
+     "law": 1,
+     "policy": null
+    },
+    "b06": {
+     "top": [
+      "polityka_dystantsiinoi_roboty#0",
+      "kzpp#231",
+      "dsp_south_faq#244",
+      "dsp_south_faq#241",
+      "dsp_south_faq#242"
+     ],
+     "law": 2,
+     "policy": 1
+    },
+    "b07": {
+     "top": [
+      "kzpp#256",
+      "polityka_vidpustok#0",
+      "vidpustky#7",
+      "vidpustky#11",
+      "vidpustky#9"
+     ],
+     "law": 1,
+     "policy": 2
+    },
+    "b08": {
+     "top": [
+      "kzpp#327",
+      "poriadok_zvilnennia#2",
+      "kzpp#328",
+      "kzpp#153",
+      "kzpp#329"
+     ],
+     "law": 1,
+     "policy": 2
+    },
+    "b09": {
+     "top": [
+      "vidpustky#67",
+      "poriadok_zvilnennia#1",
+      "vidpustky#69",
+      "kzpp#280",
+      "kzpp#282"
+     ],
+     "law": 1,
+     "policy": 2
+    },
+    "b10": {
+     "top": [
+      "kzpp#340",
+      "polozhennia_vidriadzhennia#0",
+      "kzpp#341",
+      "kzpp#342",
+      "dsp_south_faq#87"
+     ],
+     "law": 1,
+     "policy": 2
+    },
+    "b11": {
+     "top": [
+      "vidpustky#28",
+      "polityka_vidpustok#1",
+      "kzpp#266",
+      "me_faq#56",
+      "dsp_south_faq#259"
+     ],
+     "law": 1,
+     "policy": 2
+    },
+    "b12": {
+     "top": [
+      "kzpp#251",
+      "ponadnormova_robota#1",
+      "dsp_south_faq#142",
+      "dsp_south_faq#143",
+      "dsp_south_faq#87"
+     ],
+     "law": 1,
+     "policy": 2
+    },
+    "b13": {
+     "top": [
+      "employee_handbook_v2#0",
+      "kzpp_en#94",
+      "employee_handbook_v2#3",
+      "shtatnyi_rozpys#0",
+      "polityka_vidpustok_prodazhi#0"
+     ],
+     "policy": 4
+    }
+   }
+  },
+  "two groups, 10 + 20 laws, 1 seat each": {
+   "chunks": 2966,
+   "block2_found": 15,
+   "block2_total": 15,
+   "block2_mrr": 0.897,
+   "policy_found": 12,
+   "policy_total": 13,
+   "law_found": 11,
+   "law_total": 12,
+   "both_found": 10,
+   "seconds_median": 10.5,
+   "seconds_max": 15.4,
+   "missed": [
+    "b03",
+    "b05"
+   ],
+   "rows": {
+    "r01": {
+     "top": [
+      "vidpustky#7",
+      "polityka_vidpustok#0",
+      "kzpp#256",
+      "dsp_south_faq#258",
+      "dsp_south_faq#259"
+     ],
+     "rank": 1
+    },
+    "r02": {
+     "top": [
+      "dsp_south_faq#159",
+      "onboarding#2",
+      "dsp_south_faq#235",
+      "dsp_south_faq#236",
+      "dsp_south_faq#80"
+     ],
+     "rank": 1
+    },
+    "r03": {
+     "top": [
+      "dsp_south_faq#264",
+      "poriadok_zvilnennia#0",
+      "kzpp#106",
+      "dsp_south_faq#136",
+      "kzpp#158"
+     ],
+     "rank": 1
+    },
+    "r04": {
+     "top": [
+      "kzpp#313",
+      "ponadnormova_robota#1",
+      "dsp_south_faq#148",
+      "dsp_south_faq#147",
+      "dsp_south_faq#313"
+     ],
+     "rank": 1
+    },
+    "r05": {
+     "top": [
+      "dsp_south_faq#219",
+      "polityka_navchannia#2",
+      "dsp_south_faq#282",
+      "dsp_south_faq#222",
+      "vidpustky#52"
+     ],
+     "rank": 5
+    },
+    "r06": {
+     "top": [
+      "voiennyi_stan#29",
+      "polityka_vidpustok#0",
+      "me_faq#60",
+      "voiennyi_stan#33",
+      "voiennyi_stan#31"
+     ],
+     "rank": 1
+    },
+    "r07": {
+     "top": [
+      "kzpp_en#87",
+      "employee_handbook_v2#3",
+      "kzpp_en#94",
+      "kzpp_en#97",
+      "kzpp_en#96"
+     ],
+     "rank": 1
+    },
+    "r08": {
+     "top": [
+      "polityka_dystantsiinoi_roboty#0",
+      "kzpp#56",
+      "kzpp#196",
+      "kzpp#197",
+      "kzpp#194"
+     ],
+     "rank": 1
+    },
+    "r09": {
+     "top": [
+      "polozhennia_vidriadzhennia#1",
+      "kzpp#340",
+      "polozhennia_vidriadzhennia#2",
+      "dsp_south_faq#242",
+      "dsp_south_faq#87"
+     ],
+     "rank": 1
+    },
+    "r10": {
+     "top": [
+      "shtatnyi_rozpys#0",
+      "kzpp#301",
+      "polityka_navchannia#1",
+      "polozhennia_premiiuvannia#1",
+      "oplata_pratsi#2"
+     ],
+     "rank": 1
+    },
+    "r11": {
+     "top": [
+      "polityka_vidpustok#1",
+      "vidpustky#28",
+      "kzpp#266",
+      "me_faq#57",
+      "dsp_south_faq#259"
+     ],
+     "rank": 1
+    },
+    "r12": {
+     "top": [
+      "likarniani#1",
+      "dsp_south_faq#203",
+      "vidpustky#66",
+      "dsp_south_faq#270",
+      "likarniani#0"
+     ],
+     "rank": 1
+    },
+    "r13": {
+     "top": [
+      "kzpp#117",
+      "poriadok_zvilnennia#0",
+      "dsp_south_faq#136",
+      "dsp_south_faq#106",
+      "me_faq#67"
+     ],
+     "rank": 1
+    },
+    "r14": {
+     "top": [
+      "ilo_c132#11",
+      "polityka_vidpustok#2",
+      "ilo_r_holidays#4",
+      "ilo_c132#10",
+      "ilo_c132#4"
+     ],
+     "rank": 4
+    },
+    "r15": {
+     "top": [
+      "kzpp#240",
+      "ponadnormova_robota#0",
+      "kzpp#233",
+      "dsp_south_faq#312",
+      "dsp_south_faq#313"
+     ],
+     "rank": 1
+    },
+    "b01": {
+     "top": [
+      "vidpustky#37",
+      "polityka_vidpustok#2",
+      "vidpustky#36",
+      "kzpp#271",
+      "kzpp#272"
+     ],
+     "law": 3,
+     "policy": 2
+    },
+    "b02": {
+     "top": [
+      "vidpustky#38",
+      "polityka_vidpustok#2",
+      "kzpp#267",
+      "ilo_r_holidays#4",
+      "dsp_south_faq#259"
+     ],
+     "law": 1,
+     "policy": 2
+    },
+    "b03": {
+     "top": [
+      "dsp_south_faq#137",
+      "poriadok_zvilnennia#0",
+      "kzpp#108",
+      "dsp_south_faq#136",
+      "dsp_south_faq#264"
+     ],
+     "law": null,
+     "policy": 2
+    },
+    "b04": {
+     "top": [
+      "ponadnormova_robota#1",
+      "dsp_south_faq#148",
+      "dsp_south_faq#147",
+      "kzpp#313",
+      "dsp_south_faq#314"
+     ],
+     "law": 4,
+     "policy": 1
+    },
+    "b05": {
+     "top": [
+      "kzpp#76",
+      "onboarding#2",
+      "dsp_south_faq#159",
+      "kzpp#74",
+      "dsp_south_faq#235"
+     ],
+     "law": 1,
+     "policy": null
+    },
+    "b06": {
+     "top": [
+      "polityka_dystantsiinoi_roboty#0",
+      "kzpp#230",
+      "kzpp#231",
+      "kzpp#221",
+      "kzpp#224"
+     ],
+     "law": 2,
+     "policy": 1
+    },
+    "b07": {
+     "top": [
+      "kzpp#256",
+      "polityka_vidpustok#0",
+      "vidpustky#7",
+      "vidpustky#11",
+      "vidpustky#9"
+     ],
+     "law": 1,
+     "policy": 2
+    },
+    "b08": {
+     "top": [
+      "kzpp#327",
+      "poriadok_zvilnennia#2",
+      "kzpp#328",
+      "kzpp#153",
+      "kzpp#329"
+     ],
+     "law": 1,
+     "policy": 2
+    },
+    "b09": {
+     "top": [
+      "vidpustky#67",
+      "poriadok_zvilnennia#1",
+      "vidpustky#69",
+      "kzpp#280",
+      "kzpp#282"
+     ],
+     "law": 1,
+     "policy": 2
+    },
+    "b10": {
+     "top": [
+      "kzpp#340",
+      "polozhennia_vidriadzhennia#0",
+      "kzpp#341",
+      "kzpp#342",
+      "dsp_south_faq#87"
+     ],
+     "law": 1,
+     "policy": 2
+    },
+    "b11": {
+     "top": [
+      "vidpustky#28",
+      "polityka_vidpustok#1",
+      "kzpp#266",
+      "me_faq#56",
+      "dsp_south_faq#259"
+     ],
+     "law": 1,
+     "policy": 2
+    },
+    "b12": {
+     "top": [
+      "kzpp#251",
+      "ponadnormova_robota#1",
+      "dsp_south_faq#142",
+      "dsp_south_faq#143",
+      "dsp_south_faq#87"
+     ],
+     "law": 1,
+     "policy": 2
+    },
+    "b13": {
+     "top": [
+      "employee_handbook_v2#0",
+      "kzpp_en#94",
+      "employee_handbook_v2#3",
+      "shtatnyi_rozpys#0",
+      "polityka_vidpustok_prodazhi#0"
+     ],
+     "policy": 4
+    }
+   }
+  }
+ }
+}

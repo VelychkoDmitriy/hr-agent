@@ -47,7 +47,7 @@ def world(tmp_path):
         def run(self, *replies, person=None, question=ASK, caller="E-0003", faults=None, history=None, chunks=(),
                 clock=None):
             self.model = Model(*replies)
-            search = make_search_tool(SETTINGS.search_tool, lambda q, f: list(chunks))
+            search = make_search_tool(SETTINGS.search_tool, lambda q, f: [(c, []) for c in chunks])
             with open_agent(self.model, SETTINGS, caller, search, build_server(HrStore(caller, TODAY)), confirm=person,
                             faults=faults, leave_db=self.db, clock=clock or Clock(), sleep=lambda s: None) as agent:
                 return agent.run(question, history)

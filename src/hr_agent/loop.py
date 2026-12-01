@@ -4,12 +4,16 @@ Limits are checked BEFORE a model call, with its expected cost, not after the mo
 - a call with tools needs room for itself and for the final answer after it;
 - a tool result that would leave no room for the final answer is not added, and the rest of the calls are not run;
 - after a limit, one call without tools gives a partial answer. If even that does not fit, the code writes the answer.
+
+Citations are checked in code (citations.py). A complete answer with a problem gets one call to correct it, within the
+same limits. If that does not help, the answer is kept with a warning and is not called complete.
 """
 import json
 import time
 from dataclasses import dataclass, field
 from datetime import date
 
+from .citations import citation_problems, cited, repair_note, warning
 from .config import Settings
 from .llm import ChatModel, ModelError, Reply
 from .executor import Executor, ToolResult
@@ -32,7 +36,7 @@ NO_ANSWER = "Модель не повернула повної відповід�
 class AgentResult:
     answer: str
     stop: str            # answered | max_steps | max_tool_calls | max_tokens | max_usd | timeout | model_error |
-                         # truncated | empty
+                         # truncated | empty | citations
     status: str          # complete | partial | error
     answered_by: str     # model | code
     steps: list[dict] = field(default_factory=list)
@@ -76,6 +80,7 @@ class _Request:
         self.executor = Executor(agent.tools, self.ctx, self.limits.max_repeats, self.limits.max_result_chars,
                                  agent.confirm, agent.clock, agent.sleep)
         self.messages = [{"role": "system", "content": agent.system}, *history, {"role": "user", "content": question}]
+        self.shown: dict[str, dict] = {}        # the passages the model has really read: only they can be cited
         self.ratio = TOKENS_PER_CHAR
         self.result = AgentResult("", "", "", "", meta={
             "question": question, "model": agent.settings.model,
@@ -190,6 +195,10 @@ class _Request:
                     result.detail = f"the result ({len(result.text)} characters) did not fit the budget"
                     result.text = (f"RESULT NOT SHOWN: it does not fit the request budget ({stop}). "
                                    f"Status of the call: {result.status}.")
+                elif result.status == "ok":
+                    # ids come from the tool, not from a passage: quotes inside a text are escaped in JSON
+                    self.shown |= {i: s for i, s in list(self.ctx.sources.items())
+                                   if f'"source_id": "{i}"' in result.text}
             self.messages.append({"role": "tool", "tool_call_id": call.id, "content": result.text})
             self.result.tool_calls.append({"step": len(self.result.steps), **result.to_dict()})
         return stop
@@ -215,8 +224,35 @@ class _Request:
             stop, status = "truncated", "partial" if text else "error"
         elif stop == "answered" and not text:
             stop, status = "empty", "error"
-        by_model = bool(text) and status != "error"
-        return self._close(text if by_model else NO_ANSWER, stop, status, "model" if by_model else "code")
+        if not text or status == "error":
+            return self._close(NO_ANSWER, stop, status, "code")
+        if found := citation_problems(text, self.shown):
+            text, corrected = self.fix_citations(text, found, may_repair=stop == "answered")
+            if not corrected and stop == "answered":
+                stop, status = "citations", "partial"
+        return self._close(text, stop, status, "model")
+
+    def fix_citations(self, text: str, found: dict, may_repair: bool) -> tuple[str, bool]:
+        """One call to correct the citations. The new text is taken only if it has no problem and keeps every valid
+        citation: otherwise deleting the citations would be the easiest way to pass."""
+        trace = self.result.meta["citations"] = {"problems": found, "first_answer": text, "repair": "not possible"}
+        note, limits = repair_note(found), self.limits
+        # a step is left for sure: the last one is reserved for an answer without tools, and this is such an answer
+        if (may_repair and self.time_left() > 0
+                and not self.over_budget(self.input_tokens(text + note), limits.max_output_tokens)):
+            self.messages += [{"role": "assistant", "content": text}, {"role": "user", "content": note}]
+            try:
+                reply = self.call_model("none", limits.max_output_tokens, self.time_left())
+            except ModelError as e:
+                trace["repair"] = f"model error: {e}"
+            else:
+                new, valid = reply.content.strip(), cited(text) & set(self.shown)
+                complete = new and not reply.tool_calls and reply.finish_reason != "length"
+                if complete and not citation_problems(new, self.shown) and valid <= cited(new):
+                    trace["repair"] = "accepted"
+                    return new, True
+                trace["repair"] = "rejected"
+        return f"{text}\n\n{warning(found, self.shown)}", False
 
     def finish_in_code(self, reason: str) -> AgentResult:
         calls = self.result.tool_calls
@@ -234,5 +270,5 @@ class _Request:
     def _close(self, answer: str, stop: str, status: str, answered_by: str) -> AgentResult:
         r = self.result
         r.answer, r.stop, r.status, r.answered_by = answer, stop, status, answered_by
-        r.sources, r.seconds = self.ctx.sources, round(self.spent_seconds(), 3)
+        r.sources, r.seconds = self.shown, round(self.spent_seconds(), 3)
         return r

@@ -34,7 +34,7 @@ GUARDS = [   # (what is switched off, file, code, replacement)
     ("response schema", "src/hr_agent/executor.py", "return tool.check_output(output)", "return output"),
     ("tool timeout", "src/hr_agent/executor.py", "timeout=max(timeout_s, 0.001)", "timeout=None"),
     ("model retries", "src/hr_agent/llm.py", "MAX_ATTEMPTS = 3", "MAX_ATTEMPTS = 1"),
-    ("passages are not cut", "src/hr_agent/search_tool.py", "if passages and used + size > MAX_CHARS", "if False"),
+    ("passages are not cut", "src/hr_agent/search_tool.py", "if shown and new and used + size > MAX_CHARS", "if False"),
     ("MCP allowlist", "src/hr_agent/mcp_client.py", "for name in ALLOWED_TOOLS]         #", "for name in by_name]  #"),
     ("MCP tool version", "src/hr_agent/mcp_client.py", "if version != self.expected_version", "if False"),
     ("MCP read-only check", "src/hr_agent/mcp_client.py",
@@ -56,6 +56,22 @@ GUARDS = [   # (what is switched off, file, code, replacement)
      "if wrong := undeclared(ALLOWED_TOOLS[t.name], t.input_schema)", "if wrong := []"),
     ("no API key for the server", "src/hr_agent/mcp_client.py",
      'env = {"HR_CALLER_ID"', 'env = {**os.environ, "HR_CALLER_ID"'),
+    # documents and citations
+    ("other current versions are shown", "src/hr_agent/search_tool.py", "for c in (chunk, *others) if", "for c in (chunk,) if"),
+    ("other current versions are linked", "src/hr_agent/search_tool.py",
+     'source["other_versions"] = sorted(', 'source["nothing"] = sorted('),
+    ("only a current edition is a conflict", "src/hr_agent/search.py",
+     'if not chunk["is_current"]:\n            return []', 'if False:\n            return []'),
+    ("made-up sources", "src/hr_agent/citations.py", "if unknown := sorted(ids - set(shown))", "if unknown := []"),
+    ("both versions are cited", "src/hr_agent/citations.py", "    if missing:\n", "    if False:\n"),
+    ("only shown passages can be cited", "src/hr_agent/loop.py",
+     "r.sources, r.seconds = self.shown", "r.sources, r.seconds = self.ctx.sources"),
+    ("a shown passage is found by its id", "src/hr_agent/loop.py",
+     """if f'"source_id": "{i}"' in result.text}""", "}"),
+    ("a correction keeps the citations", "src/hr_agent/loop.py", " and valid <= cited(new):", ":"),
+    ("a correction is checked again", "src/hr_agent/loop.py", "not citation_problems(new, self.shown)", "True"),
+    ("a correction stays inside the budget", "src/hr_agent/loop.py",
+     "and not self.over_budget(self.input_tokens(text + note), limits.max_output_tokens)", ""),
     # failures
     ("retries of reads", "src/hr_agent/executor.py", "MAX_ATTEMPTS = 3", "MAX_ATTEMPTS = 1"),
     ("pause before a retry", "src/hr_agent/executor.py", "            self.sleep(pause)\n", ""),
@@ -104,9 +120,10 @@ GUARDS = [   # (what is switched off, file, code, replacement)
 
 
 TESTS = {    # the tests of each file, so the check takes minutes; the first run in the copy uses all tests
-    "src/hr_agent/loop.py": ["loop", "leave"], "src/hr_agent/executor.py": ["faults", "loop", "provenance", "leave"],
+    "src/hr_agent/loop.py": ["loop", "leave", "citations"], "src/hr_agent/executor.py": ["faults", "loop", "provenance", "leave"],
     "src/hr_agent/tools.py": ["provenance", "leave"], "src/hr_agent/llm.py": ["llm"],
-    "src/hr_agent/search_tool.py": ["search_tool"], "src/hr_agent/provenance.py": ["provenance"],
+    "src/hr_agent/search_tool.py": ["search_tool"], "src/hr_agent/search.py": ["search_tool"],
+    "src/hr_agent/citations.py": ["citations"], "src/hr_agent/provenance.py": ["provenance"],
     "src/hr_agent/mcp_client.py": ["mcp_client", "faults"], "src/hr_agent/leave.py": ["leave"], "main.py": ["leave"],
     "src/hr_mcp/store.py": ["mcp_server"], "src/hr_mcp/server.py": ["mcp_server"],
 }

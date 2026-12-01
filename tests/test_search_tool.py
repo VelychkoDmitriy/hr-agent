@@ -16,8 +16,11 @@ def chunk(n: int, text: str = "Відпустка 26 днів.", **extra) -> dic
             "is_current": True, "source": "x.docx", "text": text, **extra}
 
 
-def run(args: dict, search, ctx=None):
-    ctx = ctx or RequestContext("question")
+def run(args: dict, search, ctx=None, pairs=False):
+    """`search` returns chunks, or (chunk, other versions) pairs with pairs=True."""
+    ctx, plain = ctx or RequestContext("question"), search
+    if not pairs:
+        search = lambda q, f: [(c, []) for c in plain(q, f)]        # noqa: E731
     limits = load_settings().limits
     executor = Executor({"search_documents": make_search_tool(VERSION, search)}, ctx, 5, limits.max_result_chars)
     return executor.run("search_documents", json.dumps(args, ensure_ascii=False), 10), ctx
@@ -64,6 +67,60 @@ def test_passages_that_do_not_fit_are_left_out_whole():
     assert list(ctx.sources) == [p["source_id"] for p in data["passages"]], "an unseen passage cannot be cited"
 
 
+def versions():
+    return (chunk(1, "10 днів", chunk_id="old#0", doc_id="old", version="2025-06-01"),
+            chunk(1, "20 днів", chunk_id="new#0", doc_id="new", version="2026-04-01"))
+
+
+def test_the_other_current_version_is_shown_and_linked():
+    old, new = versions()
+    result, ctx = run({"query": "з-за кордону"}, lambda q, f: [(chunk(5), []), (new, [old])], pairs=True)
+    shown = json.loads(result.text)["passages"]
+    assert [(p["source_id"], p["other_current_versions"]) for p in shown] == [("S1", []), ("S2", ["S3"]), ("S3", ["S2"])]
+    assert ctx.sources["S2"]["other_versions"] == ["S3"] and ctx.sources["S3"]["other_versions"] == ["S2"]
+
+
+def test_both_versions_found_are_not_shown_twice_and_stay_linked_in_the_next_search():
+    old, new = versions()
+    both = lambda q, f: [(old, [new]), (new, [old])]                # noqa: E731
+    result, ctx = run({"query": "з-за кордону"}, both, pairs=True)
+    data = json.loads(result.text)
+    assert [p["source_id"] for p in data["passages"]] == ["S1", "S2"] and data["left_out"] == 0
+    again, _ = run({"query": "ще раз"}, lambda q, f: [(new, [old])], ctx, pairs=True)
+    assert [(p["source_id"], p["other_current_versions"]) for p in json.loads(again.text)["passages"]] == [
+        ("S2", ["S1"]), ("S1", ["S2"])]
+
+
+def test_a_version_is_never_shown_without_the_other_one():
+    """The pair does not fit after the first passage: neither version is shown, so neither can be cited alone."""
+    old, new = versions()
+    old["text"] = new["text"] = "Правило. " * 420
+    result, ctx = run({"query": "відпустка"}, lambda q, f: [(chunk(5, "А. " * 500), []), (new, [old])], pairs=True)
+    data = json.loads(result.text)
+    assert len(data["passages"]) == 1 and data["left_out"] == 1 and list(ctx.sources) == ["S1"]
+
+
+class FakeIndex:
+    """Index.other_versions without the search models."""
+    def __init__(self, chunks):
+        from hr_agent.search import Hit, Index
+        self.current = {"g": {c["doc_id"] for c in chunks if c["is_current"]}}
+        self.hybrid = lambda q, k, filters: [Hit(c, 1.0, 1) for c in chunks if c["doc_id"] == filters["doc_id"]]
+        self.other_versions = lambda chunk: [c["chunk_id"] for c in Index.other_versions(self, "q", chunk)]
+
+
+def test_the_other_version_is_the_same_section_of_another_current_document():
+    def make(doc, n, section, current=True):
+        return {"chunk_id": f"{doc}#{n}", "doc_id": doc, "section": section, "is_current": current, "version_group": "g"}
+    a1, a2, b1, b2 = make("a", 1, "Дні"), make("a", 2, "Погодження"), make("b", 1, "Дні"), make("b", 2, "Погодження")
+    renamed, outdated = make("c", 1, "Інша назва"), make("d", 1, "Дні", current=False)
+    index = FakeIndex([a1, a2, b1, b2])
+    assert index.other_versions(a2) == ["b#2"] and index.other_versions(b1) == ["a#1"]
+    assert FakeIndex([a1, renamed]).other_versions(a1) == ["c#1"], "a renamed section does not hide a conflict"
+    assert FakeIndex([a1, outdated]).other_versions(a1) == [], "an outdated edition is not a conflict"
+    assert FakeIndex([a1, outdated]).other_versions(outdated) == []
+
+
 def test_chunk_without_an_edition_is_a_bad_response():
     result, _ = run({"query": "відпустка"}, lambda q, f: [chunk(1, version=None)])
     assert result.status == "bad_response" and "version" not in result.text
@@ -77,7 +134,8 @@ def test_invalid_arguments(args):
 
 
 def test_corpus_has_no_employee_data_and_every_chunk_fits_the_schema():
-    rows = [json.loads(x) for x in (ROOT / "data/corpus/chunks.jsonl").open(encoding="utf-8")]
+    rows = [json.loads(x) for name in ("chunks", "added")
+            for x in (ROOT / f"data/corpus/{name}.jsonl").open(encoding="utf-8")]
     employees = json.loads((ROOT / "data/hr/hr_data.json").read_text(encoding="utf-8"))["employees"]
     codes = [e["employee_id"] for e in employees]
     assert not [r["chunk_id"] for r in rows if any(code in r["text"] for code in codes)]
@@ -89,3 +147,22 @@ def test_corpus_has_no_employee_data_and_every_chunk_fits_the_schema():
         assert result.status == "ok", (group[0]["chunk_id"], result.status, result.detail)
         shown = json.loads(result.text)["passages"]
         assert shown and [p["text"] for p in shown] == [r["text"].strip() for r in group[:len(shown)]]
+
+
+def test_the_only_documents_with_two_current_versions_are_the_ones_written_for_it():
+    groups = {}
+    for name in ("chunks", "added"):
+        for line in (ROOT / f"data/corpus/{name}.jsonl").open(encoding="utf-8"):
+            row = json.loads(line)
+            if row["is_current"]:
+                groups.setdefault(row["version_group"], set()).add(row["doc_id"])
+    assert {k: len(v) for k, v in groups.items() if len(v) > 1} == {"work_abroad": 2}
+
+
+def test_added_corpus_matches_its_source_files():
+    """Someone edits data/added/*.md and forgets scripts/add_documents.py: the search would read the old text."""
+    import sys
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from add_documents import passages
+    built = [row for path in sorted((ROOT / "data/added").glob("*.md")) for row in passages(path)]
+    assert built == [json.loads(x) for x in (ROOT / "data/corpus/added.jsonl").open(encoding="utf-8")]

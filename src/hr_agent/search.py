@@ -1,6 +1,9 @@
 """Index and hybrid search: embeddings in Qdrant + BM25 over lemmas, fused with RRF, reranked by a cross-encoder.
 
-Copied from block 2 (hr-rag). Changed here: the corpus path and the caches of queries, which stay out of git.
+Copied from block 2 (hr-rag). Changed here:
+- the corpus path and the caches of queries, which stay out of git;
+- the reranker takes one passage at a time (see RERANK_BATCH);
+- two_groups(): company documents have their own candidates, so the much longer laws cannot crowd them out.
 
 Modes: vector | bm25 | hybrid | hybrid_rerank. Metadata filters: is_current, doc_type, lang, doc_id.
 Embeddings are cached in data/index/ by chunk content, so the index is rebuilt in seconds and CI does not embed.
@@ -28,6 +31,12 @@ RERANK_MODEL = "BAAI/bge-reranker-v2-m3-int8"
 RRF_K = 60
 CANDIDATES = 50          # per retriever before fusion
 RERANK_TOP = 20          # fused candidates sent to the cross-encoder
+# One passage at a time. In a larger batch the score of a passage changed with its neighbours by up to 0.65 and the top 5
+# changed with it, probably because of the int8 model. Padding to the longest passage also made the batch slower.
+RERANK_BATCH = 1
+
+COMPANY = ("company_policy", "company_data")
+EXTERNAL = ("law", "ilo", "guidance")
 
 STOP = set("і й та а але або чи що як це той ця ці в у на до з із зі за по від для про при під над без між "
            "не ні же ж би б є бути його її їх він вона воно вони ми ви я ти який яка яке які "
@@ -143,10 +152,10 @@ def embed_query(q: str) -> np.ndarray:
 
 
 def rerank_scores(q: str, docs: list[str]) -> list[float]:
-    keys = [_sha(RERANK_MODEL, q, d) for d in docs]
+    keys = [_sha(RERANK_MODEL, "one by one", q, d) for d in docs]
     todo = [i for i, k in enumerate(keys) if RERANK_CACHE.get(k) is None]
     if todo:
-        for i, s in zip(todo, reranker().rerank(q, [docs[i] for i in todo])):
+        for i, s in zip(todo, reranker().rerank(q, [docs[i] for i in todo], batch_size=RERANK_BATCH)):
             RERANK_CACHE.put(keys[i], round(float(s), 5))
     return [RERANK_CACHE.get(k) for k in keys]
 
@@ -161,8 +170,12 @@ class Hit:
 
 
 class Index:
-    def __init__(self, chunks_file: str = "chunks.jsonl", name: str = "structure"):
-        self.chunks = [json.loads(l) for l in (PROCESSED / chunks_file).open(encoding="utf-8")]
+    def __init__(self, chunks_files: tuple[str, ...] = ("chunks.jsonl", "added.jsonl"), name: str = "structure"):
+        self.chunks = [json.loads(l) for f in chunks_files for l in (PROCESSED / f).open(encoding="utf-8")]
+        self.current: dict[str, set[str]] = {}       # version group -> its documents that are marked as current
+        for c in self.chunks:
+            if c["is_current"]:
+                self.current.setdefault(c["version_group"], set()).add(c["doc_id"])
         for i, c in enumerate(self.chunks):          # the fixed baseline has no metadata: fill what filters need
             c.setdefault("chunk_id", f"{c['doc_id']}~{i}")
             c.setdefault("header", c.get("title", c["doc_id"]))
@@ -226,6 +239,34 @@ class Index:
 
     def hybrid_rerank(self, q: str, k: int = 10, filters: dict | None = None) -> list[Hit]:
         return self.rerank(q, self.hybrid(q, RERANK_TOP, filters), k)
+
+    def two_groups(self, q: str, k: int = 5, filters: dict | None = None, company: int = 10, external: int = 10,
+                   seats: int = 0) -> list[Hit]:
+        """Company documents and the laws with their explanations have separate candidates. `seats` is how many of the
+        k places each group gets whatever its scores; they come first, so a size limit cannot drop them."""
+        pool = [h for n, g in ((company, COMPANY), (external, EXTERNAL))
+                for h in self.hybrid(q, n, {**(filters or {}), "doc_type": list(g)})]
+        ranked = self.rerank(q, pool, len(pool))
+        first = [h for g in (COMPANY, EXTERNAL) for h in [h for h in ranked if h.chunk["doc_type"] in g][:seats]]
+        first.sort(key=lambda h: h.score, reverse=True)
+        taken = {h.chunk["chunk_id"] for h in first}
+        hits = (first + [h for h in ranked if h.chunk["chunk_id"] not in taken])[:k]
+        return [Hit(h.chunk, h.score, r) for r, h in enumerate(hits, 1)]
+
+    def agent_search(self, q: str, k: int = 5, filters: dict | None = None) -> list[Hit]:
+        """The variant the agent uses, see evals/results/search_2026-12-01*.json."""
+        return self.two_groups(q, k, filters, company=10, external=20, seats=1)
+
+    def other_versions(self, q: str, chunk: dict) -> list[dict]:
+        """The passage on the same subject from every other document of the group that is also marked as current: the
+        same section, or the best one for the query if the sections are named differently."""
+        if not chunk["is_current"]:
+            return []
+        found = []
+        for doc_id in sorted(self.current[chunk["version_group"]] - {chunk["doc_id"]}):
+            hits = [h.chunk for h in self.hybrid(q, CANDIDATES, {"doc_id": doc_id, "is_current": True})]
+            found += ([c for c in hits if c["section"] == chunk["section"]] or hits)[:1]
+        return found
 
     def multi_query(self, q: str, extra: list[str], k: int = 10, filters: dict | None = None,
                     reserve: int = 0) -> list[Hit]:
