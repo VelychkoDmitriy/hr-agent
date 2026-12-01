@@ -1,8 +1,11 @@
 """Puts the agent together for one signed-in user: the model, the search, the HR data server and the system prompt."""
 from collections.abc import Iterator
 from contextlib import contextmanager
+from pathlib import Path
 
-from .config import Settings, load_system_prompt
+from .config import ROOT, Settings, load_system_prompt
+from .faults import parse_faults, with_faults
+from .leave import LeaveStore, make_leave_tool
 from .llm import ChatModel
 from .loop import Agent
 from .mcp_client import HrDataClient, server_params
@@ -19,13 +22,19 @@ def session_prompt(settings: Settings, caller_id: str, server_instructions: str)
 
 @contextmanager
 def open_agent(model: ChatModel, settings: Settings, caller_id: str, search_tool: Tool | None = None,
-               server=None) -> Iterator[Agent]:
-    """`search_tool` and `server` are replaced in tests."""
+               server=None, confirm=None, faults: str | None = None,
+               leave_db: Path = ROOT / "runtime" / "leave_requests.db", **agent_options) -> Iterator[Agent]:
+    """`confirm(tool name, preview)` asks a person about an action; without it no action is possible. `search_tool`,
+    `server` and `agent_options` (clock, sleep) are replaced in tests."""
     with HrDataClient(server or server_params(caller_id, settings.today), settings.hr_data_tools) as hr:
         search = search_tool or make_search_tool(settings.search_tool)
-        tools = {search.name: search, **hr.tools}
+        leave = make_leave_tool(settings.leave_tool, LeaveStore(leave_db))
+        tools = {search.name: search, **hr.tools, leave.name: leave}
         if found := lint(tools):
             raise ValueError("tool descriptions: " + "; ".join(found))
-        agent = Agent(model, tools, session_prompt(settings, caller_id, hr.instructions), settings)
+        tools = with_faults(tools, parse_faults(faults, tools))
+        agent = Agent(model, tools, session_prompt(settings, caller_id, hr.instructions), settings,
+                      confirm=confirm, **agent_options)
+        agent.faults = faults or None
         agent.session = {"caller_id": caller_id, "today": settings.today}
         yield agent

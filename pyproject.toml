@@ -6,5 +6,5 @@ description = "HR agent: tools with limits, an MCP server, agentic RAG, memory a
 requires-python = ">=3.12"
 
 [tool.pytest.ini_options]
-pythonpath = ["src", "scripts"]
+pythonpath = [".", "src", "scripts"]
 testpaths = ["tests"]

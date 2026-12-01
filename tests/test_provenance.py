@@ -10,7 +10,8 @@ from pydantic import BaseModel, ConfigDict
 from hr_agent.config import PROMPTS, load_settings
 from hr_agent.loop import Agent
 from hr_agent.provenance import RULES, unconfirmed, undeclared, written_dates, written_durations, written_months
-from hr_agent.tools import Executor, RequestContext, local_tool
+from hr_agent.executor import Executor
+from hr_agent.tools import RequestContext, local_tool
 
 TODAY = date(2026, 12, 1)
 PERIOD = {"start_date": "date", "end_date": "end_date"}
@@ -145,6 +146,13 @@ def test_a_wrong_year_is_refused():
 def test_values_may_come_from_different_messages_of_the_user():
     assert unconfirmed(PERIOD, {"start_date": "2026-12-21", "end_date": "2026-12-27"},
                        ctx("Хочу відпустку з 21 грудня\nна 7 днів")) == {}
+
+
+def test_the_month_rule_uses_the_users_words():
+    month = {"month": "month"}
+    assert unconfirmed(month, {"month": "2026-08"}, ctx("Хто був у відпустці в серпні?")) == {}
+    assert set(unconfirmed(month, {"month": "2026-08"}, ctx("Хто у відпустці?"))) == {"month"}
+    assert set(unconfirmed(month, {"month": "2026-07"}, ctx("Хто був у відпустці в серпні?"))) == {"month"}
 
 
 # ---------------------------------------------------------------- every parameter must have a source

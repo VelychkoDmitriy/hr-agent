@@ -6,10 +6,12 @@
 --as is the signed-in user (or HR_CALLER_ID). It stands for a login: the chat cannot change it. E-0003 manages the
 development department, E-0006 manages sales, the others are ordinary employees.
 
-Every request is saved to runtime/traces/ (git-ignored).
+A leave request is created only after you answer the question in the console. FAULTS=tool:kind[:count] switches on
+injected failures, see src/hr_agent/faults.py. Every request is saved to runtime/traces/ (git-ignored).
 """
 import argparse
 import json
+import os
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -23,13 +25,25 @@ from hr_agent.mcp_client import McpStartError, caller_from_environment  # noqa: 
 from hr_agent.search_tool import warm_up  # noqa: E402
 
 
+def confirm_in_console(tool: str, preview: dict) -> bool:
+    """The only way to say yes. Every value was checked by code, so it cannot hold a hidden text."""
+    if not sys.stdin.isatty():            # a pipe or a script is not a person
+        return False
+    print(f"\nПідтвердження дії ({tool}):")
+    print(f"  працівник:             {preview['employee_id']}")
+    print(f"  період:                {preview['start_date']} – {preview['end_date']} ({preview['days']} дн.)")
+    print(f"  залишиться після цього: {preview['days_left_after']} дн.")
+    return input("Створити заявку? [y/N] ").strip().lower() in ("y", "yes", "т", "так")
+
+
 def ask(question: str, caller: str) -> None:
     from hr_agent.llm import OpenRouterModel
     settings = load_settings()
     model = OpenRouterModel(settings)             # fails fast without a key, before the search models are loaded
     print("Loading the search index and models...", file=sys.stderr, flush=True)
     warm_up()
-    with open_agent(model, settings, caller) as agent:
+    with open_agent(model, settings, caller, confirm=confirm_in_console,
+                    faults=os.environ.get("FAULTS")) as agent:
         result = agent.run(question)
     print(result.answer)
     for source_id, s in result.sources.items():

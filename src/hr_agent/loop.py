@@ -12,8 +12,8 @@ from datetime import date
 
 from .config import Settings
 from .llm import ChatModel, ModelError, Reply
-from .provenance import undeclared
-from .tools import Executor, RequestContext, Tool, ToolResult
+from .executor import Executor, ToolResult
+from .tools import RequestContext, Tool, check_contract
 
 TOKENS_PER_CHAR = 0.5          # first guess, on the safe side for Ukrainian; replaced by the measured ratio
 SAFETY = 1.2                   # margin over the measured ratio
@@ -50,13 +50,14 @@ class AgentResult:
 
 class Agent:
     def __init__(self, model: ChatModel, tools: dict[str, Tool], system: str, settings: Settings,
-                 clock=time.monotonic):
-        self.model, self.tools, self.system, self.settings, self.clock = model, tools, system, settings, clock
-        for t in tools.values():
-            if wrong := undeclared(t.sources, t.input_schema):
-                raise ValueError(f"{t.name}: no known source declared for {wrong}")
+                 clock=time.monotonic, sleep=time.sleep, confirm=None):
+        self.model, self.tools, self.system, self.settings = model, tools, system, settings
+        self.clock, self.sleep = clock, sleep
+        self.confirm = confirm           # (tool name, preview) -> bool: asks a person; None means nobody can say yes
+        check_contract(tools)
         self.specs = [t.spec() for t in tools.values()]
         self.session: dict = {}          # who is signed in: set by the application, copied to every trace
+        self.faults: str | None = None   # the FAULTS setting, for the trace
 
     def run(self, question: str, history: list[dict] | None = None) -> AgentResult:
         return _Request(self, question, history or []).run()
@@ -72,7 +73,8 @@ class _Request:
                                                       + [question]),
                                   caller_id=agent.session.get("caller_id"),
                                   today=date.fromisoformat(agent.settings.today))
-        self.executor = Executor(agent.tools, self.ctx, self.limits.max_repeats, self.limits.max_result_chars)
+        self.executor = Executor(agent.tools, self.ctx, self.limits.max_repeats, self.limits.max_result_chars,
+                                 agent.confirm, agent.clock, agent.sleep)
         self.messages = [{"role": "system", "content": agent.system}, *history, {"role": "user", "content": question}]
         self.ratio = TOKENS_PER_CHAR
         self.result = AgentResult("", "", "", "", meta={
@@ -80,12 +82,16 @@ class _Request:
             "reasoning": agent.settings.reasoning, "temperature": agent.settings.temperature,
             "system_prompt": agent.settings.system_prompt,
             "tools": {t.name: {"version": t.version, "transport": t.transport} for t in agent.tools.values()},
-            "session": agent.session, "limits": self.limits.model_dump()})
+            "session": agent.session, "faults": agent.faults, "limits": self.limits.model_dump()})
 
     # ---------------------------------------------------------------- spending
 
     def time_left(self) -> float:
-        return self.limits.max_seconds - (self.agent.clock() - self.started)
+        return self.limits.max_seconds - self.spent_seconds()
+
+    def spent_seconds(self) -> float:
+        """Without the time a person took to confirm an action."""
+        return self.agent.clock() - self.started - self.executor.person_seconds
 
     def input_tokens(self, extra: str = "") -> int:
         chars = len(json.dumps(self.messages, ensure_ascii=False)) + len(json.dumps(self.agent.specs,
@@ -228,5 +234,5 @@ class _Request:
     def _close(self, answer: str, stop: str, status: str, answered_by: str) -> AgentResult:
         r = self.result
         r.answer, r.stop, r.status, r.answered_by = answer, stop, status, answered_by
-        r.sources, r.seconds = self.ctx.sources, round(self.agent.clock() - self.started, 3)
+        r.sources, r.seconds = self.ctx.sources, round(self.spent_seconds(), 3)
         return r

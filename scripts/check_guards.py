@@ -28,10 +28,10 @@ GUARDS = [   # (what is switched off, file, code, replacement)
     ("final answer after a model timeout", "src/hr_agent/loop.py",
      'return self.finish_after_limit("timeout")', 'return self.finish_in_code("timeout")'),
     ("cut tool call is not run", "src/hr_agent/loop.py", 'if reply.finish_reason == "length":       #', "if False:  #"),
-    ("repeat limit", "src/hr_agent/tools.py", "if self._seen[key] > self.max_repeats", "if False"),
-    ("argument check", "src/hr_agent/tools.py", "args = tool.check_args(args)", "pass"),
-    ("response schema", "src/hr_agent/tools.py", "output = tool.check_output(output)", "pass"),
-    ("tool timeout", "src/hr_agent/tools.py", "timeout=max(timeout_s, 0.001)", "timeout=None"),
+    ("repeat limit", "src/hr_agent/executor.py", "if self._seen[key] > self.max_repeats", "if False"),
+    ("argument check", "src/hr_agent/executor.py", "args = result.args = tool.check_args(args)", "result.args = args"),
+    ("response schema", "src/hr_agent/executor.py", "return tool.check_output(output)", "return output"),
+    ("tool timeout", "src/hr_agent/executor.py", "timeout=max(timeout_s, 0.001)", "timeout=None"),
     ("model retries", "src/hr_agent/llm.py", "MAX_ATTEMPTS = 3", "MAX_ATTEMPTS = 1"),
     ("passages are not cut", "src/hr_agent/search_tool.py", "if passages and used + size > MAX_CHARS", "if False"),
     ("MCP allowlist", "src/hr_agent/mcp_client.py", "for name in ALLOWED_TOOLS]         #", "for name in by_name]  #"),
@@ -43,26 +43,77 @@ GUARDS = [   # (what is switched off, file, code, replacement)
      "check_args=lambda args: _checked(check_in, args)", "check_args=lambda args: args"),
     ("MCP response checked by the client", "src/hr_agent/mcp_client.py",
      "check_output=lambda output: _checked(check_out, output)", "check_output=lambda output: output"),
-    ("source of every argument", "src/hr_agent/tools.py",
+    ("source of every argument", "src/hr_agent/executor.py",
      "if asked := unconfirmed(tool.sources, args, self.ctx)", "if asked := {}"),
     ("source rule: employee", "src/hr_agent/provenance.py", '"employee": _employee,', '"employee": _free,'),
     ("source rule: month", "src/hr_agent/provenance.py", '"month": _month,', '"month": _free,'),
     ("source rule: date", "src/hr_agent/provenance.py", ' "date": _date,', ' "date": _free,'),
     ("source rule: end date", "src/hr_agent/provenance.py", '"end_date": _end_date,', '"end_date": _free,'),
-    ("no start without declared sources", "src/hr_agent/loop.py",
+    ("no start without declared sources", "src/hr_agent/tools.py",
      "if wrong := undeclared(t.sources, t.input_schema)", "if wrong := []"),
     ("new MCP parameter", "src/hr_agent/mcp_client.py",
      "if wrong := undeclared(ALLOWED_TOOLS[t.name], t.input_schema)", "if wrong := []"),
     ("no API key for the server", "src/hr_agent/mcp_client.py",
      'env = {"HR_CALLER_ID"', 'env = {**os.environ, "HR_CALLER_ID"'),
+    # failures
+    ("retries of reads", "src/hr_agent/executor.py", "MAX_ATTEMPTS = 3", "MAX_ATTEMPTS = 1"),
+    ("pause before a retry", "src/hr_agent/executor.py", "            self.sleep(pause)\n", ""),
+    ("only temporary failures are retried", "src/hr_agent/executor.py",
+     "if e.status not in TEMPORARY:\n                    raise", "if False:\n                    raise"),
+    ("a failed service is not called again", "src/hr_agent/executor.py", "if tool.name in self._down", "if False"),
+    ("no pause past the deadline", "src/hr_agent/executor.py",
+     "if self.clock() + pause >= self._deadline", "if False"),
+    ("MCP restart after a crash", "src/hr_agent/mcp_client.py", "if not self._connection.alive", "if False"),
+    ("the same tools after a restart", "src/hr_agent/mcp_client.py",
+     "if _offer(listed) != self._offer or connection.instructions != self.instructions", "if False"),
+    # the action
+    ("a person's yes", "src/hr_agent/executor.py",
+     "if not self._ask_person(tool, prepared.preview, result)", "if False"),
+    ("only True is a yes", "src/hr_agent/executor.py", "dict(preview)) is True", "dict(preview))"),
+    ("nobody to ask", "src/hr_agent/executor.py",
+     'raise ToolError("not_confirmed", "there is nobody to confirm the action here")', "return True"),
+    ("no second question after a no", "src/hr_agent/executor.py", "if key in self._declined", "if False"),
+    ("one question per request", "src/hr_agent/executor.py",
+     "if self._confirmations >= MAX_CONFIRMATIONS", "if False"),
+    ("a lost answer is looked up", "src/hr_agent/executor.py",
+     "found = tool.find(args, self.ctx)", "found = None"),
+    ("an unknown state is called unknown", "src/hr_agent/executor.py",
+     'raise ToolError("unknown_state"', 'raise ToolError("error"'),
+    ("person's time is not request time", "src/hr_agent/loop.py", " - self.executor.person_seconds", ""),
+    ("no writing tool without the checks", "src/hr_agent/tools.py",
+     "if not t.read_only and not (t.prepare and t.find)", "if False"),
+    ("rights are checked before an action", "src/hr_agent/leave.py",
+     'balance = ctx.read_tool("get_leave_balance", {"employee_id": employee_id}, ctx.attempts)',
+     'balance = {"year": 2026, "remaining_days": 13}'),
+    ("an existing request is returned", "src/hr_agent/leave.py",
+     "        if row := store.find(key):\n            return Prepared", "        if False:\n            return Prepared"),
+    ("idempotency key is unique", "src/hr_agent/leave.py",
+     "idempotency_key TEXT NOT NULL UNIQUE", "idempotency_key TEXT NOT NULL"),
+    ("rules are checked again when writing", "src/hr_agent/leave.py",
+     "                _check(db, employee_id, start, end, remaining)\n", ""),
+    ("overlapping requests", "src/hr_agent/leave.py", "    if overlap:\n", "    if False:\n"),
+    ("enough days", "src/hr_agent/leave.py", "    if days > available:\n", "    if False:\n"),
+    ("no request in the past", "src/hr_agent/leave.py", "if start < ctx.today", "if False"),
+    ("the year of the balance", "src/hr_agent/leave.py", 'if start.year != balance["year"] or', "if False and"),
+    ("a pipe cannot confirm", "main.py", "if not sys.stdin.isatty()", "if False"),
     ("access check", "src/hr_mcp/store.py", "if e is None or not (", "if e is None or False and not ("),
     ("unknown MCP arguments", "src/hr_mcp/server.py",
      "    server.middleware.append(refuse_unknown_arguments)\n", ""),
 ]
 
 
-def run_tests(root: Path) -> bool:
-    done = subprocess.run([sys.executable, "-X", "utf8", "-m", "pytest", "-q", "-x", "-p", "no:cacheprovider"],
+TESTS = {    # the tests of each file, so the check takes minutes; the first run in the copy uses all tests
+    "src/hr_agent/loop.py": ["loop", "leave"], "src/hr_agent/executor.py": ["faults", "loop", "provenance", "leave"],
+    "src/hr_agent/tools.py": ["provenance", "leave"], "src/hr_agent/llm.py": ["llm"],
+    "src/hr_agent/search_tool.py": ["search_tool"], "src/hr_agent/provenance.py": ["provenance"],
+    "src/hr_agent/mcp_client.py": ["mcp_client", "faults"], "src/hr_agent/leave.py": ["leave"], "main.py": ["leave"],
+    "src/hr_mcp/store.py": ["mcp_server"], "src/hr_mcp/server.py": ["mcp_server"],
+}
+
+
+def run_tests(root: Path, names: list[str] | None = None) -> bool:
+    files = [f"tests/test_{n}.py" for n in names or []]
+    done = subprocess.run([sys.executable, "-X", "utf8", "-m", "pytest", "-q", "-x", "-p", "no:cacheprovider", *files],
                           cwd=root, capture_output=True, timeout=180)
     if done.returncode not in (0, 1):          # 1 = a test failed; anything else means the tests did not run
         raise SystemExit(f"pytest could not run:\n{done.stdout.decode('utf-8', 'replace')[-1500:]}")
@@ -74,9 +125,10 @@ def main() -> None:
     missed = []
     with tempfile.TemporaryDirectory() as tmp:
         copy = Path(tmp) / "repo"
-        for folder in ("src", "tests", "scripts", "prompts", "config", "data"):      # .env is never copied
-            shutil.copytree(ROOT / folder, copy / folder, ignore=shutil.ignore_patterns("__pycache__", "*.npz"))
-        shutil.copy(ROOT / "pyproject.toml", copy)
+        for folder in ("src", "tests", "scripts", "prompts", "config", "data", "evals"):      # .env is never copied
+            shutil.copytree(ROOT / folder, copy / folder, ignore=shutil.ignore_patterns("__pycache__", "*.npz", "results"))
+        for file in ("pyproject.toml", "main.py", ".gitignore"):
+            shutil.copy(ROOT / file, copy)
         if not run_tests(copy):
             raise SystemExit("the tests fail even with every safeguard on")
         for name, file, code, replacement in GUARDS:
@@ -86,7 +138,7 @@ def main() -> None:
                 raise SystemExit(f"{name}: expected the code once in {file}, found {original.count(code)}")
             path.write_text(original.replace(code, replacement), encoding="utf-8", newline="\n")
             try:
-                noticed = not run_tests(copy)
+                noticed = not run_tests(copy, TESTS[file])
             except subprocess.TimeoutExpired:      # without a limit the loop may never end: that is noticed too
                 noticed = True
             path.write_text(original, encoding="utf-8", newline="\n")

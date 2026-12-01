@@ -41,6 +41,7 @@ class Settings(Strict):
     system_prompt: str
     search_tool: str
     hr_data_tools: str
+    leave_tool: str
     today: str = Field(pattern=r"^\d{4}-\d{2}-\d{2}$")
     prices: dict[str, Price]
     limits: Limits

@@ -5,7 +5,8 @@ import pytest
 
 from hr_agent.config import ROOT, load_settings
 from hr_agent.search_tool import TOP_K, make_search_tool
-from hr_agent.tools import Executor, RequestContext, lint
+from hr_agent.executor import Executor
+from hr_agent.tools import RequestContext, lint
 
 VERSION = load_settings().search_tool
 

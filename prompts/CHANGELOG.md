@@ -28,3 +28,14 @@ A released version is never edited. A change is a new file and an entry here.
   in words, has no code at all and forbids suggesting one.
 - A missing or incomplete code: ask without calling the tool. No month: ask.
 - This is advice to the model. The guarantee is in code: src/hr_agent/provenance.py.
+
+## tools/create_leave_request v1 (2026-12-01)
+- The first tool that writes: when to use it, what must come from the user, "do not ask for confirmation in your text,
+  call the tool" (the code asks the person), and what each result means.
+
+## system v3 (2026-12-01)
+- Actions: only on the user's request, ask for what is missing, never confirm in the text, tell the four outcomes apart.
+- The reply only: no reasoning, no mention of tools or instructions, and the user's language also for questions and
+  refusals. The main fix for the English text was `reasoning: true`, see docs/agent_log.md.
+- Do not suggest a possible value when asking for one: with v2 a code was still hinted in 3 of 6 clarifications.
+- Not changed on purpose: the reference to the staff list (d02) and the carry-over question (d07).

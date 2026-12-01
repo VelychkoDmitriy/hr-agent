@@ -7,7 +7,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from hr_agent.config import load_settings, load_system_prompt
 from hr_agent.llm import ModelError, Reply, ToolCall
 from hr_agent.loop import Agent
-from hr_agent.tools import ToolError, local_tool
+from hr_agent.tools import Prepared, ToolError, local_tool
 
 REAL = load_settings()
 # the tests do their own arithmetic, so they do not depend on the numbers in config/agent.yaml
@@ -79,10 +79,13 @@ def endless():
     return Endless(calls({"q": "start"}))
 
 
-def make(model, run=lambda a, c: {"text": "found " + a["q"]}, clock=None, timeout_s=5, read_only=True, **limits):
+def make(model, run=lambda a, c: {"text": "found " + a["q"]}, clock=None, timeout_s=5, read_only=True, confirm=None,
+         **limits):
     settings = BASE.model_copy(update={"limits": BASE.limits.model_copy(update=limits)})
-    tool = local_tool("lookup", "d", "v1", Args, Out, run, timeout_s, {"q": "free"}, read_only)
-    return Agent(model, {"lookup": tool}, "system", settings, clock or Clock())
+    tool = local_tool("lookup", "d", "v1", Args, Out, run, timeout_s, {"q": "free"}, read_only,
+                      prepare=None if read_only else lambda a, c: Prepared({"q": a["q"]}),
+                      find=None if read_only else lambda a, c: None)
+    return Agent(model, {"lookup": tool}, "system", settings, clock or Clock(), lambda s: None, confirm)
 
 
 def statuses(result):
@@ -297,7 +300,7 @@ def test_tool_timeout():
 def test_a_tool_that_writes_is_not_abandoned_halfway():
     import time
     r = make(Model(calls({"q": "leave"}), Reply("ok")), run=lambda a, c: time.sleep(0.2) or {"text": "written"},
-             timeout_s=0.05, read_only=False).run("question")
+             timeout_s=0.05, read_only=False, confirm=lambda name, preview: True).run("question")
     assert statuses(r) == ["ok"]
 
 
