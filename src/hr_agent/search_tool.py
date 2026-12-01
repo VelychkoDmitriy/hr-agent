@@ -63,11 +63,10 @@ def make_search_tool(version: str, search: Callable[[str, dict | None], Found] |
             for other in others:
                 versions.setdefault(chunk["chunk_id"], set()).add(other["chunk_id"])
                 versions.setdefault(other["chunk_id"], set()).add(chunk["chunk_id"])
-        ids = {chunk_id: _source_id(c, ctx) for chunk_id, c in shown.items()}
-        for chunk_id, linked in versions.items():
-            source = ctx.sources[ids[chunk_id]]
-            source["other_versions"] = sorted({*source["other_versions"], *(ids[x] for x in linked)})
-        return {"passages": [_passage(c, ids[i], ctx.sources[ids[i]]["other_versions"]) for i, c in shown.items()],
+        with _ids_lock:
+            ids = {chunk_id: _source_id(c, ctx) for chunk_id, c in shown.items()}
+        # only links inside this result: one from another search may point to a passage the model never read
+        return {"passages": [_passage(c, ids[i], sorted(ids[x] for x in versions.get(i, ()))) for i, c in shown.items()],
                 "left_out": sum(c["chunk_id"] not in shown for c, _ in found)}
 
     return local_tool("search_documents", spec["description"], spec["version"], SearchArgs, Passages, run, TIMEOUT_S,
@@ -88,9 +87,10 @@ def _source_id(chunk: dict, ctx: RequestContext) -> str:
     source_id = f"S{ctx.first_source + len(ctx.sources)}"
     ctx.sources[source_id] = {k: chunk.get(k) for k in ("chunk_id", "doc_id", "title", "section", "version",
                                                         "is_current", "source")}
-    ctx.sources[source_id]["other_versions"] = []
     return source_id
 
+
+_ids_lock = threading.Lock()         # a late search and its retry may number passages at the same time
 
 # The index is not thread-safe, and a timed-out search may still be running in its abandoned thread.
 _lock = threading.Lock()

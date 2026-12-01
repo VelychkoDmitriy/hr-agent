@@ -154,5 +154,6 @@ def make_leave_tool(version: str, store: LeaveStore) -> Tool:
         return _result(row, "created") if row else None       # `prepare` saw no such record, so this call made it
 
     return local_tool("create_leave_request", spec["description"], spec["version"], LeaveArgs, LeaveRequest, run,
-                      timeout_s=10, sources={"employee_id": "employee", "start_date": "date", "end_date": "end_date"},
+                      timeout_s=10, sources={"employee_id": "action_employee", "start_date": "period_start",
+                                              "end_date": "period_end"},
                       read_only=False, prepare=prepare, find=find)

@@ -114,7 +114,7 @@ class Executor:
                                                  "a value is missing or wrong, ask the user and do not guess") from None
         if asked := unconfirmed(tool.sources, args, self.ctx):
             raise ToolError("not_from_user", f"the call did not run. The user did not give: {', '.join(asked)}. Ask "
-                                             f"the user for {' and '.join(asked.values())}. Do not guess a value, "
+                                             f"the user for {' and '.join(dict.fromkeys(asked.values()))}. Do not guess a value, "
                                              "complete it or suggest one")
         key = json.dumps([tool.name, args], ensure_ascii=False, sort_keys=True)
         self._seen[key] = self._seen.get(key, 0) + 1

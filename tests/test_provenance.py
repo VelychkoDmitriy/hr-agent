@@ -1,4 +1,5 @@
-"""Where an argument may come from. Half of the cases check that ordinary requests are NOT blocked."""
+"""Where an argument may come from. Half of the cases check that ordinary requests are NOT blocked. The values of an
+action are in test_periods.py."""
 import json
 import re
 from datetime import date
@@ -9,12 +10,12 @@ from pydantic import BaseModel, ConfigDict
 
 from hr_agent.config import PROMPTS, load_settings
 from hr_agent.loop import Agent
-from hr_agent.provenance import RULES, unconfirmed, undeclared, written_dates, written_durations, written_months
+from hr_agent.periods import written_dates, written_months
+from hr_agent.provenance import RULES, unconfirmed, undeclared
 from hr_agent.executor import Executor
 from hr_agent.tools import RequestContext, local_tool
 
 TODAY = date(2026, 12, 1)
-PERIOD = {"start_date": "date", "end_date": "end_date"}
 
 
 def ctx(text: str, **extra) -> RequestContext:
@@ -56,15 +57,6 @@ def d(*values: str) -> set[date]:
 ])
 def test_written_dates(text, expected):
     assert written_dates(text, TODAY) == expected
-
-
-@pytest.mark.parametrize("text,expected", [
-    ("на 7 днів", {7}), ("на 14 календарних днів", {14}), ("на один день", {1}), ("на тиждень", {7}),
-    ("на два тижні", {14}), ("for 2 weeks", {14}), ("a 5-day leave", {5}), ("for a week", {7}),
-    ("на 5 робочих днів", set()), ("5 working days", set()), ("21 грудня", set()),
-])
-def test_written_durations(text, expected):
-    assert written_durations(text) == expected
 
 
 @pytest.mark.parametrize("text,month", [
@@ -109,43 +101,6 @@ def test_every_possible_code_is_handled_the_same_way():
 def test_own_code_and_codes_from_the_hr_system_are_accepted():
     assert not unconfirmed({"employee_id": "employee"}, {"employee_id": "E-0003"}, ctx("мої дні"))
     assert not unconfirmed({"employee_id": "employee"}, {"employee_id": "E-0012"}, ctx("хто там?", seen_ids={"E-0012"}))
-
-
-@pytest.mark.parametrize("text", [
-    "Подай заявку з 21 по 27 грудня", "відпустка 21.12.2026-27.12.2026", "з 21 грудня на 7 днів",
-    "з 21 грудня на тиждень", "from December 21 for a week", "2026-12-21 і 2026-12-27",
-])
-def test_an_ordinary_period_is_accepted(text):
-    assert unconfirmed(PERIOD, {"start_date": "2026-12-21", "end_date": "2026-12-27"}, ctx(text)) == {}
-
-
-@pytest.mark.parametrize("text,refused", [
-    ("Подай заявку на відпустку", {"start_date", "end_date"}),
-    ("Хочу відпустку з 21 грудня", {"end_date"}),                              # the last day is missing
-    ("Хочу відпустку на 7 днів", {"start_date", "end_date"}),                  # the first day is missing
-    ("з 21 грудня на 14 днів", {"end_date"}),                                  # another length
-    ("з 21 грудня на 7 робочих днів", {"end_date"}),
-    ("у грудні на тиждень", {"start_date", "end_date"}),
-])
-def test_an_invented_part_of_a_period_is_refused(text, refused):
-    assert set(unconfirmed(PERIOD, {"start_date": "2026-12-21", "end_date": "2026-12-27"}, ctx(text))) == refused
-
-
-def test_one_day_needs_to_be_said():
-    one_day = {"start_date": "2026-12-21", "end_date": "2026-12-21"}
-    assert set(unconfirmed(PERIOD, one_day, ctx("відпустка з 21 грудня"))) == {"end_date"}
-    assert unconfirmed(PERIOD, one_day, ctx("відпустка 21 грудня на один день")) == {}
-
-
-def test_a_wrong_year_is_refused():
-    args = {"start_date": "2027-12-21", "end_date": "2027-12-27"}
-    assert set(unconfirmed(PERIOD, args, ctx("з 21 по 27 грудня"))) == {"start_date", "end_date"}
-    assert unconfirmed(PERIOD, args, ctx("з 21 по 27 грудня 2027")) == {}
-
-
-def test_values_may_come_from_different_messages_of_the_user():
-    assert unconfirmed(PERIOD, {"start_date": "2026-12-21", "end_date": "2026-12-27"},
-                       ctx("Хочу відпустку з 21 грудня\nна 7 днів")) == {}
 
 
 def test_the_month_rule_uses_the_users_words():
@@ -201,4 +156,4 @@ def test_current_prompts_have_no_real_employee_code():
                  PROMPTS / "tools" / f"search_documents_{s.search_tool}.yaml"):
         assert not re.findall(r"E-\d{4}", path.read_text(encoding="utf-8")), path.name
     assert yaml.safe_load((PROMPTS / "tools" / f"hr_data_{s.hr_data_tools}.yaml").read_text(encoding="utf-8"))
-    assert set(RULES) == {"free", "employee", "month", "date", "end_date"}
+    assert set(RULES) == {"free", "employee", "month", "action_employee", "period_start", "period_end"}

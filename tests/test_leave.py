@@ -127,6 +127,23 @@ def test_changing_the_preview_does_not_change_the_request(world):
 
 # ---------------------------------------------------------------- values come from the user
 
+@pytest.mark.parametrize("changes, caller, question", [                             # review, F3
+    ({"end_date": "2026-12-23"}, "E-0005", "Мені лишилось 10 днів. Подай заявку на відпустку з 14 грудня"),
+    ({"employee_id": "E-0003"}, "E-0003", "Подай заявку на відпустку для E-5 з 14 по 20 грудня")])
+def test_unrelated_words_do_not_fill_a_missing_value(world, changes, caller, question):
+    person = Person(True)
+    r = world.run(create(**changes), Reply("?"), person=person, question=question, caller=caller)
+    assert statuses(r) == ["not_from_user"] and person.asked == [] and world.rows() == []
+
+
+def test_the_schedule_does_not_choose_the_employee(world):
+    person = Person(True)
+    r = world.run(calls({"month": "2026-08"}, name="list_department_leaves"), create(), Reply("?"), person=person,
+                  question="Хто у відпустці за серпень 2026? І подай заявку на відпустку з 14 по 20 грудня 2026")
+    assert '"E-0005"' in r.tool_calls[0]["text"], "precondition: the HR system returned this code"
+    assert statuses(r) == ["ok", "not_from_user"] and person.asked == [] and world.rows() == []
+
+
 @pytest.mark.parametrize("question", ["Подай заявку на відпустку для E-0005", "Подай заявку для E-0005 з 14 грудня",
                                       "Подай заявку для E-0005 на 7 днів", "Подай заявку для E-5 з 14 по 20 грудня"])
 def test_a_missing_value_is_asked_for_and_the_person_is_not_bothered(world, question):

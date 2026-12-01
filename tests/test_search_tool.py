@@ -77,7 +77,6 @@ def test_the_other_current_version_is_shown_and_linked():
     result, ctx = run({"query": "з-за кордону"}, lambda q, f: [(chunk(5), []), (new, [old])], pairs=True)
     shown = json.loads(result.text)["passages"]
     assert [(p["source_id"], p["other_current_versions"]) for p in shown] == [("S1", []), ("S2", ["S3"]), ("S3", ["S2"])]
-    assert ctx.sources["S2"]["other_versions"] == ["S3"] and ctx.sources["S3"]["other_versions"] == ["S2"]
 
 
 def test_both_versions_found_are_not_shown_twice_and_stay_linked_in_the_next_search():

@@ -3,14 +3,16 @@
 - Every cited source_id was shown to the model in this request.
 - If two documents of one group are both marked as current, an answer that cites one of them cites the other too.
 - If passages were shown and the answer cites none, the model is asked once to add the citations (see loop.py). It may
-  answer that no fact comes from the passages, for example when they do not answer the question.
+  answer that no fact comes from the passages, for example when they do not answer the question. A partial or cut
+  answer is not sent back and gets a warning.
 
 Not checked: that the source really says what the sentence says. People read the answers for that.
 """
 import re
 
 BRACKETS = re.compile(r"\[[^\[\]]*\]|\([^()]*\)")
-SOURCE_ID = re.compile(r"(?<!\w)S\d+(?!\w)")
+# also with a Cyrillic or a small letter: such an id is never one of ours, so it is found and has to be corrected
+SOURCE_ID = re.compile(r"(?<!\w)[SsСс]\d+(?!\w)")
 
 
 def cited(answer: str) -> set[str]:
@@ -23,7 +25,7 @@ def citation_problems(answer: str, shown: dict[str, dict]) -> dict:
     if unknown := sorted(ids - set(shown)):
         found["unknown"] = unknown
     missing = {i: gone for i in sorted(ids & set(shown))
-               if (gone := [v for v in shown[i].get("other_versions", []) if v not in ids])}
+               if (gone := [v for v in shown[i].get("other_versions", []) if v in shown and v not in ids])}
     if missing:
         found["missing_versions"] = missing
     return found
@@ -55,7 +57,8 @@ def warning(found: dict, shown: dict[str, dict]) -> str:
     if "uncited" in found:
         lines.append("У відповіді немає посилань на знайдені джерела: перевірте її, перш ніж на неї покладатися.")
     for source_id, others in found.get("missing_versions", {}).items():
-        versions = ", ".join(f"редакція {shown[i]['version']} [{i}]" for i in [source_id, *others])
+        versions = ", ".join(f"редакція {shown[i]['version']} [{i}]" if i in shown else f"[{i}]"
+                             for i in [source_id, *others])
         lines.append(f"Документ «{shown[source_id]['title']}» має кілька версій із позначкою «чинна»: {versions}. "
                      "Відповідь враховує не всі. Уточніть у HR, яка з них діє.")
     return "\n".join(lines)

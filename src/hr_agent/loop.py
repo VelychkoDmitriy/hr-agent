@@ -96,8 +96,8 @@ class _Request:
         self.memory = memory
         self.agent, self.limits, self.price = agent, agent.settings.limits, agent.settings.price
         self.started = agent.clock()
-        self.ctx = RequestContext(user_text="\n".join([m["content"] for m in history if m["role"] == "user"]
-                                                      + [question]),
+        said = tuple([m["content"] for m in history if m["role"] == "user"] + [question])
+        self.ctx = RequestContext(user_text="\n".join(said), messages=said,
                                   caller_id=agent.session.get("caller_id"), first_source=memory.first_source,
                                   today=date.fromisoformat(agent.settings.today))
         self.executor = Executor(agent.tools, self.ctx, self.limits.max_repeats, self.limits.max_result_chars,
@@ -259,12 +259,18 @@ class _Request:
                     result.text = (f"RESULT NOT SHOWN: it does not fit the request budget ({stop}). "
                                    f"Status of the call: {result.status}.")
                 elif result.status == "ok":
-                    # ids come from the tool, not from a passage: quotes inside a text are escaped in JSON
-                    self.shown |= {i: s for i, s in list(self.ctx.sources.items())
-                                   if f'"source_id": "{i}"' in result.text}
+                    self.remember_shown(json.loads(result.text))
             self.messages.append({"role": "tool", "tool_call_id": call.id, "content": result.text})
             self.result.tool_calls.append({"step": len(self.result.steps), **result.to_dict()})
         return stop
+
+    def remember_shown(self, output: dict) -> None:
+        """The passages of a result that the model gets, with the links between them. These are copies: a search that
+        was not shown, or ends after its timeout, cannot change them."""
+        for p in output.get("passages", []):
+            known, i = self.shown.get(p["source_id"], {}), p["source_id"]
+            links = {*known.get("other_versions", []), *p["other_current_versions"]}
+            self.shown[i] = {**self.ctx.sources[i], "other_versions": sorted(links)}
 
     # ---------------------------------------------------------------- endings
 
@@ -290,7 +296,7 @@ class _Request:
         if not text or status == "error":
             return self._close(NO_ANSWER, stop, status, "code")
         found = citation_problems(text, self.shown)
-        if stop == "answered" and self.shown and not cited(text):
+        if self.shown and not cited(text):
             found["uncited"] = True
         if found:
             text, corrected = self.fix_citations(text, found, may_repair=stop == "answered")
@@ -301,8 +307,9 @@ class _Request:
         return self._close(text, stop, status, "model")
 
     def fix_citations(self, text: str, found: dict, may_repair: bool) -> tuple[str, bool]:
-        """One call to correct the citations. The new text is taken only if it has no problem and keeps every valid
-        citation: otherwise deleting the citations would be the easiest way to pass. If the only problem was that
+        """One call to correct the citations. The new text is taken only if it has no problem, has a citation and
+        keeps every valid one: otherwise deleting the citations would be the easiest way to pass. A claim whose only
+        source was made up therefore keeps its warning, even if the new text is right. If the only problem was that
         there are no citations and the model still gives none, it says that no source is needed: the first text stays."""
         trace = self.result.meta["citations"] = {"problems": found, "first_answer": text, "repair": "not possible"}
         note, limits = repair_note(found), self.limits
@@ -320,7 +327,7 @@ class _Request:
                 if complete and not cited(new) and set(found) == {"uncited"}:
                     trace["repair"] = "no source needed"
                     return text, True
-                if complete and not citation_problems(new, self.shown) and valid <= cited(new):
+                if complete and not citation_problems(new, self.shown) and cited(new) and valid <= cited(new):
                     trace["repair"] = "accepted"
                     return new, True
                 trace["repair"] = "rejected"

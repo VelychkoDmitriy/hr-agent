@@ -27,15 +27,20 @@ class Prepared:
 @dataclass
 class RequestContext:
     """State of one user request. The model cannot write to it."""
-    user_text: str                                             # only what the person wrote
+    user_text: str                                             # only what the person wrote, all messages together
     caller_id: str | None = None                               # the signed-in user, set by the application
     today: date = field(default_factory=date.today)
     sources: dict[str, dict] = field(default_factory=dict)     # "S1" -> the chunk a search returned
+    messages: tuple[str, ...] = ()                             # the same, one by one; empty means only `user_text`
     first_source: int = 1                                      # ids are not reused within a conversation
     seen_ids: set[str] = field(default_factory=set)            # employee codes the HR system itself returned
     scratch: dict = field(default_factory=dict)                # from `prepare` to `run` of the same call
     attempts: list[dict] = field(default_factory=list)         # the trace of the current call
     read_tool: Callable[[str, dict, list], dict] | None = None      # set by the executor, for `prepare`
+
+    @property
+    def said(self) -> tuple[str, ...]:
+        return self.messages or (self.user_text,)
 
 
 @dataclass(frozen=True)
