@@ -1,0 +1,101 @@
+{
+ "answer": "У вашому відділі (Розробка) у грудні 2026 року у відпустці один співробітник: **E-0017**, 14 днів, відпустка погоджена. Дані надійшли з HR-системи.",
+ "stop": "answered",
+ "status": "complete",
+ "answered_by": "model",
+ "steps": [
+  {
+   "tool_choice": "auto",
+   "content": "Current month is 2026-12 (today is 2026-12-01). The user is a manager presumably; I'll call the tool.",
+   "finish_reason": "tool_calls",
+   "tool_calls": [
+    {
+     "id": "toolu_017avcFyE77CvaXQbQbP3Edt",
+     "name": "list_department_leaves",
+     "arguments": "{\"month\": \"2026-12\"}"
+    }
+   ],
+   "tokens_in": 2660,
+   "tokens_out": 94,
+   "estimated_in": 3728,
+   "usd": 0.000313,
+   "retries": [],
+   "seconds": 1.453
+  },
+  {
+   "tool_choice": "auto",
+   "content": "У вашому відділі (Розробка) у грудні 2026 року у відпустці один співробітник: **E-0017**, 14 днів, відпустка погоджена. Дані надійшли з HR-системи.",
+   "finish_reason": "stop",
+   "tool_calls": [],
+   "tokens_in": 2822,
+   "tokens_out": 71,
+   "estimated_in": 3428,
+   "usd": 0.0003177,
+   "retries": [],
+   "seconds": 1.375
+  }
+ ],
+ "tool_calls": [
+  {
+   "step": 1,
+   "name": "list_department_leaves",
+   "raw_args": "{\"month\": \"2026-12\"}",
+   "status": "ok",
+   "text": "{\"department\": \"Розробка\", \"month\": \"2026-12\", \"leaves\": [{\"employee_id\": \"E-0017\", \"month\": \"2026-12\", \"days\": 14, \"status\": \"approved\"}]}",
+   "args": {
+    "month": "2026-12"
+   },
+   "detail": null,
+   "version": "v3",
+   "transport": "mcp",
+   "seconds": 0.031
+  }
+ ],
+ "sources": {},
+ "tokens_in": 5482,
+ "tokens_out": 165,
+ "usd": 0.0006307000000000001,
+ "seconds": 2.859,
+ "meta": {
+  "question": "Хто з мого відділу у відпустці цього місяця?",
+  "model": "anthropic/claude-haiku-5.5",
+  "reasoning": false,
+  "temperature": 0.0,
+  "system_prompt": "v2",
+  "tools": {
+   "search_documents": {
+    "version": "v1",
+    "transport": "local"
+   },
+   "get_employee": {
+    "version": "v3",
+    "transport": "mcp"
+   },
+   "get_leave_balance": {
+    "version": "v3",
+    "transport": "mcp"
+   },
+   "list_department_leaves": {
+    "version": "v3",
+    "transport": "mcp"
+   }
+  },
+  "session": {
+   "caller_id": "E-0003",
+   "today": "2026-12-01"
+  },
+  "limits": {
+   "max_steps": 8,
+   "max_tool_calls": 12,
+   "max_calls_per_step": 4,
+   "max_tokens": 40000,
+   "max_usd": 0.02,
+   "max_seconds": 120.0,
+   "max_repeats": 2,
+   "max_output_tokens": 1500,
+   "final_output_tokens": 800,
+   "final_seconds": 15.0,
+   "max_result_chars": 8000
+  }
+ }
+}

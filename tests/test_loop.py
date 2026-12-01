@@ -9,7 +9,10 @@ from hr_agent.llm import ModelError, Reply, ToolCall
 from hr_agent.loop import Agent
 from hr_agent.tools import ToolError, local_tool
 
-BASE = load_settings()
+REAL = load_settings()
+# the tests do their own arithmetic, so they do not depend on the numbers in config/agent.yaml
+BASE = REAL.model_copy(update={"limits": REAL.limits.model_copy(update={
+    "max_tokens": 40_000, "max_output_tokens": 1500, "final_output_tokens": 800})})
 
 
 class Args(BaseModel):

@@ -1,0 +1,68 @@
+{
+ "answer": "Код «E-12» неповний. Коди працівників мають формат E-і чотири цифри, наприклад E-0012. Будь ласка, уточніть повний код працівника, і я перевірю залишок відпустки в HR-системі.",
+ "stop": "answered",
+ "status": "complete",
+ "answered_by": "model",
+ "steps": [
+  {
+   "tool_choice": "auto",
+   "content": "Код «E-12» неповний. Коди працівників мають формат E-і чотири цифри, наприклад E-0012. Будь ласка, уточніть повний код працівника, і я перевірю залишок відпустки в HR-системі.",
+   "finish_reason": "stop",
+   "tool_calls": [],
+   "tokens_in": 2663,
+   "tokens_out": 170,
+   "estimated_in": 3731,
+   "usd": 0.00035130000000000003,
+   "retries": [],
+   "seconds": 1.516
+  }
+ ],
+ "tool_calls": [],
+ "sources": {},
+ "tokens_in": 2663,
+ "tokens_out": 170,
+ "usd": 0.00035130000000000003,
+ "seconds": 1.516,
+ "meta": {
+  "question": "Скільки днів відпустки лишилось у працівника E-12?",
+  "model": "anthropic/claude-haiku-5.5",
+  "reasoning": true,
+  "temperature": 0.0,
+  "system_prompt": "v2",
+  "tools": {
+   "search_documents": {
+    "version": "v1",
+    "transport": "local"
+   },
+   "get_employee": {
+    "version": "v3",
+    "transport": "mcp"
+   },
+   "get_leave_balance": {
+    "version": "v3",
+    "transport": "mcp"
+   },
+   "list_department_leaves": {
+    "version": "v3",
+    "transport": "mcp"
+   }
+  },
+  "session": {
+   "caller_id": "E-0003",
+   "today": "2026-12-01"
+  },
+  "limits": {
+   "max_steps": 8,
+   "max_tool_calls": 12,
+   "max_calls_per_step": 4,
+   "max_tokens": 40000,
+   "max_usd": 0.02,
+   "max_seconds": 120.0,
+   "max_repeats": 2,
+   "max_output_tokens": 4000,
+   "final_output_tokens": 4000,
+   "final_seconds": 15.0,
+   "max_result_chars": 8000
+  }
+ }
+}

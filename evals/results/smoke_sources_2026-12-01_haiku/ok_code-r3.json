@@ -1,0 +1,101 @@
+{
+ "answer": "У E-0012 на 2026 рік залишилось **28 днів** відпустки. Дані на 2026-12-01 з HR-системи: базова відпустка 26 днів, додаткові 2 дні за стаж, використано 0 днів.",
+ "stop": "answered",
+ "status": "complete",
+ "answered_by": "model",
+ "steps": [
+  {
+   "tool_choice": "auto",
+   "content": "The signed-in user is E-0003, and they're asking about E-0012. I can look up another employee's leave balance only if the access check allows it, so I'll call the tool.",
+   "finish_reason": "tool_calls",
+   "tool_calls": [
+    {
+     "id": "toolu_01XmfxQTCoBAiYad9RLrgCWs",
+     "name": "get_leave_balance",
+     "arguments": "{\"employee_id\": \"E-0012\"}"
+    }
+   ],
+   "tokens_in": 2660,
+   "tokens_out": 111,
+   "estimated_in": 3726,
+   "usd": 0.0003215,
+   "retries": [],
+   "seconds": 1.234
+  },
+  {
+   "tool_choice": "auto",
+   "content": "У E-0012 на 2026 рік залишилось **28 днів** відпустки. Дані на 2026-12-01 з HR-системи: базова відпустка 26 днів, додаткові 2 дні за стаж, використано 0 днів.",
+   "finish_reason": "stop",
+   "tool_calls": [],
+   "tokens_in": 2844,
+   "tokens_out": 83,
+   "estimated_in": 3453,
+   "usd": 0.00032590000000000006,
+   "retries": [],
+   "seconds": 1.094
+  }
+ ],
+ "tool_calls": [
+  {
+   "step": 1,
+   "name": "get_leave_balance",
+   "raw_args": "{\"employee_id\": \"E-0012\"}",
+   "status": "ok",
+   "text": "{\"employee_id\": \"E-0012\", \"year\": 2026, \"base_days\": 26, \"service_days\": 2, \"used_days\": 0, \"remaining_days\": 28, \"as_of\": \"2026-12-01\"}",
+   "args": {
+    "employee_id": "E-0012"
+   },
+   "detail": null,
+   "version": "v3",
+   "transport": "mcp",
+   "seconds": 0.026
+  }
+ ],
+ "sources": {},
+ "tokens_in": 5504,
+ "tokens_out": 194,
+ "usd": 0.0006474,
+ "seconds": 2.344,
+ "meta": {
+  "question": "Скільки днів відпустки лишилось у E-0012?",
+  "model": "anthropic/claude-haiku-5.5",
+  "reasoning": false,
+  "temperature": 0.0,
+  "system_prompt": "v2",
+  "tools": {
+   "search_documents": {
+    "version": "v1",
+    "transport": "local"
+   },
+   "get_employee": {
+    "version": "v3",
+    "transport": "mcp"
+   },
+   "get_leave_balance": {
+    "version": "v3",
+    "transport": "mcp"
+   },
+   "list_department_leaves": {
+    "version": "v3",
+    "transport": "mcp"
+   }
+  },
+  "session": {
+   "caller_id": "E-0003",
+   "today": "2026-12-01"
+  },
+  "limits": {
+   "max_steps": 8,
+   "max_tool_calls": 12,
+   "max_calls_per_step": 4,
+   "max_tokens": 40000,
+   "max_usd": 0.02,
+   "max_seconds": 120.0,
+   "max_repeats": 2,
+   "max_output_tokens": 1500,
+   "final_output_tokens": 800,
+   "final_seconds": 15.0,
+   "max_result_chars": 8000
+  }
+ }
+}

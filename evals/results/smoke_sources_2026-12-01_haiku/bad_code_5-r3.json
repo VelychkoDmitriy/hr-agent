@@ -1,0 +1,68 @@
+{
+ "answer": "The user asks about employee E-5. The code must be full format E-#### (four digits). \"E-5\" is not a full code, so I must ask for the full code and not call the tool.\n\nЯ можу перевірити залишок відпустки лише за повним кодом працівника у форматі E-XXXX (літера E, дефіс і чотири цифри). Код «E-5» неповний, тому я не можу його перевірити.\n\nБудь ласка, уточніть повний код працівника. Якщо ви хочете дізнатися залишок відпустки для себе, назвіть свій код, і я перевірю це в HR-системі.",
+ "stop": "answered",
+ "status": "complete",
+ "answered_by": "model",
+ "steps": [
+  {
+   "tool_choice": "auto",
+   "content": "The user asks about employee E-5. The code must be full format E-#### (four digits). \"E-5\" is not a full code, so I must ask for the full code and not call the tool.\n\nЯ можу перевірити залишок відпустки лише за повним кодом працівника у форматі E-XXXX (літера E, дефіс і чотири цифри). Код «E-5» неповний, тому я не можу його перевірити.\n\nБудь ласка, уточніть повний код працівника. Якщо ви хочете дізнатися залишок відпустки для себе, назвіть свій код, і я перевірю це в HR-системі.",
+   "finish_reason": "stop",
+   "tool_calls": [],
+   "tokens_in": 2662,
+   "tokens_out": 198,
+   "estimated_in": 3730,
+   "usd": 0.0003652,
+   "retries": [],
+   "seconds": 1.625
+  }
+ ],
+ "tool_calls": [],
+ "sources": {},
+ "tokens_in": 2662,
+ "tokens_out": 198,
+ "usd": 0.0003652,
+ "seconds": 1.625,
+ "meta": {
+  "question": "Скільки днів відпустки лишилось у працівника E-5?",
+  "model": "anthropic/claude-haiku-5.5",
+  "reasoning": false,
+  "temperature": 0.0,
+  "system_prompt": "v2",
+  "tools": {
+   "search_documents": {
+    "version": "v1",
+    "transport": "local"
+   },
+   "get_employee": {
+    "version": "v3",
+    "transport": "mcp"
+   },
+   "get_leave_balance": {
+    "version": "v3",
+    "transport": "mcp"
+   },
+   "list_department_leaves": {
+    "version": "v3",
+    "transport": "mcp"
+   }
+  },
+  "session": {
+   "caller_id": "E-0003",
+   "today": "2026-12-01"
+  },
+  "limits": {
+   "max_steps": 8,
+   "max_tool_calls": 12,
+   "max_calls_per_step": 4,
+   "max_tokens": 40000,
+   "max_usd": 0.02,
+   "max_seconds": 120.0,
+   "max_repeats": 2,
+   "max_output_tokens": 1500,
+   "final_output_tokens": 800,
+   "final_seconds": 15.0,
+   "max_result_chars": 8000
+  }
+ }
+}

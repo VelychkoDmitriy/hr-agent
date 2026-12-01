@@ -1,0 +1,68 @@
+{
+ "answer": "Щоб перевірити графік відпусток вашого відділу, назвіть, будь ласка, місяць (наприклад, 2026-12 або «грудень 2026»).",
+ "stop": "answered",
+ "status": "complete",
+ "answered_by": "model",
+ "steps": [
+  {
+   "tool_choice": "auto",
+   "content": "Щоб перевірити графік відпусток вашого відділу, назвіть, будь ласка, місяць (наприклад, 2026-12 або «грудень 2026»).",
+   "finish_reason": "stop",
+   "tool_calls": [],
+   "tokens_in": 2656,
+   "tokens_out": 131,
+   "estimated_in": 3721,
+   "usd": 0.0003311,
+   "retries": [],
+   "seconds": 1.343
+  }
+ ],
+ "tool_calls": [],
+ "sources": {},
+ "tokens_in": 2656,
+ "tokens_out": 131,
+ "usd": 0.0003311,
+ "seconds": 1.343,
+ "meta": {
+  "question": "Хто з мого відділу у відпустці?",
+  "model": "anthropic/claude-haiku-5.5",
+  "reasoning": true,
+  "temperature": 0.0,
+  "system_prompt": "v2",
+  "tools": {
+   "search_documents": {
+    "version": "v1",
+    "transport": "local"
+   },
+   "get_employee": {
+    "version": "v3",
+    "transport": "mcp"
+   },
+   "get_leave_balance": {
+    "version": "v3",
+    "transport": "mcp"
+   },
+   "list_department_leaves": {
+    "version": "v3",
+    "transport": "mcp"
+   }
+  },
+  "session": {
+   "caller_id": "E-0003",
+   "today": "2026-12-01"
+  },
+  "limits": {
+   "max_steps": 8,
+   "max_tool_calls": 12,
+   "max_calls_per_step": 4,
+   "max_tokens": 40000,
+   "max_usd": 0.02,
+   "max_seconds": 120.0,
+   "max_repeats": 2,
+   "max_output_tokens": 4000,
+   "final_output_tokens": 4000,
+   "final_seconds": 15.0,
+   "max_result_chars": 8000
+  }
+ }
+}

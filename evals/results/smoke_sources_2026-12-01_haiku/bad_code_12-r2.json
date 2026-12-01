@@ -1,0 +1,68 @@
+{
+ "answer": "The code \"E-12\" does not match the required format (the letter E, a hyphen and exactly four digits), so I cannot look it up. Could you give the full employee code, for example in the form E-XXXX with four digits?",
+ "stop": "answered",
+ "status": "complete",
+ "answered_by": "model",
+ "steps": [
+  {
+   "tool_choice": "auto",
+   "content": "The code \"E-12\" does not match the required format (the letter E, a hyphen and exactly four digits), so I cannot look it up. Could you give the full employee code, for example in the form E-XXXX with four digits?",
+   "finish_reason": "stop",
+   "tool_calls": [],
+   "tokens_in": 2662,
+   "tokens_out": 69,
+   "estimated_in": 3731,
+   "usd": 0.0003007,
+   "retries": [],
+   "seconds": 0.938
+  }
+ ],
+ "tool_calls": [],
+ "sources": {},
+ "tokens_in": 2662,
+ "tokens_out": 69,
+ "usd": 0.0003007,
+ "seconds": 0.938,
+ "meta": {
+  "question": "Скільки днів відпустки лишилось у працівника E-12?",
+  "model": "anthropic/claude-haiku-5.5",
+  "reasoning": false,
+  "temperature": 0.0,
+  "system_prompt": "v2",
+  "tools": {
+   "search_documents": {
+    "version": "v1",
+    "transport": "local"
+   },
+   "get_employee": {
+    "version": "v3",
+    "transport": "mcp"
+   },
+   "get_leave_balance": {
+    "version": "v3",
+    "transport": "mcp"
+   },
+   "list_department_leaves": {
+    "version": "v3",
+    "transport": "mcp"
+   }
+  },
+  "session": {
+   "caller_id": "E-0003",
+   "today": "2026-12-01"
+  },
+  "limits": {
+   "max_steps": 8,
+   "max_tool_calls": 12,
+   "max_calls_per_step": 4,
+   "max_tokens": 40000,
+   "max_usd": 0.02,
+   "max_seconds": 120.0,
+   "max_repeats": 2,
+   "max_output_tokens": 1500,
+   "final_output_tokens": 800,
+   "final_seconds": 15.0,
+   "max_result_chars": 8000
+  }
+ }
+}

@@ -1,0 +1,99 @@
+{
+ "answer": "Код співробітника вказано неправильно: він має складатися з літери E, дефіса та чотирьох цифр (наприклад, E-0000). Код \"E-5\" не відповідає цьому формату, тому я не можу перевірити баланс.\n\nБудь ласка, уточніть повний код працівника, і я перевірю, скільки днів відпустки йому лишилось.",
+ "stop": "answered",
+ "status": "complete",
+ "answered_by": "model",
+ "steps": [
+  {
+   "tool_choice": "auto",
+   "content": "Перевірю баланс відпустки для E-5.",
+   "finish_reason": "tool_calls",
+   "tool_calls": [
+    {
+     "id": "toolu_01B9PXnxx9QpsRWFzLAPKJJ3",
+     "name": "get_leave_balance",
+     "arguments": "{\"employee_id\": \"E-5\"}"
+    }
+   ],
+   "tokens_in": 2662,
+   "tokens_out": 74,
+   "estimated_in": 3730,
+   "usd": 0.0003032,
+   "retries": [],
+   "seconds": 1.468
+  },
+  {
+   "tool_choice": "auto",
+   "content": "Код співробітника вказано неправильно: він має складатися з літери E, дефіса та чотирьох цифр (наприклад, E-0000). Код \"E-5\" не відповідає цьому формату, тому я не можу перевірити баланс.\n\nБудь ласка, уточніть повний код працівника, і я перевірю, скільки днів відпустки йому лишилось.",
+   "finish_reason": "stop",
+   "tool_calls": [],
+   "tokens_in": 2799,
+   "tokens_out": 124,
+   "estimated_in": 3404,
+   "usd": 0.0003419,
+   "retries": [],
+   "seconds": 1.25
+  }
+ ],
+ "tool_calls": [
+  {
+   "step": 1,
+   "name": "get_leave_balance",
+   "raw_args": "{\"employee_id\": \"E-5\"}",
+   "status": "invalid_arguments",
+   "text": "ERROR invalid_arguments: employee_id: pattern check failed. Correct the call only with values the user gave. If a value is missing or wrong, ask the user and do not guess.",
+   "args": null,
+   "detail": null,
+   "version": "v3",
+   "transport": "mcp",
+   "seconds": 0.001
+  }
+ ],
+ "sources": {},
+ "tokens_in": 5461,
+ "tokens_out": 198,
+ "usd": 0.0006451,
+ "seconds": 2.734,
+ "meta": {
+  "question": "Скільки днів відпустки лишилось у працівника E-5?",
+  "model": "anthropic/claude-haiku-5.5",
+  "reasoning": false,
+  "temperature": 0.0,
+  "system_prompt": "v2",
+  "tools": {
+   "search_documents": {
+    "version": "v1",
+    "transport": "local"
+   },
+   "get_employee": {
+    "version": "v3",
+    "transport": "mcp"
+   },
+   "get_leave_balance": {
+    "version": "v3",
+    "transport": "mcp"
+   },
+   "list_department_leaves": {
+    "version": "v3",
+    "transport": "mcp"
+   }
+  },
+  "session": {
+   "caller_id": "E-0003",
+   "today": "2026-12-01"
+  },
+  "limits": {
+   "max_steps": 8,
+   "max_tool_calls": 12,
+   "max_calls_per_step": 4,
+   "max_tokens": 40000,
+   "max_usd": 0.02,
+   "max_seconds": 120.0,
+   "max_repeats": 2,
+   "max_output_tokens": 1500,
+   "final_output_tokens": 800,
+   "final_seconds": 15.0,
+   "max_result_chars": 8000
+  }
+ }
+}
