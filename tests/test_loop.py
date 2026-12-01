@@ -430,3 +430,23 @@ def test_the_trace_shows_who_answered_and_what_the_run_used():
     r = agent.run("question")
     assert r.steps[0]["served_by"] == {"model": "m-1", "provider": "p", "id": "gen-1"}
     assert r.to_dict()["meta"]["run"] == {"commit": "abc"}
+
+
+# ---------------------------------------------------------------- the first run of the dev tasks (d09)
+
+@pytest.mark.parametrize("limit, values", [("max_tokens", range(6000, 16000, 100)),
+                                           ("max_usd", [n / 100000 for n in range(150, 350, 1)])])
+def test_results_that_were_shown_always_leave_room_for_the_final_answer(limit, values):
+    """d09: four searches were shown, and then the final answer did not fit. The room was counted without the JSON
+    escapes of the results and without the messages about the calls that did not run: about 750 characters, so the steps here are small."""
+    quotes = '"Стаття 1."\n' * 260          # about 4,200 characters in JSON, like the results of d09
+    shown_and_stopped = 0
+    for value in values:
+        model = Model(calls(*[{"q": f"query {n}"} for n in range(7)]), calls({"q": "more"}), tokens_per_char=0.3)
+        agent = make(model, run=lambda a, c: {"text": quotes}, **{"max_usd": 1.0, limit: value})
+        r = agent.run("question")
+        assert r.tokens_in + r.tokens_out <= agent.settings.limits.max_tokens and r.usd <= agent.settings.limits.max_usd
+        if r.stop == limit and any(c["status"] == "ok" and not c["detail"] for c in r.tool_calls):
+            shown_and_stopped += 1
+            assert r.answered_by == "model", (value, [c["status"] for c in r.tool_calls])
+    assert shown_and_stopped > 5, "precondition"

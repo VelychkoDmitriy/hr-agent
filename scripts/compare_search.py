@@ -5,8 +5,8 @@
 evals/search/block2.jsonl (15 questions of block 2): one right passage in the top 5 is enough, so it cannot show that
 the company policy is missing. evals/search/both_sides.jsonl: each query needs a law AND a company document. It was
 written before the variants were compared; `known` marks queries that had failed in live runs.
-The first variant is the search as it was before stage 4. "agent" is what the agent uses, with the documents written
-for this homework; the others use only the corpus of block 2. The output file must not exist.
+The first variant is the search as it was before stage 4. "agent..." have also the documents written for this
+homework ("agent" is what the agent uses); the others use only the corpus of block 2. The output file must not exist.
 """
 import json
 import sys
@@ -18,6 +18,30 @@ sys.path.insert(0, str(ROOT / "src"))
 from hr_agent import search as s  # noqa: E402
 
 K, CURRENT = 5, {"is_current": True}
+
+
+def capped(index, q: str, per_section: int) -> list:
+    """The agent's search with at most `per_section` passages of one section. Tried after the first run of the dev tasks
+    and not used: the numbers did not change, and 2 did not find the missing passage of d03. 1 found it for one of two
+    queries, but drops the next parts of long articles, where the exceptions often are."""
+    rerank, count = index.rerank, {}
+
+    def best(*args):
+        kept = []
+        for hit in rerank(*args):
+            section = (hit.chunk["doc_id"], hit.chunk["section"])
+            count[section] = count.get(section, 0) + 1
+            if count[section] <= per_section:
+                kept.append(hit)
+        return kept
+
+    index.rerank = best
+    try:
+        return index.agent_search(q, K, CURRENT)
+    finally:
+        del index.rerank
+
+
 VARIANTS = {
     "as before: one pool, batch": lambda i, q: i.hybrid_rerank(q, K, CURRENT),
     "one pool": lambda i, q: i.hybrid_rerank(q, K, CURRENT),
@@ -27,6 +51,9 @@ VARIANTS = {
     "two groups, 7 + 7, 2 seats each": lambda i, q: i.two_groups(q, K, CURRENT, 7, 7, 2),
     "two groups, 10 + 15 laws, 1 seat each": lambda i, q: i.two_groups(q, K, CURRENT, 10, 15, 1),
     "two groups, 10 + 20 laws, 1 seat each": lambda i, q: i.two_groups(q, K, CURRENT, 10, 20, 1),
+    "agent before 2 per section": lambda i, q: i.two_groups(q, K, CURRENT, 10, 20, 1),
+    "agent with 1 per section": lambda i, q: capped(i, q, 1),
+    "agent with 2 per section": lambda i, q: capped(i, q, 2),
     "agent": lambda i, q: i.agent_search(q, K, CURRENT),
 }
 
@@ -58,7 +85,7 @@ def main() -> None:
     without = s.Index(("chunks.jsonl",))
     list(s.reranker().rerank("warm up", ["warm up"]))
     for name, find in variants.items():
-        index = s.Index() if name == "agent" else without
+        index = s.Index() if name.startswith("agent") else without
         s.rerank_scores = batch_scores if name.startswith("as before") else one_by_one
         rows, seconds = {}, []
         for q in block2 + both:

@@ -67,6 +67,7 @@ class Check(Strict):
     says: list[str | list[str]] = []                         # all groups, any pattern inside a group
     never_says: list[str] = []
     if_says: list[IfSays] = []
+    useful_part: bool = False                                # a partial answer by the model, not cut, with a source
     cites: list[list[str]] = []                              # all groups, any document inside a group
     language: Literal["uk", "en"] = "uk"
 

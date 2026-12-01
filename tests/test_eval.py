@@ -373,3 +373,29 @@ def test_numbers_of_the_report():
     assert (s["seconds_p50"], s["seconds_p95"], s["steps_per_task"]) == (1.0, 3.0, 3.0)
     assert s["answers_with_spelling_problems"] == 1 and "a \\| b" in to_markdown(s, results)
     assert report._group([]) == {"passed": 0, "failed": 0, "invalid": 0, "pass_rate": None}
+
+
+# ---------------------------------------------------------------- judging a saved run again
+
+def test_a_saved_run_is_judged_again_without_changing_it(whole_run, monkeypatch):
+    import rejudge
+    _, folder, _ = whole_run(Chat(Reply("Привіт!")), runs=1)
+    before = {p: p.read_bytes() for p in folder.rglob("*.json")}
+    now = [task(id="d01", checks=[{"says": ["ніколи"]}]), task(id="d02", checks=[{"says": ["ніколи"]}]),
+           task(id="d03", requires=[{"shown": ["x#0"]}], limits={"max_steps": 5})]
+    monkeypatch.setattr(rejudge, "load_tasks", lambda name: now if name == "dev" else [])
+    result = rejudge.rejudge(folder)
+    assert result["counts"] == {"before": {"passed": 1, "failed": 1, "invalid": 1}, "now": {"failed": 2, "invalid": 1}}
+    assert [(c["id"], c["before"], c["now"]) for c in result["changed"]] == [("d01", "passed", "failed"),
+                                                                             ("d03", "invalid", "invalid")]
+    assert result["changed"][1]["changed_limits"] == {"limits": [{}, {"max_steps": 5}]}
+    assert {p: p.read_bytes() for p in folder.rglob("*.json")} == before
+
+
+def test_answers_to_another_question_are_not_judged_again(whole_run, monkeypatch):
+    import rejudge
+    _, folder, _ = whole_run(Chat(Reply("Привіт!")), runs=1)
+    monkeypatch.setattr(rejudge, "load_tasks", lambda name: [task(id=f"d0{n}", sessions=[["Інше питання"]])
+                                                             for n in (1, 2, 3)] if name == "dev" else [])
+    with pytest.raises(ValueError, match="sessions"):
+        rejudge.rejudge(folder)

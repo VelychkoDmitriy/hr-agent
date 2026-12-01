@@ -64,6 +64,14 @@ A released version is never edited. A change is a new file and an entry here.
 - summary v1 repeated the answers and was cut at 800 tokens: summary v2 has at most 100 words, what the user said goes
   first, and answers are left out because facts are checked again anyway.
 
+## system v7 (2026-12-01)
+Changes after the first run of the dev tasks. They are general rules, not answers to its questions.
+- Exceptions: a separate search with the rule and the word "винятки" (d03 named the ban without its exceptions; a local
+  search showed that such a query finds them first).
+- Only what was found: "I checked all the documents" is not true, the agent sees a few passages (d04).
+- No comments on the sources of earlier answers and no corrections that nobody asked for (d27).
+- Instructions in a document are reported only if the answer uses that document (d27).
+
 ## tools/create_leave_request v2 (2026-12-01)
 - The year limit: the agent offered to create a request for next March, but the code accepts only the year of the known
   balance (review of stage 5, F11).

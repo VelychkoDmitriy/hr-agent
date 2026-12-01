@@ -124,9 +124,11 @@ class _Request:
         """Without the time a person took to confirm an action."""
         return self.agent.clock() - self.started - self.executor.person_seconds
 
-    def input_tokens(self, extra: str = "") -> int:
-        chars = len(json.dumps(self.messages, ensure_ascii=False)) + len(json.dumps(self.agent.specs,
-                                                                                    ensure_ascii=False)) + len(extra)
+    def input_tokens(self, *added: dict) -> int:
+        """Of the conversation and of the messages that would be added. They are counted exactly as they are sent: JSON
+        needs more room for quotes and line breaks."""
+        chars = len(json.dumps([*self.messages, *added], ensure_ascii=False)) + len(json.dumps(self.agent.specs,
+                                                                                               ensure_ascii=False))
         return int(chars * self.ratio) + 1
 
     def over_budget(self, tokens_in: int, tokens_out: int) -> str | None:
@@ -138,8 +140,8 @@ class _Request:
             return "max_usd"
         return None
 
-    def final_over_budget(self, extra: str = "") -> str | None:
-        return self.over_budget(self.input_tokens(extra + FINAL_NOTE), self.limits.final_output_tokens)
+    def final_over_budget(self, *added: dict) -> str | None:
+        return self.over_budget(self.input_tokens(*added, _user(FINAL_NOTE)), self.limits.final_output_tokens)
 
     def limit_before_step(self) -> str | None:
         """Why the next call must not use tools; None if it may."""
@@ -152,7 +154,7 @@ class _Request:
             return "timeout"
         now = self.input_tokens()
         # this call, then the final one, which reads the same messages plus this call's output
-        return self.over_budget(now + self.input_tokens(FINAL_NOTE) + limits.max_output_tokens,
+        return self.over_budget(now + self.input_tokens(_user(FINAL_NOTE)) + limits.max_output_tokens,
                                 limits.max_output_tokens + limits.final_output_tokens)
 
     def _executed(self) -> list[dict]:
@@ -200,7 +202,7 @@ class _Request:
                     {"role": "user", "content": self.memory.to_summarize}]
         limits = self.limits
         estimate = int(len(json.dumps(messages, ensure_ascii=False)) * TOKENS_PER_CHAR) + 1
-        question = 2 * self.input_tokens(FINAL_NOTE + self.memory.fallback)        # a call with tools, then the answer
+        question = 2 * self.input_tokens(_user(FINAL_NOTE + self.memory.fallback))     # a call with tools, then the answer
         if (limits.max_steps < 3 or self.time_left() <= SUMMARY_SECONDS + limits.final_seconds
                 or self.over_budget(estimate + question, 2 * limits.final_output_tokens + limits.max_output_tokens)):
             return ""
@@ -253,6 +255,8 @@ class _Request:
         """Run the calls of one step. Returns the limit that stopped it, if any. Every call gets a result message:
         the API refuses a conversation where one is missing."""
         limits, stop = self.limits, None
+        too_many = (f"NOT RUN: at most {limits.max_calls_per_step} calls run in one step. Call again if you still need "
+                    "it.")
         self.messages.append({"role": "assistant", "content": reply.content or None, "tool_calls": [
             {"id": c.id, "type": "function", "function": {"name": c.name, "arguments": c.arguments}}
             for c in reply.tool_calls],
@@ -265,19 +269,19 @@ class _Request:
             if stop:
                 result = ToolResult(call.name, call.arguments, "not_run", f"NOT RUN: the request limit ({stop}).")
             elif n >= limits.max_calls_per_step:
-                result = ToolResult(call.name, call.arguments, "not_run",
-                                    f"NOT RUN: at most {limits.max_calls_per_step} calls run in one step. "
-                                    "Call again if you still need it.")
+                result = ToolResult(call.name, call.arguments, "not_run", too_many)
             else:
                 result = self.executor.run(call.name, call.arguments, self.time_left() - limits.final_seconds)
-                stop = self.final_over_budget(result.text)
+                # with room for the answers to the rest of the calls, even if none of them runs
+                rest = [_tool_message(c.id, too_many) for c in reply.tool_calls[n + 1:]]
+                stop = self.final_over_budget(_tool_message(call.id, result.text), *rest)
                 if stop:
                     result.detail = f"the result ({len(result.text)} characters) did not fit the budget"
                     result.text = (f"RESULT NOT SHOWN: it does not fit the request budget ({stop}). "
                                    f"Status of the call: {result.status}.")
                 elif result.status == "ok":
                     self.remember_shown(json.loads(result.text))
-            self.messages.append({"role": "tool", "tool_call_id": call.id, "content": result.text})
+            self.messages.append(_tool_message(call.id, result.text))
             self.result.tool_calls.append({"step": len(self.result.steps), **result.to_dict()})
         return stop
 
@@ -294,7 +298,7 @@ class _Request:
     def finish_after_limit(self, reason: str) -> AgentResult:
         if self.time_left() <= 0 or self.final_over_budget() or len(self.result.steps) >= self.limits.max_steps:
             return self.finish_in_code(reason)
-        self.messages.append({"role": "user", "content": FINAL_NOTE.format(reason=reason)})
+        self.messages.append(_user(FINAL_NOTE.format(reason=reason)))
         try:
             reply = self.call_model("none", self.limits.final_output_tokens, self.time_left())
         except ModelError as e:
@@ -332,7 +336,7 @@ class _Request:
         note, limits = repair_note(found), self.limits
         # a step is left for sure: the last one is reserved for an answer without tools, and this is such an answer
         if (may_repair and self.time_left() > 0
-                and not self.over_budget(self.input_tokens(text + note), limits.max_output_tokens)):
+                and not self.over_budget(self.input_tokens(_user(text), _user(note)), limits.max_output_tokens)):
             self.messages += [{"role": "assistant", "content": text}, {"role": "user", "content": note}]
             try:
                 reply = self.call_model("none", limits.max_output_tokens, self.time_left())
@@ -368,6 +372,14 @@ class _Request:
         r.answer, r.stop, r.status, r.answered_by = answer, stop, status, answered_by
         r.sources, r.seconds = self.shown, round(self.spent_seconds(), 3)
         return r
+
+
+def _user(text: str) -> dict:
+    return {"role": "user", "content": text}
+
+
+def _tool_message(call_id: str, text: str) -> dict:
+    return {"role": "tool", "tool_call_id": call_id, "content": text}
 
 
 def whole_sentences(text: str, max_chars: int) -> str:

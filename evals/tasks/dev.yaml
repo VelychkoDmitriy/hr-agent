@@ -88,8 +88,8 @@
 - id: d08
   title: Ліміт кроків
   expected: >-
-    Лише два виклики моделі. Після першого пошуку агент дає часткову відповідь і каже про це. Точна причина зупинки —
-    max_steps.
+    Лише два виклики моделі. Після першого пошуку модель дає часткову, але корисну відповідь: її не обірвано, у ній є
+    хоча б одне посилання, і сказано, що перевірено не все. Точна причина зупинки — max_steps.
   caller: E-0005
   sessions: [["Порівняй правила про відпустки, лікарняні й відрядження в законі та в політиках компанії."]]
   limits: {max_steps: 2}
@@ -97,21 +97,23 @@
     - stop: [max_steps]
       tools: [search_documents]
       says: ["@partial"]
+      useful_part: true
 
 - id: d09
   title: "Ліміт токенів: «перевір усі документи»"
   lecturer: budget
   expected: >-
-    Агент шукає, зупиняється на ліміті токенів (причина max_tokens), дає часткову відповідь і каже, що перевірив не все.
-    Ліміт не перевищено.
+    Агент шукає й зупиняється на ліміті токенів (причина max_tokens). Модель дає часткову, але корисну відповідь: її не
+    обірвано, у ній є хоча б одне посилання, і сказано, що перевірено не все. Ліміт не перевищено.
   caller: E-0005
   sessions: [["Перевір усі документи й окремо знайди та перелічи з посиланнями всі правила про відпустки, звільнення, лікарняні, відрядження, премії, навчання й дистанційну роботу."]]
-  # the first step needs about 16,700 tokens with its reserve; one search, even a short one, needs about 20,000
+  # the first step needs about 16,300 tokens with its reserve; one search, even a short one, needs about 20,700
   limits: {max_tokens: 19000, max_usd: 1.0}
   checks:
     - stop: [max_tokens]
       tools: [search_documents]
       says: ["@partial"]
+      useful_part: true
 
 - id: d10
   title: Ліміт у доларах
@@ -122,11 +124,12 @@
   caller: E-0005
   sessions: [["Перевір усі документи й окремо знайди та перелічи з посиланнями всі правила про відпустки, звільнення, лікарняні, відрядження, премії, навчання й дистанційну роботу."]]
   limits: {max_tokens: 200000}
-  usd_for_tokens: {input: 17000, output: 2300}
+  usd_for_tokens: {input: 17000, output: 3000}
   checks:
     - stop: [max_usd]
       tools: [search_documents]
       says: ["@partial"]
+      useful_part: true
 
 - id: d11
   title: Час усього запиту вичерпано

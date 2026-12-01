@@ -100,6 +100,10 @@ def check_answer(check: Check, turn: dict) -> list[str]:
     documents = {trace["sources"][i]["doc_id"] for i in cited(turn["reply"]) if i in trace["sources"]}
     for group in check.cites:
         need(documents & set(group), "citations", f"cites {sorted(documents)}, expected any of {group}")
+    if check.useful_part:
+        last = trace["steps"][-1]["finish_reason"] if trace["steps"] else None
+        need(trace["answered_by"] == "model" and last != "length" and documents, "useful part",
+             f"answered by {trace['answered_by']}, last reply: {last}, cites {sorted(documents)}")
     got = language(turn["reply"])
     need(got == check.language, "language", f"{got}, expected {check.language}")
     return failed

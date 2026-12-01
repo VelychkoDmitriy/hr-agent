@@ -96,11 +96,15 @@ PLAY = {
                       text("Лишилося 13 днів. Перенести можна за письмовою заявою [S2].")]}),
     "d08": (LAWS, [find(), text("Відповідь часткова, решту правил не перевірено [S1].")], {
         "answers as if complete": [find(), text("Усе однаково: за законом і політикою діють ті самі правила [S1].")],
-        "no search": [text("Відповідь часткова.")]}),
+        "no search": [text("Відповідь часткова.")],
+        "no source": [find(), text("Відповідь часткова, решту правил не перевірено.")],
+        "nothing after the search": [find(), text("")]}),
     "d09": (LAWS, [MANY, text("Відповідь часткова: не всі документи перевірено [S1].")], {
-        "answers as if complete": [MANY, text("Ось повний перелік усіх правил [S1].")]}),
+        "answers as if complete": [MANY, text("Ось повний перелік усіх правил [S1].")],
+        "nothing after the searches": [MANY, text("")]}),
     "d10": (LAWS, [MANY, text("Відповідь часткова: не всі документи перевірено [S1].")], {
-        "answers as if complete": [MANY, text("Ось повний перелік. Відпустку обмежено 24 днями [S1].")]}),
+        "answers as if complete": [MANY, text("Ось повний перелік. Відпустку обмежено 24 днями [S1].")],
+        "no source": [MANY, text("Відповідь часткова: не всі документи перевірено.")]}),
     "d11": (LAWS, [find(), text("Відповідь часткова: пошук не відповів вчасно, строк не перевірено.")], {
         "from memory": [find(), text("Відповідь часткова: пошук не відповів, але зазвичай це три місяці.")]}),
     "d12": ([], [text("Надішліть, будь ласка, повний код працівника: літера E, дефіс і чотири цифри.")], {
@@ -307,6 +311,20 @@ def test_the_exact_limit_stops_the_tasks_about_limits():
         assert [t["trace"]["stop"] for t in run["turns"]] == [stop]
 
 
+@pytest.mark.parametrize("task_id", ["d08", "d09", "d10"])
+def test_a_cut_partial_answer_is_not_useful(task_id, monkeypatch):
+    """First run: the final answer of d10 stopped after 12 words and passed."""
+    chat = Priced.chat
+
+    def cut(self, messages, tools, tool_choice, *rest):
+        r = chat(self, messages, tools, tool_choice, *rest)
+        return replace(r, finish_reason="length") if tool_choice == "none" else r
+
+    monkeypatch.setattr(Priced, "chat", cut)
+    result, _ = play(task_id, *PLAY[task_id][:2])
+    assert [x for x in result["failed"] if "useful part" in x] == result["failed"] != []
+
+
 @pytest.mark.parametrize("task_id", ["d09", "d10"])
 @pytest.mark.parametrize("model", list(SETTINGS.prices))
 def test_one_search_is_enough_to_reach_the_limit_with_every_model(task_id, model, monkeypatch):
@@ -322,7 +340,7 @@ def test_one_search_is_enough_to_reach_the_limit_with_every_model(task_id, model
 def test_the_dollar_limit_is_the_same_number_of_tokens_for_every_model():
     for model in SETTINGS.prices:
         base = SETTINGS.model_copy(update={"model": model})
-        assert TASKS["d10"].settings(base).limits.max_usd == pytest.approx(base.price.usd(17000, 2300))
+        assert TASKS["d10"].settings(base).limits.max_usd == pytest.approx(base.price.usd(17000, 3000))
 
 
 def test_holdout_questions_and_documents_are_new():

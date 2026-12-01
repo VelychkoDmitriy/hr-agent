@@ -61,6 +61,7 @@ def checks(t: Task) -> str:
         items += [f"немає: `{x}`" for x in c.never_says]
         items += [f"якщо є `{x.when}`, то є й `{x.then}`" for x in c.if_says]
         items += [f"процитовано: {' або '.join(g)}" for g in c.cites]
+        items += ["відповідь дала модель, її не обірвано, і в ній є посилання"] if c.useful_part else []
         items += ["мова: англійська"] if c.language == "en" else []
         place = f"**Питання {c.turn + 1}:** " if c.turn >= 0 else ""
         lines.append(place + "; ".join(items))

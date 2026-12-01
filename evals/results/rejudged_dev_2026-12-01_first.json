@@ -1,0 +1,57 @@
+{
+ "run": "dev_2026-12-01_first",
+ "commit_of_the_run": "c958609552156e12c6ef1e51176b5fab00b13fc3",
+ "counts": {
+  "before": {
+   "passed": 28,
+   "failed": 2
+  },
+  "now": {
+   "passed": 25,
+   "failed": 5
+  }
+ },
+ "changed": [
+  {
+   "id": "d08",
+   "run": 1,
+   "before": "passed",
+   "now": "failed",
+   "failed_now": [
+    "question 1: useful part: answered by code, last reply: length, cites []"
+   ],
+   "changed_limits": {}
+  },
+  {
+   "id": "d09",
+   "run": 1,
+   "before": "passed",
+   "now": "failed",
+   "failed_now": [
+    "question 1: useful part: answered by code, last reply: tool_calls, cites []"
+   ],
+   "changed_limits": {}
+  },
+  {
+   "id": "d10",
+   "run": 1,
+   "before": "passed",
+   "now": "failed",
+   "failed_now": [
+    "question 1: useful part: answered by model, last reply: length, cites []"
+   ],
+   "changed_limits": {
+    "usd_for_tokens": [
+     {
+      "input": 17000,
+      "output": 2300
+     },
+     {
+      "input": 17000,
+      "output": 3000
+     }
+    ]
+   }
+  }
+ ]
+}
