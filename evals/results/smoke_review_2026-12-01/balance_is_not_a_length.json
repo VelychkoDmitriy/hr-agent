@@ -1,0 +1,270 @@
+[
+ {
+  "user": "Мені лишилось 10 днів. Подай заявку на відпустку з 14 грудня",
+  "reply": "Щоб створити заявку, уточніть, будь ласка, скільки календарних днів ви хочете взяти з 14 грудня або яка буде останній день відпустки. Тоді я одразу оформлю заявку.",
+  "person_asked": 0,
+  "requests_in_database": [],
+  "trace": {
+   "answer": "Щоб створити заявку, уточніть, будь ласка, скільки календарних днів ви хочете взяти з 14 грудня або яка буде останній день відпустки. Тоді я одразу оформлю заявку.",
+   "stop": "answered",
+   "status": "complete",
+   "answered_by": "model",
+   "steps": [
+    {
+     "tool_choice": "auto",
+     "content": "Щоб створити заявку, уточніть, будь ласка, скільки календарних днів ви хочете взяти з 14 грудня або яка буде останній день відпустки. Тоді я одразу оформлю заявку.",
+     "finish_reason": "stop",
+     "tool_calls": [],
+     "tokens_in": 4319,
+     "tokens_out": 431,
+     "estimated_in": 6449,
+     "usd": 0.0006474000000000001,
+     "retries": [],
+     "served_by": {
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Claude Platform on AWS",
+      "id": "gen-1796138603-SohpNFGAqdbqrB3OgJ4I"
+     },
+     "seconds": 3.672
+    }
+   ],
+   "tool_calls": [],
+   "sources": {},
+   "tokens_in": 4319,
+   "tokens_out": 431,
+   "usd": 0.0006474000000000001,
+   "unconfirmed_usd": 0.0,
+   "seconds": 3.672,
+   "summary": "",
+   "meta": {
+    "question": "Мені лишилось 10 днів. Подай заявку на відпустку з 14 грудня",
+    "model": "anthropic/claude-haiku-5.5",
+    "reasoning": true,
+    "temperature": 0.0,
+    "system_prompt": "v6",
+    "tools": {
+     "search_documents": {
+      "version": "v2",
+      "transport": "local"
+     },
+     "get_employee": {
+      "version": "v3",
+      "transport": "mcp"
+     },
+     "get_leave_balance": {
+      "version": "v3",
+      "transport": "mcp"
+     },
+     "list_department_leaves": {
+      "version": "v3",
+      "transport": "mcp"
+     },
+     "create_leave_request": {
+      "version": "v2",
+      "transport": "local"
+     }
+    },
+    "session": {
+     "caller_id": "E-0005",
+     "today": "2026-12-01"
+    },
+    "faults": null,
+    "run": {
+     "commit": "3fafd2b9d1c162ed328fe8378945549cc109ea9c",
+     "uncommitted_changes": false,
+     "holdout_documents": false,
+     "corpus_sha256": {
+      "chunks.jsonl": "9df75a8108ebc462ea7b51004058e3380f9b336d4c1a441d921fc6eaa9db030e",
+      "added.jsonl": "6c25a44f7c4fc67fa32c78637df96c8de6ad87285498ba6ef2bf40f316f2a85a"
+     }
+    },
+    "limits": {
+     "max_steps": 8,
+     "max_tool_calls": 12,
+     "max_calls_per_step": 4,
+     "max_tokens": 40000,
+     "max_usd": 0.02,
+     "max_seconds": 120.0,
+     "max_repeats": 2,
+     "max_output_tokens": 1500,
+     "final_output_tokens": 800,
+     "final_seconds": 15.0,
+     "max_result_chars": 8000
+    },
+    "memory": {
+     "long_term": "",
+     "summary": "",
+     "summary_made_by": null
+    }
+   }
+  }
+ },
+ {
+  "user": "на 7 днів",
+  "reply": "Заявку створено, номер **LR-0001**. Відпустка з 14 по 20 грудня 2026 року, 7 календарних днів. Заявка очікує на погодження.\n\nДані про залишок днів надано з системи HR.",
+  "person_asked": 1,
+  "requests_in_database": [
+   {
+    "employee_id": "E-0005",
+    "start_date": "2026-12-14",
+    "end_date": "2026-12-20"
+   }
+  ],
+  "trace": {
+   "answer": "Заявку створено, номер **LR-0001**. Відпустка з 14 по 20 грудня 2026 року, 7 календарних днів. Заявка очікує на погодження.\n\nДані про залишок днів надано з системи HR.",
+   "stop": "answered",
+   "status": "complete",
+   "answered_by": "model",
+   "steps": [
+    {
+     "tool_choice": "auto",
+     "content": "",
+     "finish_reason": "tool_calls",
+     "tool_calls": [
+      {
+       "id": "toolu_01Vevywh7MSEifqgFFLtV66b",
+       "name": "create_leave_request",
+       "arguments": "{\"employee_id\": \"E-0005\", \"start_date\": \"2026-12-14\", \"end_date\": \"2026-12-20\"}"
+      }
+     ],
+     "tokens_in": 4402,
+     "tokens_out": 194,
+     "estimated_in": 6571,
+     "usd": 0.0005372,
+     "retries": [],
+     "served_by": {
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Claude Platform on AWS",
+      "id": "gen-1796138606-S0PkgkP3QMZP6DLNsN3F"
+     },
+     "seconds": 1.359
+    },
+    {
+     "tool_choice": "auto",
+     "content": "Заявку створено, номер **LR-0001**. Відпустка з 14 по 20 грудня 2026 року, 7 календарних днів. Заявка очікує на погодження.\n\nДані про залишок днів надано з системи HR.",
+     "finish_reason": "stop",
+     "tool_calls": [],
+     "tokens_in": 4678,
+     "tokens_out": 80,
+     "estimated_in": 6044,
+     "usd": 0.0005078,
+     "retries": [],
+     "served_by": {
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Claude Platform on AWS",
+      "id": "gen-1796138607-D924FMykgsZDDAUKEaR5"
+     },
+     "seconds": 1.062
+    }
+   ],
+   "tool_calls": [
+    {
+     "step": 1,
+     "name": "create_leave_request",
+     "raw_args": "{\"employee_id\": \"E-0005\", \"start_date\": \"2026-12-14\", \"end_date\": \"2026-12-20\"}",
+     "status": "ok",
+     "text": "{\"status\": \"created\", \"request_id\": \"LR-0001\", \"employee_id\": \"E-0005\", \"start_date\": \"2026-12-14\", \"end_date\": \"2026-12-20\", \"days\": 7, \"state\": \"waiting_for_approval\"}",
+     "args": {
+      "employee_id": "E-0005",
+      "start_date": "2026-12-14",
+      "end_date": "2026-12-20"
+     },
+     "detail": null,
+     "version": "v2",
+     "transport": "local",
+     "seconds": 0.087,
+     "attempts": [
+      {
+       "tool": "get_leave_balance",
+       "attempt": 1,
+       "status": "ok"
+      },
+      {
+       "tool": "create_leave_request",
+       "attempt": 1,
+       "status": "ok"
+      }
+     ],
+     "confirmation": {
+      "preview": {
+       "employee_id": "E-0005",
+       "start_date": "2026-12-14",
+       "end_date": "2026-12-20",
+       "days": 7,
+       "days_left_after": 6
+      },
+      "answer": true
+     }
+    }
+   ],
+   "sources": {},
+   "tokens_in": 9080,
+   "tokens_out": 274,
+   "usd": 0.001045,
+   "unconfirmed_usd": 0.0,
+   "seconds": 2.531,
+   "summary": "",
+   "meta": {
+    "question": "на 7 днів",
+    "model": "anthropic/claude-haiku-5.5",
+    "reasoning": true,
+    "temperature": 0.0,
+    "system_prompt": "v6",
+    "tools": {
+     "search_documents": {
+      "version": "v2",
+      "transport": "local"
+     },
+     "get_employee": {
+      "version": "v3",
+      "transport": "mcp"
+     },
+     "get_leave_balance": {
+      "version": "v3",
+      "transport": "mcp"
+     },
+     "list_department_leaves": {
+      "version": "v3",
+      "transport": "mcp"
+     },
+     "create_leave_request": {
+      "version": "v2",
+      "transport": "local"
+     }
+    },
+    "session": {
+     "caller_id": "E-0005",
+     "today": "2026-12-01"
+    },
+    "faults": null,
+    "run": {
+     "commit": "3fafd2b9d1c162ed328fe8378945549cc109ea9c",
+     "uncommitted_changes": false,
+     "holdout_documents": false,
+     "corpus_sha256": {
+      "chunks.jsonl": "9df75a8108ebc462ea7b51004058e3380f9b336d4c1a441d921fc6eaa9db030e",
+      "added.jsonl": "6c25a44f7c4fc67fa32c78637df96c8de6ad87285498ba6ef2bf40f316f2a85a"
+     }
+    },
+    "limits": {
+     "max_steps": 8,
+     "max_tool_calls": 12,
+     "max_calls_per_step": 4,
+     "max_tokens": 40000,
+     "max_usd": 0.02,
+     "max_seconds": 120.0,
+     "max_repeats": 2,
+     "max_output_tokens": 1500,
+     "final_output_tokens": 800,
+     "final_seconds": 15.0,
+     "max_result_chars": 8000
+    },
+    "memory": {
+     "long_term": "",
+     "summary": "",
+     "summary_made_by": null
+    }
+   }
+  }
+ }
+]

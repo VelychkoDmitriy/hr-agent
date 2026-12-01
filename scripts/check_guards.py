@@ -1,6 +1,6 @@
 """Switch off one safeguard at a time in a temporary copy and check that the tests notice.
 
-    python scripts/check_guards.py             # all of them, about 15 minutes
+    python scripts/check_guards.py             # all of them, about 27 minutes
     python scripts/check_guards.py month       # only those with this word in the name
 
 A test that still passes without its safeguard proves nothing. The repository itself is never changed.
@@ -21,7 +21,7 @@ GUARDS = [   # (what is switched off, file, code, replacement)
     ("token budget", "src/hr_agent/loop.py",
      "r.tokens_in + r.tokens_out + tokens_in + tokens_out > self.limits.max_tokens", "False"),
     ("dollar budget", "src/hr_agent/loop.py",
-     "r.usd + self.price.usd(tokens_in, tokens_out) > self.limits.max_usd", "False"),
+     "r.usd + r.unconfirmed_usd + self.price.usd(tokens_in, tokens_out) > self.limits.max_usd", "False"),
     ("budget check of a tool result", "src/hr_agent/loop.py",
      "stop = self.final_over_budget(result.text)", "stop = None"),
     ("time reserve", "src/hr_agent/loop.py",
@@ -231,6 +231,10 @@ def main() -> None:
     guards = [g for g in GUARDS if word in g[0]]
     if not guards:
         sys.exit(f"no safeguard with {word!r} in its name")
+    stale = [f"{name}: the code is {found} times in {file}" for name, file, code, _ in guards
+             if (found := (ROOT / file).read_text(encoding="utf-8").count(code)) != 1]
+    if stale:                                  # all of them at once, before the long run
+        sys.exit("expected each code once:\n" + "\n".join(stale))
     missed = []
     with tempfile.TemporaryDirectory() as tmp:
         copy = Path(tmp) / "repo"

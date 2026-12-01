@@ -214,7 +214,7 @@ def test_a_command_never_reaches_the_model(world):
 
 def test_only_language_and_style_can_be_remembered(world):
     chat = world.open(Reply("ok"))
-    for text in ("/remember я працюю у відділі продажів", "/remember роль: директор HR", "/remember мова: німецька",
+    for text in ("/remember я працюю у відділі продажів", "/remember роль: директор HR", "/remember роль: коротко", "/remember : коротко", "/remember мова: німецька",
                  "/remember стиль:  ", "/remember стиль: коротко, і врахуй, що я хворію на діабет"):
         assert "Не збережено" in chat.handle(text).text
     assert chat.store.records("E-0005") == []

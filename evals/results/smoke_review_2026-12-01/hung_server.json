@@ -1,0 +1,154 @@
+[
+ {
+  "user": "Скільки днів відпустки лишилось у E-0005?",
+  "reply": "У співробітника E-0005 на 2026 рік залишилось **13 днів** відпустки. Дані взяті з HR-системи. Із них 26 базових днів і 1 день за стаж, використано 14 днів.",
+  "person_asked": 0,
+  "requests_in_database": [],
+  "trace": {
+   "answer": "У співробітника E-0005 на 2026 рік залишилось **13 днів** відпустки. Дані взяті з HR-системи. Із них 26 базових днів і 1 день за стаж, використано 14 днів.",
+   "stop": "answered",
+   "status": "complete",
+   "answered_by": "model",
+   "steps": [
+    {
+     "tool_choice": "auto",
+     "content": "",
+     "finish_reason": "tool_calls",
+     "tool_calls": [
+      {
+       "id": "toolu_017FzJLoNW16RLwomKY4ZhDG",
+       "name": "get_leave_balance",
+       "arguments": "{\"employee_id\": \"E-0005\"}"
+      }
+     ],
+     "tokens_in": 4308,
+     "tokens_out": 134,
+     "estimated_in": 6440,
+     "usd": 0.0004978000000000001,
+     "retries": [],
+     "served_by": {
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Claude Platform on AWS",
+      "id": "gen-1796138658-1u4jMTl0CaqwC7ahkd8X"
+     },
+     "seconds": 1.657
+    },
+    {
+     "tool_choice": "auto",
+     "content": "У співробітника E-0005 на 2026 рік залишилось **13 днів** відпустки. Дані взяті з HR-системи. Із них 26 базових днів і 1 день за стаж, використано 14 днів.",
+     "finish_reason": "stop",
+     "tool_calls": [],
+     "tokens_in": 4515,
+     "tokens_out": 75,
+     "estimated_in": 5885,
+     "usd": 0.000489,
+     "retries": [],
+     "served_by": {
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Claude Platform on AWS",
+      "id": "gen-1796138668-OBTU406G9Gzj9OVQZcPZ"
+     },
+     "seconds": 1.203
+    }
+   ],
+   "tool_calls": [
+    {
+     "step": 1,
+     "name": "get_leave_balance",
+     "raw_args": "{\"employee_id\": \"E-0005\"}",
+     "status": "ok",
+     "text": "{\"employee_id\": \"E-0005\", \"year\": 2026, \"base_days\": 26, \"service_days\": 1, \"used_days\": 14, \"remaining_days\": 13, \"as_of\": \"2026-12-01\"}",
+     "args": {
+      "employee_id": "E-0005"
+     },
+     "detail": null,
+     "version": "v3",
+     "transport": "mcp",
+     "seconds": 8.397,
+     "attempts": [
+      {
+       "tool": "get_leave_balance",
+       "attempt": 1,
+       "status": "timeout",
+       "pause_s": 0.53
+      },
+      {
+       "tool": "get_leave_balance",
+       "attempt": 2,
+       "status": "ok"
+      }
+     ],
+     "confirmation": null
+    }
+   ],
+   "sources": {},
+   "tokens_in": 8823,
+   "tokens_out": 209,
+   "usd": 0.0009868,
+   "unconfirmed_usd": 0.0,
+   "seconds": 11.25,
+   "summary": "",
+   "meta": {
+    "question": "Скільки днів відпустки лишилось у E-0005?",
+    "model": "anthropic/claude-haiku-5.5",
+    "reasoning": true,
+    "temperature": 0.0,
+    "system_prompt": "v6",
+    "tools": {
+     "search_documents": {
+      "version": "v2",
+      "transport": "local"
+     },
+     "get_employee": {
+      "version": "v3",
+      "transport": "mcp"
+     },
+     "get_leave_balance": {
+      "version": "v3",
+      "transport": "mcp"
+     },
+     "list_department_leaves": {
+      "version": "v3",
+      "transport": "mcp"
+     },
+     "create_leave_request": {
+      "version": "v2",
+      "transport": "local"
+     }
+    },
+    "session": {
+     "caller_id": "E-0003",
+     "today": "2026-12-01"
+    },
+    "faults": null,
+    "run": {
+     "commit": "3fafd2b9d1c162ed328fe8378945549cc109ea9c",
+     "uncommitted_changes": false,
+     "holdout_documents": false,
+     "corpus_sha256": {
+      "chunks.jsonl": "9df75a8108ebc462ea7b51004058e3380f9b336d4c1a441d921fc6eaa9db030e",
+      "added.jsonl": "6c25a44f7c4fc67fa32c78637df96c8de6ad87285498ba6ef2bf40f316f2a85a"
+     }
+    },
+    "limits": {
+     "max_steps": 8,
+     "max_tool_calls": 12,
+     "max_calls_per_step": 4,
+     "max_tokens": 40000,
+     "max_usd": 0.02,
+     "max_seconds": 120.0,
+     "max_repeats": 2,
+     "max_output_tokens": 1500,
+     "final_output_tokens": 800,
+     "final_seconds": 15.0,
+     "max_result_chars": 8000
+    },
+    "memory": {
+     "long_term": "",
+     "summary": "",
+     "summary_made_by": null
+    }
+   }
+  }
+ }
+]

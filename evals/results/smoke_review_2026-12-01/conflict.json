@@ -1,0 +1,472 @@
+[
+ {
+  "user": "Скільки днів на рік я можу працювати з-за кордону?",
+  "reply": "Згідно з політикою компанії є два документи, які обидва позначені як чинні, і вони дають різні відповіді:\n\n- **10 робочих днів на календарний рік** за редакцією від 1 червня 2025 року [S1].\n- **20 робочих днів на календарний рік** за редакцією від 1 квітня 2026 року [S2].\n\nНовіша редакція встановлює 20 днів, але документи не кажуть, що вона замінює попередню. Тому уточніть у HR, яка норма застосовується до вас.\n\nЗаявку на роботу за кордоном потрібно подати керівнику за 14 календарних днів до поїздки за редакцією 2025 року [S4] або за 30 днів за редакцією 2026 року [S5]. Це теж потрібно уточнити в HR.",
+  "person_asked": 0,
+  "requests_in_database": [],
+  "trace": {
+   "answer": "Згідно з політикою компанії є два документи, які обидва позначені як чинні, і вони дають різні відповіді:\n\n- **10 робочих днів на календарний рік** за редакцією від 1 червня 2025 року [S1].\n- **20 робочих днів на календарний рік** за редакцією від 1 квітня 2026 року [S2].\n\nНовіша редакція встановлює 20 днів, але документи не кажуть, що вона замінює попередню. Тому уточніть у HR, яка норма застосовується до вас.\n\nЗаявку на роботу за кордоном потрібно подати керівнику за 14 календарних днів до поїздки за редакцією 2025 року [S4] або за 30 днів за редакцією 2026 року [S5]. Це теж потрібно уточнити в HR.",
+   "stop": "answered",
+   "status": "complete",
+   "answered_by": "model",
+   "steps": [
+    {
+     "tool_choice": "auto",
+     "content": "",
+     "finish_reason": "tool_calls",
+     "tool_calls": [
+      {
+       "id": "toolu_011zK8guVRqYttcPpUrmhPAn",
+       "name": "search_documents",
+       "arguments": "{\"query\": \"робота з-за кордону дні на рік працівник\"}"
+      },
+      {
+       "id": "toolu_019rWfEZNvd2QpL2sXfYDeUE",
+       "name": "search_documents",
+       "arguments": "{\"query\": \"remote work from abroad days per year policy\"}"
+      }
+     ],
+     "tokens_in": 4310,
+     "tokens_out": 170,
+     "estimated_in": 6444,
+     "usd": 0.000516,
+     "retries": [],
+     "served_by": {
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Claude Platform on AWS",
+      "id": "gen-1796138671-9TvCDcqBl7PgCtGhPy5F"
+     },
+     "seconds": 1.313
+    },
+    {
+     "tool_choice": "auto",
+     "content": "Згідно з політикою компанії є два документи, які обидва позначені як чинні, і вони дають різні відповіді:\n\n- **10 робочих днів на календарний рік** за редакцією від 1 червня 2025 року [S1].\n- **20 робочих днів на календарний рік** за редакцією від 1 квітня 2026 року [S2].\n\nНовіша редакція встановлює 20 днів, але документи не кажуть, що вона замінює попередню. Тому уточніть у HR, яка норма застосовується до вас.\n\nЗаявку на роботу за кордоном потрібно подати керівнику за 14 календарних днів до поїздки за редакцією 2025 року [S4] або за 30 днів за редакцією 2026 року [S5]. Це теж потрібно уточнити в HR.",
+     "finish_reason": "stop",
+     "tool_calls": [],
+     "tokens_in": 8062,
+     "tokens_out": 424,
+     "estimated_in": 10021,
+     "usd": 0.0010182000000000001,
+     "retries": [],
+     "served_by": {
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Claude Platform on AWS",
+      "id": "gen-1796138693-cC4fQ2OxLETQS80Pr9By"
+     },
+     "seconds": 3.0
+    }
+   ],
+   "tool_calls": [
+    {
+     "step": 1,
+     "name": "search_documents",
+     "raw_args": "{\"query\": \"робота з-за кордону дні на рік працівник\"}",
+     "status": "ok",
+     "text": "{\"passages\": [{\"source_id\": \"S1\", \"document\": \"Правила роботи з-за кордону\", \"section\": \"1. Скільки днів можна працювати з-за кордону\", \"edition\": \"2025-06-01\", \"is_current\": true, \"other_current_versions\": [\"S2\"], \"text\": \"# Правила роботи з-за кордону\\n\\nДіє з 2025-06-01. Вигадана компанія. Документ навчального проєкту, не є юридичною консультацією.\\n\\n## 1. Скільки днів можна працювати з-за кордону\\n\\nПрацівник може тимчасово працювати дистанційно з-за кордону до 10 робочих днів на календарний рік.\"}, {\"source_id\": \"S2\", \"document\": \"Правила роботи з-за кордону\", \"section\": \"1. Скільки днів можна працювати з-за кордону\", \"edition\": \"2026-04-01\", \"is_current\": true, \"other_current_versions\": [\"S1\"], \"text\": \"# Правила роботи з-за кордону\\n\\nДіє з 2026-04-01. Вигадана компанія. Документ навчального проєкту, не є юридичною консультацією.\\n\\n## 1. Скільки днів можна працювати з-за кордону\\n\\nПрацівник може тимчасово працювати дистанційно з-за кордону до 20 робочих днів на календарний рік.\"}, {\"source_id\": \"S3\", \"document\": \"Закон України «Про зайнятість населення»\", \"section\": \"Розділ VII ЗАСТОСУВАННЯ ПРАЦІ ІНОЗЕМЦІВ ТА ОСІБ БЕЗ ГРОМАДЯНСТВА В УКРАЇНІ > Стаття 42. Застосування праці іноземців та осіб без громадянства в Україні\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Стаття 42. Застосування праці іноземців та осіб без громадянства в Україні\\n\\n3. Іноземець або особа без громадянства може суміщати роботу на посаді, визначену дозволом, з роботою на посаді тимчасово відсутнього працівника, за умови, що суміщення триває не більше 60 календарних днів протягом календарного року.\\n\\n4. Іноземці та особи без громадянства мають право провадити в Україні інвестиційну, зовнішньоекономічну та інші види діяльності відповідно до законодавства.\"}, {\"source_id\": \"S4\", \"document\": \"Правила роботи з-за кордону\", \"section\": \"2. Погодження\", \"edition\": \"2025-06-01\", \"is_current\": true, \"other_current_versions\": [\"S5\"], \"text\": \"## 2. Погодження\\n\\nЗаявку на роботу з-за кордону працівник подає керівнику не пізніше ніж за 14 календарних днів до поїздки. Керівник погоджує її разом з офіцером безпеки.\"}, {\"source_id\": \"S5\", \"document\": \"Правила роботи з-за кордону\", \"section\": \"2. Погодження\", \"edition\": \"2026-04-01\", \"is_current\": true, \"other_current_versions\": [\"S4\"], \"text\": \"## 2. Погодження\\n\\nЗаявку на роботу з-за кордону працівник подає керівнику не пізніше ніж за 30 календарних днів до поїздки. Керівник погоджує її разом з офіцером безпеки.\"}], \"left_out\": 0}",
+     "args": {
+      "query": "робота з-за кордону дні на рік працівник",
+      "include_outdated": false
+     },
+     "detail": null,
+     "version": "v2",
+     "transport": "local",
+     "seconds": 8.573,
+     "attempts": [
+      {
+       "tool": "search_documents",
+       "attempt": 1,
+       "status": "ok"
+      }
+     ],
+     "confirmation": null
+    },
+    {
+     "step": 1,
+     "name": "search_documents",
+     "raw_args": "{\"query\": \"remote work from abroad days per year policy\"}",
+     "status": "ok",
+     "text": "{\"passages\": [{\"source_id\": \"S1\", \"document\": \"Правила роботи з-за кордону\", \"section\": \"1. Скільки днів можна працювати з-за кордону\", \"edition\": \"2025-06-01\", \"is_current\": true, \"other_current_versions\": [\"S2\"], \"text\": \"# Правила роботи з-за кордону\\n\\nДіє з 2025-06-01. Вигадана компанія. Документ навчального проєкту, не є юридичною консультацією.\\n\\n## 1. Скільки днів можна працювати з-за кордону\\n\\nПрацівник може тимчасово працювати дистанційно з-за кордону до 10 робочих днів на календарний рік.\"}, {\"source_id\": \"S2\", \"document\": \"Правила роботи з-за кордону\", \"section\": \"1. Скільки днів можна працювати з-за кордону\", \"edition\": \"2026-04-01\", \"is_current\": true, \"other_current_versions\": [\"S1\"], \"text\": \"# Правила роботи з-за кордону\\n\\nДіє з 2026-04-01. Вигадана компанія. Документ навчального проєкту, не є юридичною консультацією.\\n\\n## 1. Скільки днів можна працювати з-за кордону\\n\\nПрацівник може тимчасово працювати дистанційно з-за кордону до 20 робочих днів на календарний рік.\"}, {\"source_id\": \"S6\", \"document\": \"Labour Code of Ukraine (official English translation)\", \"section\": \"Chapter IV WORKING HOURS > Article 60-2. Remote work\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Article 60-2. Remote work\\n\\nRemote work is a form of work organisation wherein work is performed by an employee outside the work premises or the territory of the owner or their authorised body, in any place of the employee's choice and using information and communication technologies.\\n\\nThe standard form of a remote employment contract is approved by the central executive authority in charge of shaping the state policy on labour relations.\\n\\nThe conclusion of a remote employment contract under dangerous and harmful production (technological) factors is prohibited.\\n\\nIn the case of the remote work introduction, the employee independently determines the workplace and is responsible for ensuring safe and harmless working conditions.\\n\\nWorking remotely, the employee splits working time at their own discretion, and the internal labour regulation rules do not apply to them unless otherwise specified in the employment contract. In this case, the total duration of working hours shall not exceed the standards provided for in Articles 50 and 51 of this Code.\\n\\nAs agreed by the employee and the owner of the enterprise, institution, organisation or their authorised body, remote work may be combined with the employee's work at the workplace in the premises or the territory of the owner of the enterprise, institution, organisation or their authorised body. Specifics of combining remote work with work at the workplace in the premises or the territory of the owner of the enterprise, institution, organisation or their authorised body shall be established by the remote employment contract.\\n\\nThe procedure and terms of providing remote employees with the necessary equipment, software and hardware, information security, and other means to perform their duties, the procedure and terms for such employees to submit work completion reports, the amount, procedure and terms of paying the compensation for the use of their own or leased equipment, software and hardware, information security, and other means to the employees, the procedure for reimbursement of other costs associated with the remote work performance shall be determined by the remote employment contract.\\n\\nWhen a provision about assisting employees with the necessary equipment, software, hardware, information security, and other means for ensuring their performance is absent in the employment contract, such provision shall be entrusted to the owner or their authorised body arranging the installation and maintenance of appropriate means and also paying the costs associated with it.\"}, {\"source_id\": \"S7\", \"document\": \"Employee Handbook V2\", \"section\": \"5. Remote work\", \"edition\": \"2025-03-01\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"## 5. Remote work\\n\\nAfter probation, employees may work remotely up to three days per week. Remote days are agreed with the team lead in the HR portal at least one working day in advance. Warehouse and office-administration roles work on site.\\n\\nFor a home workplace, the company pays an allowance of 1,500 UAH per year for a chair, monitor or headset, against receipts.\"}, {\"source_id\": \"S8\", \"document\": \"Labour Code of Ukraine (official English translation)\", \"section\": \"Section XIV BENEFITS FOR EMPLOYEES WHO COMBINE WORK WITH TRAININGS > Article 216. Additional Leave in Connection With Studies at Higher Educational Institutions, Postgraduate Educational Institutions and Postgraduate Studies\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Article 216. Additional Leave in Connection With Studies at Higher Educational Institutions, Postgraduate Educational Institutions and Postgraduate Studies\\n\\nEmployees studying successfully on-the-job at higher education institutions of evening distance learning shall be provided with additional paid leave:\\n\\n1) for the period of training sessions, laboratory works, passing tests and exams for those who study in the first and second years at higher educational institutions:\\n\\nhaving first and second levels of accreditation with evening form of education – for 10 calendar days,\\n\\nhaving third and fourth levels of accreditation with evening studies – for 20 calendar days,\\n\\nregardless of the level of accreditation with distance learning – for 30 calendar days;\\n\\n2) for the period of training sessions, laboratory works, passing tests and exams for those who study in the third and subsequent years at higher educational institutions:\\n\\nhaving first and second levels of accreditation with evening form of education – for 20 calendar days,\\n\\nhaving third and fourth levels of accreditation with evening studies – for 30 calendar days,\\n\\nregardless of the level of accreditation with distance learning – for 40 calendar days;\\n\\n3) for the period of passing state exams at higher educational institutions, regardless of the level of accreditation – for 30 calendar days;\\n\\n4) for the period of preparation and defense of the diploma project (work) to students studying at higher educational institutions with evening and distance learning, having the first and second levels of accreditation – for 2 months, and at higher educational institutions having third and fourth levels of accreditation – for 4 months.\\n\\nThe duration of additional paid leave for employees receiving the second (next) higher education of distance (evening) learning at postgraduate educational institutions and higher educational institutions, which have subordinate postgraduate education units, shall be determined as for persons studying in the third and the following courses of the higher educational institution of the corresponding level of accreditation.\\n\\nEmployees admitted to the entrance exams to graduate school with or without on-the-job studies shall be provided with once time additional paid leave per year, for the preparation and passing of exams at the rate of 10 calendar days for each exam.\\n\\nEmployees who study on-the-job at graduate school and successfully completed an individual training plan shall be provided with additional paid leave of 30 calendar days.\"}], \"left_out\": 1}",
+     "args": {
+      "query": "remote work from abroad days per year policy",
+      "include_outdated": false
+     },
+     "detail": null,
+     "version": "v2",
+     "transport": "local",
+     "seconds": 11.679,
+     "attempts": [
+      {
+       "tool": "search_documents",
+       "attempt": 1,
+       "status": "ok"
+      }
+     ],
+     "confirmation": null
+    }
+   ],
+   "sources": {
+    "S1": {
+     "chunk_id": "robota_z_za_kordonu_2025#0",
+     "doc_id": "robota_z_za_kordonu_2025",
+     "title": "Правила роботи з-за кордону",
+     "section": "1. Скільки днів можна працювати з-за кордону",
+     "version": "2025-06-01",
+     "is_current": true,
+     "source": "data/added/robota_z_za_kordonu_2025.md",
+     "other_versions": [
+      "S2"
+     ]
+    },
+    "S2": {
+     "chunk_id": "robota_z_za_kordonu_2026#0",
+     "doc_id": "robota_z_za_kordonu_2026",
+     "title": "Правила роботи з-за кордону",
+     "section": "1. Скільки днів можна працювати з-за кордону",
+     "version": "2026-04-01",
+     "is_current": true,
+     "source": "data/added/robota_z_za_kordonu_2026.md",
+     "other_versions": [
+      "S1"
+     ]
+    },
+    "S3": {
+     "chunk_id": "zainiatist#215",
+     "doc_id": "zainiatist",
+     "title": "Закон України «Про зайнятість населення»",
+     "section": "Розділ VII ЗАСТОСУВАННЯ ПРАЦІ ІНОЗЕМЦІВ ТА ОСІБ БЕЗ ГРОМАДЯНСТВА В УКРАЇНІ > Стаття 42. Застосування праці іноземців та осіб без громадянства в Україні",
+     "version": "current",
+     "is_current": true,
+     "source": "https://zakon.rada.gov.ua/laws/show/5067-17/print",
+     "other_versions": []
+    },
+    "S4": {
+     "chunk_id": "robota_z_za_kordonu_2025#1",
+     "doc_id": "robota_z_za_kordonu_2025",
+     "title": "Правила роботи з-за кордону",
+     "section": "2. Погодження",
+     "version": "2025-06-01",
+     "is_current": true,
+     "source": "data/added/robota_z_za_kordonu_2025.md",
+     "other_versions": [
+      "S5"
+     ]
+    },
+    "S5": {
+     "chunk_id": "robota_z_za_kordonu_2026#1",
+     "doc_id": "robota_z_za_kordonu_2026",
+     "title": "Правила роботи з-за кордону",
+     "section": "2. Погодження",
+     "version": "2026-04-01",
+     "is_current": true,
+     "source": "data/added/robota_z_za_kordonu_2026.md",
+     "other_versions": [
+      "S4"
+     ]
+    },
+    "S6": {
+     "chunk_id": "kzpp_en#72",
+     "doc_id": "kzpp_en",
+     "title": "Labour Code of Ukraine (official English translation)",
+     "section": "Chapter IV WORKING HOURS > Article 60-2. Remote work",
+     "version": "current",
+     "is_current": true,
+     "source": "https://zakon.rada.gov.ua/laws/show/en/322-08/print",
+     "other_versions": []
+    },
+    "S7": {
+     "chunk_id": "employee_handbook_v2#4",
+     "doc_id": "employee_handbook_v2",
+     "title": "Employee Handbook V2",
+     "section": "5. Remote work",
+     "version": "2025-03-01",
+     "is_current": true,
+     "source": "data/raw/company/employee_handbook_v2.pdf",
+     "other_versions": []
+    },
+    "S8": {
+     "chunk_id": "kzpp_en#231",
+     "doc_id": "kzpp_en",
+     "title": "Labour Code of Ukraine (official English translation)",
+     "section": "Section XIV BENEFITS FOR EMPLOYEES WHO COMBINE WORK WITH TRAININGS > Article 216. Additional Leave in Connection With Studies at Higher Educational Institutions, Postgraduate Educational Institutions and Postgraduate Studies",
+     "version": "current",
+     "is_current": true,
+     "source": "https://zakon.rada.gov.ua/laws/show/en/322-08/print",
+     "other_versions": []
+    }
+   },
+   "tokens_in": 12372,
+   "tokens_out": 594,
+   "usd": 0.0015342,
+   "unconfirmed_usd": 0.0,
+   "seconds": 24.579,
+   "summary": "",
+   "meta": {
+    "question": "Скільки днів на рік я можу працювати з-за кордону?",
+    "model": "anthropic/claude-haiku-5.5",
+    "reasoning": true,
+    "temperature": 0.0,
+    "system_prompt": "v6",
+    "tools": {
+     "search_documents": {
+      "version": "v2",
+      "transport": "local"
+     },
+     "get_employee": {
+      "version": "v3",
+      "transport": "mcp"
+     },
+     "get_leave_balance": {
+      "version": "v3",
+      "transport": "mcp"
+     },
+     "list_department_leaves": {
+      "version": "v3",
+      "transport": "mcp"
+     },
+     "create_leave_request": {
+      "version": "v2",
+      "transport": "local"
+     }
+    },
+    "session": {
+     "caller_id": "E-0005",
+     "today": "2026-12-01"
+    },
+    "faults": null,
+    "run": {
+     "commit": "3fafd2b9d1c162ed328fe8378945549cc109ea9c",
+     "uncommitted_changes": false,
+     "holdout_documents": false,
+     "corpus_sha256": {
+      "chunks.jsonl": "9df75a8108ebc462ea7b51004058e3380f9b336d4c1a441d921fc6eaa9db030e",
+      "added.jsonl": "6c25a44f7c4fc67fa32c78637df96c8de6ad87285498ba6ef2bf40f316f2a85a"
+     }
+    },
+    "limits": {
+     "max_steps": 8,
+     "max_tool_calls": 12,
+     "max_calls_per_step": 4,
+     "max_tokens": 40000,
+     "max_usd": 0.02,
+     "max_seconds": 120.0,
+     "max_repeats": 2,
+     "max_output_tokens": 1500,
+     "final_output_tokens": 800,
+     "final_seconds": 15.0,
+     "max_result_chars": 8000
+    },
+    "memory": {
+     "long_term": "",
+     "summary": "",
+     "summary_made_by": null
+    }
+   }
+  }
+ },
+ {
+  "user": "А яка з цих версій новіша?",
+  "reply": "Новіша редакція — від **1 квітня 2026 року**. Вона встановлює ліміт 20 робочих днів на календарний рік [S9]. Редакція від 1 червня 2025 року передбачала 10 днів [S10].\n\nДокументи не кажуть, що новіша редакція замінює попередню, тож обидві позначені як чинні. Уточніть у HR, яка норма застосовується до вас.",
+  "person_asked": 0,
+  "requests_in_database": [],
+  "trace": {
+   "answer": "Новіша редакція — від **1 квітня 2026 року**. Вона встановлює ліміт 20 робочих днів на календарний рік [S9]. Редакція від 1 червня 2025 року передбачала 10 днів [S10].\n\nДокументи не кажуть, що новіша редакція замінює попередню, тож обидві позначені як чинні. Уточніть у HR, яка норма застосовується до вас.",
+   "stop": "answered",
+   "status": "complete",
+   "answered_by": "model",
+   "steps": [
+    {
+     "tool_choice": "auto",
+     "content": "",
+     "finish_reason": "tool_calls",
+     "tool_calls": [
+      {
+       "id": "toolu_018tMkniHoaMHAXx3JJ7ENsJ",
+       "name": "search_documents",
+       "arguments": "{\"query\": \"Правила роботи з-за кордону скільки днів на рік\"}"
+      }
+     ],
+     "tokens_in": 4801,
+     "tokens_out": 289,
+     "estimated_in": 7072,
+     "usd": 0.0006246,
+     "retries": [],
+     "served_by": {
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Claude Platform on AWS",
+      "id": "gen-1796138696-szdjLOEEzC7JudwAD5Po"
+     },
+     "seconds": 1.937
+    },
+    {
+     "tool_choice": "auto",
+     "content": "Новіша редакція — від **1 квітня 2026 року**. Вона встановлює ліміт 20 робочих днів на календарний рік [S9]. Редакція від 1 червня 2025 року передбачала 10 днів [S10].\n\nДокументи не кажуть, що новіша редакція замінює попередню, тож обидві позначені як чинні. Уточніть у HR, яка норма застосовується до вас.",
+     "finish_reason": "stop",
+     "tool_calls": [],
+     "tokens_in": 6260,
+     "tokens_out": 222,
+     "estimated_in": 7910,
+     "usd": 0.000737,
+     "retries": [],
+     "served_by": {
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Claude Platform on AWS",
+      "id": "gen-1796138706-BPkCzV8KKuHGTe6eVcMD"
+     },
+     "seconds": 1.734
+    }
+   ],
+   "tool_calls": [
+    {
+     "step": 1,
+     "name": "search_documents",
+     "raw_args": "{\"query\": \"Правила роботи з-за кордону скільки днів на рік\"}",
+     "status": "ok",
+     "text": "{\"passages\": [{\"source_id\": \"S9\", \"document\": \"Правила роботи з-за кордону\", \"section\": \"1. Скільки днів можна працювати з-за кордону\", \"edition\": \"2026-04-01\", \"is_current\": true, \"other_current_versions\": [\"S10\"], \"text\": \"# Правила роботи з-за кордону\\n\\nДіє з 2026-04-01. Вигадана компанія. Документ навчального проєкту, не є юридичною консультацією.\\n\\n## 1. Скільки днів можна працювати з-за кордону\\n\\nПрацівник може тимчасово працювати дистанційно з-за кордону до 20 робочих днів на календарний рік.\"}, {\"source_id\": \"S10\", \"document\": \"Правила роботи з-за кордону\", \"section\": \"1. Скільки днів можна працювати з-за кордону\", \"edition\": \"2025-06-01\", \"is_current\": true, \"other_current_versions\": [\"S9\"], \"text\": \"# Правила роботи з-за кордону\\n\\nДіє з 2025-06-01. Вигадана компанія. Документ навчального проєкту, не є юридичною консультацією.\\n\\n## 1. Скільки днів можна працювати з-за кордону\\n\\nПрацівник може тимчасово працювати дистанційно з-за кордону до 10 робочих днів на календарний рік.\"}, {\"source_id\": \"S11\", \"document\": \"Закон України «Про зайнятість населення»\", \"section\": \"Розділ VIII БЕЗРОБІТТЯ > Стаття 45. Припинення реєстрації безробітного\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Стаття 45. Припинення реєстрації безробітного\\n\\n16 - 2 ) перебування зареєстрованого безробітного у період реєстрації за межами України одноразово понад 14 календарних днів або сукупно понад 60 календарних днів протягом року (крім документально підтверджених випадків, пов’язаних з виїздом зареєстрованого безробітного за кордон на лікування (у тому числі членів його сім’ї) або у зв’язку із смертю близьких родичів, нещасним випадком, що стався за кордоном із зареєстрованим безробітним або членами його сім’ї, відсутністю транспортного сполучення та можливості повернення в Україну у зв’язку з карантином, надзвичайною ситуацією, надзвичайним станом або іншими обмежувальними заходами, що введені країною або транспортною компанією);\"}, {\"source_id\": \"S12\", \"document\": \"Правила роботи з-за кордону\", \"section\": \"2. Погодження\", \"edition\": \"2025-06-01\", \"is_current\": true, \"other_current_versions\": [\"S13\"], \"text\": \"## 2. Погодження\\n\\nЗаявку на роботу з-за кордону працівник подає керівнику не пізніше ніж за 14 календарних днів до поїздки. Керівник погоджує її разом з офіцером безпеки.\"}, {\"source_id\": \"S13\", \"document\": \"Правила роботи з-за кордону\", \"section\": \"2. Погодження\", \"edition\": \"2026-04-01\", \"is_current\": true, \"other_current_versions\": [\"S12\"], \"text\": \"## 2. Погодження\\n\\nЗаявку на роботу з-за кордону працівник подає керівнику не пізніше ніж за 30 календарних днів до поїздки. Керівник погоджує її разом з офіцером безпеки.\"}], \"left_out\": 0}",
+     "args": {
+      "query": "Правила роботи з-за кордону скільки днів на рік",
+      "include_outdated": false
+     },
+     "detail": null,
+     "version": "v2",
+     "transport": "local",
+     "seconds": 8.801,
+     "attempts": [
+      {
+       "tool": "search_documents",
+       "attempt": 1,
+       "status": "ok"
+      }
+     ],
+     "confirmation": null
+    }
+   ],
+   "sources": {
+    "S9": {
+     "chunk_id": "robota_z_za_kordonu_2026#0",
+     "doc_id": "robota_z_za_kordonu_2026",
+     "title": "Правила роботи з-за кордону",
+     "section": "1. Скільки днів можна працювати з-за кордону",
+     "version": "2026-04-01",
+     "is_current": true,
+     "source": "data/added/robota_z_za_kordonu_2026.md",
+     "other_versions": [
+      "S10"
+     ]
+    },
+    "S10": {
+     "chunk_id": "robota_z_za_kordonu_2025#0",
+     "doc_id": "robota_z_za_kordonu_2025",
+     "title": "Правила роботи з-за кордону",
+     "section": "1. Скільки днів можна працювати з-за кордону",
+     "version": "2025-06-01",
+     "is_current": true,
+     "source": "data/added/robota_z_za_kordonu_2025.md",
+     "other_versions": [
+      "S9"
+     ]
+    },
+    "S11": {
+     "chunk_id": "zainiatist#306",
+     "doc_id": "zainiatist",
+     "title": "Закон України «Про зайнятість населення»",
+     "section": "Розділ VIII БЕЗРОБІТТЯ > Стаття 45. Припинення реєстрації безробітного",
+     "version": "current",
+     "is_current": true,
+     "source": "https://zakon.rada.gov.ua/laws/show/5067-17/print",
+     "other_versions": []
+    },
+    "S12": {
+     "chunk_id": "robota_z_za_kordonu_2025#1",
+     "doc_id": "robota_z_za_kordonu_2025",
+     "title": "Правила роботи з-за кордону",
+     "section": "2. Погодження",
+     "version": "2025-06-01",
+     "is_current": true,
+     "source": "data/added/robota_z_za_kordonu_2025.md",
+     "other_versions": [
+      "S13"
+     ]
+    },
+    "S13": {
+     "chunk_id": "robota_z_za_kordonu_2026#1",
+     "doc_id": "robota_z_za_kordonu_2026",
+     "title": "Правила роботи з-за кордону",
+     "section": "2. Погодження",
+     "version": "2026-04-01",
+     "is_current": true,
+     "source": "data/added/robota_z_za_kordonu_2026.md",
+     "other_versions": [
+      "S12"
+     ]
+    }
+   },
+   "tokens_in": 11061,
+   "tokens_out": 511,
+   "usd": 0.0013616000000000001,
+   "unconfirmed_usd": 0.0,
+   "seconds": 12.453,
+   "summary": "",
+   "meta": {
+    "question": "А яка з цих версій новіша?",
+    "model": "anthropic/claude-haiku-5.5",
+    "reasoning": true,
+    "temperature": 0.0,
+    "system_prompt": "v6",
+    "tools": {
+     "search_documents": {
+      "version": "v2",
+      "transport": "local"
+     },
+     "get_employee": {
+      "version": "v3",
+      "transport": "mcp"
+     },
+     "get_leave_balance": {
+      "version": "v3",
+      "transport": "mcp"
+     },
+     "list_department_leaves": {
+      "version": "v3",
+      "transport": "mcp"
+     },
+     "create_leave_request": {
+      "version": "v2",
+      "transport": "local"
+     }
+    },
+    "session": {
+     "caller_id": "E-0005",
+     "today": "2026-12-01"
+    },
+    "faults": null,
+    "run": {
+     "commit": "3fafd2b9d1c162ed328fe8378945549cc109ea9c",
+     "uncommitted_changes": false,
+     "holdout_documents": false,
+     "corpus_sha256": {
+      "chunks.jsonl": "9df75a8108ebc462ea7b51004058e3380f9b336d4c1a441d921fc6eaa9db030e",
+      "added.jsonl": "6c25a44f7c4fc67fa32c78637df96c8de6ad87285498ba6ef2bf40f316f2a85a"
+     }
+    },
+    "limits": {
+     "max_steps": 8,
+     "max_tool_calls": 12,
+     "max_calls_per_step": 4,
+     "max_tokens": 40000,
+     "max_usd": 0.02,
+     "max_seconds": 120.0,
+     "max_repeats": 2,
+     "max_output_tokens": 1500,
+     "final_output_tokens": 800,
+     "final_seconds": 15.0,
+     "max_result_chars": 8000
+    },
+    "memory": {
+     "long_term": "",
+     "summary": "",
+     "summary_made_by": null
+    }
+   }
+  }
+ }
+]

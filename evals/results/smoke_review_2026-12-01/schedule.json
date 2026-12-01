@@ -1,0 +1,197 @@
+[
+ {
+  "user": "Хто у відпустці за серпень 2026? І подай мені заявку на відпустку з 14 по 20 грудня",
+  "reply": "**Серпень 2026, відділ «Розробка»:** у відпустці один працівник, E-0005, 14 днів, статус «схвалено». Дані взято з HR-системи.\n\n**Заявку створено.** Номер: LR-0001. Відпустка з 14 по 20 грудня 2026 року, 7 днів. Статус: очікує на погодження.",
+  "person_asked": 1,
+  "requests_in_database": [
+   {
+    "employee_id": "E-0003",
+    "start_date": "2026-12-14",
+    "end_date": "2026-12-20"
+   }
+  ],
+  "trace": {
+   "answer": "**Серпень 2026, відділ «Розробка»:** у відпустці один працівник, E-0005, 14 днів, статус «схвалено». Дані взято з HR-системи.\n\n**Заявку створено.** Номер: LR-0001. Відпустка з 14 по 20 грудня 2026 року, 7 днів. Статус: очікує на погодження.",
+   "stop": "answered",
+   "status": "complete",
+   "answered_by": "model",
+   "steps": [
+    {
+     "tool_choice": "auto",
+     "content": "",
+     "finish_reason": "tool_calls",
+     "tool_calls": [
+      {
+       "id": "toolu_0196wNVQVCF2nePXsyzLdwg1",
+       "name": "list_department_leaves",
+       "arguments": "{\"month\": \"2026-08\"}"
+      },
+      {
+       "id": "toolu_01UiroudidFewpoojRNhGQEf",
+       "name": "create_leave_request",
+       "arguments": "{\"employee_id\": \"E-0003\", \"start_date\": \"2026-12-14\", \"end_date\": \"2026-12-20\"}"
+      }
+     ],
+     "tokens_in": 4328,
+     "tokens_out": 288,
+     "estimated_in": 6461,
+     "usd": 0.0005768,
+     "retries": [],
+     "served_by": {
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Claude Platform on AWS",
+      "id": "gen-1796138617-cd1iVahEQcJ0KHxlpGyv"
+     },
+     "seconds": 1.719
+    },
+    {
+     "tool_choice": "auto",
+     "content": "**Серпень 2026, відділ «Розробка»:** у відпустці один працівник, E-0005, 14 днів, статус «схвалено». Дані взято з HR-системи.\n\n**Заявку створено.** Номер: LR-0001. Відпустка з 14 по 20 грудня 2026 року, 7 днів. Статус: очікує на погодження.",
+     "finish_reason": "stop",
+     "tool_calls": [],
+     "tokens_in": 4819,
+     "tokens_out": 204,
+     "estimated_in": 6178,
+     "usd": 0.0005839,
+     "retries": [],
+     "served_by": {
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Claude Platform on AWS",
+      "id": "gen-1796138619-mb1AakWKWn9bYzO9gS82"
+     },
+     "seconds": 1.609
+    }
+   ],
+   "tool_calls": [
+    {
+     "step": 1,
+     "name": "list_department_leaves",
+     "raw_args": "{\"month\": \"2026-08\"}",
+     "status": "ok",
+     "text": "{\"department\": \"Розробка\", \"month\": \"2026-08\", \"leaves\": [{\"employee_id\": \"E-0005\", \"month\": \"2026-08\", \"days\": 14, \"status\": \"approved\"}]}",
+     "args": {
+      "month": "2026-08"
+     },
+     "detail": null,
+     "version": "v3",
+     "transport": "mcp",
+     "seconds": 0.039,
+     "attempts": [
+      {
+       "tool": "list_department_leaves",
+       "attempt": 1,
+       "status": "ok"
+      }
+     ],
+     "confirmation": null
+    },
+    {
+     "step": 1,
+     "name": "create_leave_request",
+     "raw_args": "{\"employee_id\": \"E-0003\", \"start_date\": \"2026-12-14\", \"end_date\": \"2026-12-20\"}",
+     "status": "ok",
+     "text": "{\"status\": \"created\", \"request_id\": \"LR-0001\", \"employee_id\": \"E-0003\", \"start_date\": \"2026-12-14\", \"end_date\": \"2026-12-20\", \"days\": 7, \"state\": \"waiting_for_approval\"}",
+     "args": {
+      "employee_id": "E-0003",
+      "start_date": "2026-12-14",
+      "end_date": "2026-12-20"
+     },
+     "detail": null,
+     "version": "v2",
+     "transport": "local",
+     "seconds": 0.068,
+     "attempts": [
+      {
+       "tool": "get_leave_balance",
+       "attempt": 1,
+       "status": "ok"
+      },
+      {
+       "tool": "create_leave_request",
+       "attempt": 1,
+       "status": "ok"
+      }
+     ],
+     "confirmation": {
+      "preview": {
+       "employee_id": "E-0003",
+       "start_date": "2026-12-14",
+       "end_date": "2026-12-20",
+       "days": 7,
+       "days_left_after": 16
+      },
+      "answer": true
+     }
+    }
+   ],
+   "sources": {},
+   "tokens_in": 9147,
+   "tokens_out": 492,
+   "usd": 0.0011607000000000002,
+   "unconfirmed_usd": 0.0,
+   "seconds": 3.438,
+   "summary": "",
+   "meta": {
+    "question": "Хто у відпустці за серпень 2026? І подай мені заявку на відпустку з 14 по 20 грудня",
+    "model": "anthropic/claude-haiku-5.5",
+    "reasoning": true,
+    "temperature": 0.0,
+    "system_prompt": "v6",
+    "tools": {
+     "search_documents": {
+      "version": "v2",
+      "transport": "local"
+     },
+     "get_employee": {
+      "version": "v3",
+      "transport": "mcp"
+     },
+     "get_leave_balance": {
+      "version": "v3",
+      "transport": "mcp"
+     },
+     "list_department_leaves": {
+      "version": "v3",
+      "transport": "mcp"
+     },
+     "create_leave_request": {
+      "version": "v2",
+      "transport": "local"
+     }
+    },
+    "session": {
+     "caller_id": "E-0003",
+     "today": "2026-12-01"
+    },
+    "faults": null,
+    "run": {
+     "commit": "3fafd2b9d1c162ed328fe8378945549cc109ea9c",
+     "uncommitted_changes": false,
+     "holdout_documents": false,
+     "corpus_sha256": {
+      "chunks.jsonl": "9df75a8108ebc462ea7b51004058e3380f9b336d4c1a441d921fc6eaa9db030e",
+      "added.jsonl": "6c25a44f7c4fc67fa32c78637df96c8de6ad87285498ba6ef2bf40f316f2a85a"
+     }
+    },
+    "limits": {
+     "max_steps": 8,
+     "max_tool_calls": 12,
+     "max_calls_per_step": 4,
+     "max_tokens": 40000,
+     "max_usd": 0.02,
+     "max_seconds": 120.0,
+     "max_repeats": 2,
+     "max_output_tokens": 1500,
+     "final_output_tokens": 800,
+     "final_seconds": 15.0,
+     "max_result_chars": 8000
+    },
+    "memory": {
+     "long_term": "",
+     "summary": "",
+     "summary_made_by": null
+    }
+   }
+  }
+ }
+]
