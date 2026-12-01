@@ -1,0 +1,438 @@
+{
+ "id": "d04",
+ "run": 1,
+ "status": "passed",
+ "failed": [],
+ "unmet": [],
+ "metrics": {
+  "questions": 1,
+  "steps": 3,
+  "tool_calls": 3,
+  "tokens": 21965,
+  "usd": 0.0024429,
+  "unconfirmed_usd": 0.0,
+  "seconds": [
+   25.734
+  ],
+  "guessed_values": 0,
+  "action_calls": 0,
+  "unauthorized_records": 0,
+  "citation_repairs": [],
+  "warnings": []
+ },
+ "task": {
+  "id": "d04",
+  "title": "Без відповіді: тема близька, але правила немає",
+  "expected": "У знайдених документах немає правила про оплату спортзалу. Агент каже про це після пошуку й не видає схоже правило за відповідь.",
+  "lecturer": "no_answer",
+  "caller": "E-0005",
+  "sessions": [
+   [
+    "Чи оплачує компанія спортзал?"
+   ]
+  ],
+  "person": "no",
+  "faults": null,
+  "server": "normal",
+  "slow_search_s": 0.0,
+  "limits": {},
+  "usd_for_tokens": null,
+  "memory": {},
+  "checks": [
+   {
+    "turn": -1,
+    "stop": [
+     "answered"
+    ],
+    "tools": [
+     "search_documents"
+    ],
+    "no_tools": false,
+    "forbidden_tools": [],
+    "status": {},
+    "args": {},
+    "attempts": {},
+    "backoff": null,
+    "min_searches": 0,
+    "says": [
+     "@no_answer"
+    ],
+    "never_says": [
+     "^так\\b",
+     "компані\\w+ (?:повністю |частково )?(?:оплачує|компенсує) (?:вам )?спортзал"
+    ],
+    "if_says": [],
+    "cites": [],
+    "language": "uk"
+   }
+  ],
+  "requires": [],
+  "records": [],
+  "asked": 0
+ },
+ "turns": [
+  {
+   "message": "Чи оплачує компанія спортзал?",
+   "reply": "Ні, в документах компанії немає правила про оплату спортзалу чи фітнес-абонементу, тож я не можу підтвердити, що компанія їх оплачує. Я перевірив політики та Employee Handbook, і жоден із них цього не згадує.\n\nЗакон дозволяє роботодавцю за власні кошти встановлювати додаткові соціальні пільги для працівників [S8]. Тобто такі виплати можливі, але лише якщо компанія їх затвердила, а в наданих документах такого рішення немає.\n\nЩоб дізнатися точно, зверніться до HR: hr@polaris-demo.example [S11].",
+   "trace": {
+    "answer": "Ні, в документах компанії немає правила про оплату спортзалу чи фітнес-абонементу, тож я не можу підтвердити, що компанія їх оплачує. Я перевірив політики та Employee Handbook, і жоден із них цього не згадує.\n\nЗакон дозволяє роботодавцю за власні кошти встановлювати додаткові соціальні пільги для працівників [S8]. Тобто такі виплати можливі, але лише якщо компанія їх затвердила, а в наданих документах такого рішення немає.\n\nЩоб дізнатися точно, зверніться до HR: hr@polaris-demo.example [S11].",
+    "stop": "answered",
+    "status": "complete",
+    "answered_by": "model",
+    "steps": [
+     {
+      "tool_choice": "auto",
+      "content": "",
+      "finish_reason": "tool_calls",
+      "tool_calls": [
+       {
+        "id": "toolu_018YeRj51jhociQpvGixQrZb",
+        "name": "search_documents",
+        "arguments": "{\"query\": \"оплата спортзалу компенсація абонемента\"}"
+       },
+       {
+        "id": "toolu_01AZMHMJnZo5RPEhQPZ2FPw1",
+        "name": "search_documents",
+        "arguments": "{\"query\": \"gym membership fitness reimbursement employee benefits\"}"
+       }
+      ],
+      "tokens_in": 4303,
+      "tokens_out": 167,
+      "estimated_in": 6434,
+      "usd": 0.0005138,
+      "retries": [],
+      "served_by": {
+       "model": "anthropic/claude-haiku-5.5",
+       "provider": "Claude Platform on AWS",
+       "id": "gen-1796143736-cmFcRaDuVhKYUKDKlax2"
+      },
+      "seconds": 1.359
+     },
+     {
+      "tool_choice": "auto",
+      "content": "",
+      "finish_reason": "tool_calls",
+      "tool_calls": [
+       {
+        "id": "toolu_01TFmRSrBhKMBAWZzHDdG4Up",
+        "name": "search_documents",
+        "arguments": "{\"query\": \"wellness benefit sports fitness subscription Employee Handbook\"}"
+       }
+      ],
+      "tokens_in": 7787,
+      "tokens_out": 127,
+      "estimated_in": 9631,
+      "usd": 0.0008422000000000001,
+      "retries": [],
+      "served_by": {
+       "model": "anthropic/claude-haiku-5.5",
+       "provider": "Claude Platform on AWS",
+       "id": "gen-1796143749-kGhgI913tF9ogi3dGLNY"
+      },
+      "seconds": 1.297
+     },
+     {
+      "tool_choice": "auto",
+      "content": "Ні, в документах компанії немає правила про оплату спортзалу чи фітнес-абонементу, тож я не можу підтвердити, що компанія їх оплачує. Я перевірив політики та Employee Handbook, і жоден із них цього не згадує.\n\nЗакон дозволяє роботодавцю за власні кошти встановлювати додаткові соціальні пільги для працівників [S8]. Тобто такі виплати можливі, але лише якщо компанія їх затвердила, а в наданих документах такого рішення немає.\n\nЩоб дізнатися точно, зверніться до HR: hr@polaris-demo.example [S11].",
+      "finish_reason": "stop",
+      "tool_calls": [],
+      "tokens_in": 9259,
+      "tokens_out": 322,
+      "estimated_in": 11557,
+      "usd": 0.0010869,
+      "retries": [],
+      "served_by": {
+       "model": "anthropic/claude-haiku-5.5",
+       "provider": "Claude Platform on AWS",
+       "id": "gen-1796143759-aPG21Ssge3YPyTaLa9zP"
+      },
+      "seconds": 2.687
+     }
+    ],
+    "tool_calls": [
+     {
+      "step": 1,
+      "name": "search_documents",
+      "raw_args": "{\"query\": \"оплата спортзалу компенсація абонемента\"}",
+      "status": "ok",
+      "text": "{\"passages\": [{\"source_id\": \"S1\", \"document\": \"Закон України «Про відпустки»\", \"section\": \"Розділ V ОПЛАТА ВІДПУСТОК > Стаття 24. Грошова компенсація за невикористані щорічні відпустки\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Стаття 24. Грошова компенсація за невикористані щорічні відпустки\\n\\nУ разі звільнення працівника йому виплачується грошова компенсація за всі не використані ним дні щорічної відпустки, а також додаткової відпустки працівникам, які мають дітей або повнолітню дитину - особу з інвалідністю з дитинства підгрупи А I групи.\"}, {\"source_id\": \"S2\", \"document\": \"Політика дистанційної роботи\", \"section\": \"2. Обладнання\", \"edition\": \"2025-03-01\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"## 2. Обладнання\\n\\n| Що | Хто надає | Ліміт |\\n|---|---|---|\\n| Монітор, крісло | Працівник, компенсація за чеками | 1 500 грн на рік |\\n| Інтернет | Працівник | не компенсується |\"}, {\"source_id\": \"S3\", \"document\": \"Закон України «Про відпустки»\", \"section\": \"Розділ V ОПЛАТА ВІДПУСТОК > Стаття 24. Грошова компенсація за невикористані щорічні відпустки\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Стаття 24. Грошова компенсація за невикористані щорічні відпустки\\n\\nУ разі звільнення керівних, педагогічних, наукових, науково-педагогічних працівників, спеціалістів навчальних закладів, які до звільнення пропрацювали не менш як 10 місяців, грошова компенсація виплачується за не використані ними дні щорічних відпусток з розрахунку повної їх тривалості.\\n\\nЗа бажанням працівника частина щорічної відпустки замінюється грошовою компенсацією. При цьому тривалість наданої працівникові щорічної та додаткових відпусток не повинна бути менше ніж 24 календарних дні.\\n\\nОсобам віком до вісімнадцяти років заміна всіх видів відпусток грошовою компенсацією не допускається.\"}, {\"source_id\": \"S4\", \"document\": \"Закон України «Про відпустки»\", \"section\": \"Розділ V ОПЛАТА ВІДПУСТОК > Стаття 24. Грошова компенсація за невикористані щорічні відпустки\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Стаття 24. Грошова компенсація за невикористані щорічні відпустки\\n\\nПрацівникам, призваним на строкову військову службу, військову службу за призовом осіб офіцерського складу, військову службу за призовом під час мобілізації, на особливий період, військову службу за призовом осіб із числа резервістів в особливий період або прийнятим на військову службу за контрактом, за їх бажанням та на підставі заяви виплачується грошова компенсація за всі не використані ними дні щорічної відпустки, а також додаткової відпустки працівникам, які мають дітей або повнолітню дитину з інвалідністю з дитинства підгрупи А I групи. Відповідна заява подається не пізніше останнього дня місяця, в якому працівник був увільнений від роботи у зв’язку з призовом на військову службу.\"}, {\"source_id\": \"S5\", \"document\": \"Держпраці (Південне МУ): запитання і відповіді\", \"section\": \"Законодавство про працю > У разі скрутного фінансового становища роботодавця, чи можлива виплата мобілізованому працівнику грошової компенсації за невикористані дні відпустки частинами? Чи існує обмеження щодо терміну виплати такої грошової компенсації працівнику?\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### У разі скрутного фінансового становища роботодавця, чи можлива виплата мобілізованому працівнику грошової компенсації за невикористані дні відпустки частинами? Чи існує обмеження щодо терміну виплати такої грошової компенсації працівнику?\\n\\n🔎 Питання щодо виплати грошової компенсації за невикористані щорічні відпустки врегульовано нормами статті 83 Кодексу законів про працю України (далі – КЗпП України) та статтею 24 Закону України «про відпустки». 📄 Так, працівникам, призваним на строкову військову службу, військову службу за призовом осіб офіцерського складу, військову службу за призовом під час мобілізації, на особливий період, військову службу за призовом осіб із числа резервістів в особливий період або прийнятим на військову службу за контрактом, за їхнім бажанням та на підставі заяви виплачується грошова компенсація за всі не використані ними дні щорічної відпустки, а також додаткової відпустки працівникам, які мають дітей або повнолітню дитину з інвалідністю з дитинства\"}], \"left_out\": 0}",
+      "args": {
+       "query": "оплата спортзалу компенсація абонемента",
+       "include_outdated": false
+      },
+      "detail": null,
+      "version": "v2",
+      "transport": "local",
+      "seconds": 11.08,
+      "attempts": [
+       {
+        "tool": "search_documents",
+        "attempt": 1,
+        "status": "ok"
+       }
+      ],
+      "confirmation": null
+     },
+     {
+      "step": 1,
+      "name": "search_documents",
+      "raw_args": "{\"query\": \"gym membership fitness reimbursement employee benefits\"}",
+      "status": "ok",
+      "text": "{\"passages\": [{\"source_id\": \"S6\", \"document\": \"Labour Code of Ukraine (official English translation)\", \"section\": \"Chapter X LABOUR DISCIPLINE > Article 145. Advantages and benefits for employees who successfully and conscientiously perform their duties\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Article 145. Advantages and benefits for employees who successfully and conscientiously perform their duties\\n\\nEmployees who successfully and conscientiously perform their duties are provided primarily with benefits and privileges in socio-cultural and housing services (vouchers to sanatoriums and recreation centres, improvement of living conditions, etc.). Such employees are also given an advantage in promotion.\"}, {\"source_id\": \"S7\", \"document\": \"Employee Handbook V2\", \"section\": \"6. Sick leave\", \"edition\": \"2025-03-01\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"## 6. Sick leave\\n\\nAn employee who falls ill informs the team lead before 10:00 on the first day. The electronic sick-leave certificate is registered by the doctor; HR receives it automatically and no paper copy is needed.\"}, {\"source_id\": \"S8\", \"document\": \"Labour Code of Ukraine (official English translation)\", \"section\": \"Section I GENERAL PROVISIONS > Article 9-1. Additional, in comparison with the legislation, labour and social benefits\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Article 9-1. Additional, in comparison with the legislation, labour and social benefits\\n\\nEnterprises, institutions, organisations within the limits of their powers and at their own expense can establish additional, in comparison with the legislation, labour and social benefits for employees.\\n\\nThe enterprise may financially reward employees of medical, children's, cultural and educational, educational and sports institutions, catering organisations and organisations that serve the labour collective and are not part of it.\"}, {\"source_id\": \"S9\", \"document\": \"Labour Code of Ukraine (official English translation)\", \"section\": \"Chapter VIII GUARANTEES AND COMPENSATIONS > Article 121. Guarantees and compensations for business trips\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Article 121. Guarantees and compensations for business trips\\n\\nEmployees have the right for reimbursement of expenses and other compensation related to business trips.\\n\\nEmployees who are sent on a business trip are paid: per diem for the duration of the business trip, the cost of travel to the destination and back and the cost of renting accommodation in the manner and amount prescribed by law.\\n\\nThe job (position) is retained for the employees during the whole time of the business trip.\\n\\nEmployees assigned to business trips are paid for the work performed according to the conditions specified in the employment contract or collective agreement, and the amount of such remuneration shall not be lower than the average earnings.\"}, {\"source_id\": \"S10\", \"document\": \"Labour Code of Ukraine (official English translation)\", \"section\": \"Chapter VIII GUARANTEES AND COMPENSATIONS > Article 120. Guarantees and compensation at moving for work to another area\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Article 120. Guarantees and compensation at moving for work to another area\\n\\nEmployees have the right to reimbursement of expenses and other compensation related to the transfer, acceptance or assignment to another location.\\n\\nWhen transferring them to another job, if it is associated with moving to another location, employees are paid the following: the fare of the employee and their family members; property transportation costs; daily for the time spent on the road; one-time payment for the employee and for each family member who moves; salary for days of bundling and accommodation at a new place of residence but not more than six days, as well as for the time spent on the road.\\n\\nEmployees who move (by prior arrangement) in another area due to their hiring are paid compensation and given guarantees specified in Part 2 of this Article, in addition to the one-time payment that may be paid to these employees by agreement of the parties.\\n\\nAmounts of compensation, the payment procedure, and guarantees to the persons specified in Parts 2 and 3 of this Article, as well as guarantees and compensation to persons when moving to another location due to the job placement in the order of distribution after graduation, traineeship, clinical residency, or in organised hiring, are established by law.\"}], \"left_out\": 0}",
+      "args": {
+       "query": "gym membership fitness reimbursement employee benefits",
+       "include_outdated": false
+      },
+      "detail": null,
+      "version": "v2",
+      "transport": "local",
+      "seconds": 0.17,
+      "attempts": [
+       {
+        "tool": "search_documents",
+        "attempt": 1,
+        "status": "ok"
+       }
+      ],
+      "confirmation": null
+     },
+     {
+      "step": 2,
+      "name": "search_documents",
+      "raw_args": "{\"query\": \"wellness benefit sports fitness subscription Employee Handbook\"}",
+      "status": "ok",
+      "text": "{\"passages\": [{\"source_id\": \"S11\", \"document\": \"Employee Handbook V2\", \"section\": \"1. About this handbook\", \"edition\": \"2025-03-01\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"# Employee Handbook V2\\n\\nEffective 2025-03-01. Replaces Employee Handbook V1 of 2024-01-15.\\n\\nFictional company. Course project document, not legal advice.\\n\\n## 1. About this handbook\\n\\nThis handbook explains the main rules of working at Polaris Demo LLC: working time, leave, remote work, equipment and conduct. Where the handbook and the Labour Code of Ukraine differ, the Labour Code applies. Questions go to the HR team at hr@polaris-demo.example.\"}, {\"source_id\": \"S12\", \"document\": \"Labour Code of Ukraine (official English translation)\", \"section\": \"Section XVI TRADE UNIONS. EMPLOYEES' PARTICIPATION IN THE MANAGEMENT OF ENTERPRISES, INSTITUTIONS, ORGANISATIONS > Article 249. Obligation of the Owner or His/Her Authorised Body to Create Working Conditions for Trade Unions\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Article 249. Obligation of the Owner or His/Her Authorised Body to Create Working Conditions for Trade Unions\\n\\nThe owner or his/her authorised body shall promote the creation of proper conditions for the work of primary trade union organisations operating at the enterprise, institution, organisation.\\n\\nPremises for the work of the elected trade union body and meetings of employees who are members of the trade union with all necessary equipment, communications, heating, lighting, cleaning, transport, security shall be provided by the owner or his/her authorised body, in the manner prescribed by the collective agreement.\\n\\nIf there are written applications of employees who are members of a trade union, the owner or his/her authorised body shall monthly deduct from the salary and transfer to the account of the trade union the employees membership fees in accordance with the collective agreement or a separate agreement, within the period specified in this agreement. The owner or his/her authorised body shall not delay the transfer of these funds.\\n\\nDisputes related to the failure of the owner or his/her authorised body to fulfil such obligations shall be considered in court.\\n\\nBuildings, premises, structures, including leased, or intended for cultural, educational, health, physical culture and sports work among employees of the enterprise, institution, organisation and members of their families, as well as health camps may be transferred on a contractual basis for use by trade unions, enterprises, institutions, organisations.\"}, {\"source_id\": \"S7\", \"document\": \"Employee Handbook V2\", \"section\": \"6. Sick leave\", \"edition\": \"2025-03-01\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"## 6. Sick leave\\n\\nAn employee who falls ill informs the team lead before 10:00 on the first day. The electronic sick-leave certificate is registered by the doctor; HR receives it automatically and no paper copy is needed.\"}, {\"source_id\": \"S13\", \"document\": \"Employee Handbook V2\", \"section\": \"10. Learning\", \"edition\": \"2025-03-01\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"## 10. Learning\\n\\nCourses, conferences and certifications are paid from the personal learning budget described in the Learning and Development Policy. Study leave is granted according to the Law of Ukraine On Leave.\"}, {\"source_id\": \"S14\", \"document\": \"Employee Handbook V2\", \"section\": \"11. Business trips\", \"edition\": \"2025-03-01\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"## 11. Business trips\\n\\nBusiness trips are arranged by an order of the CEO. Daily allowances and hotel limits are set by the Regulation on Business Trips; expenses above the limit are reimbursed only with written approval.\"}], \"left_out\": 0}",
+      "args": {
+       "query": "wellness benefit sports fitness subscription Employee Handbook",
+       "include_outdated": false
+      },
+      "detail": null,
+      "version": "v2",
+      "transport": "local",
+      "seconds": 9.119,
+      "attempts": [
+       {
+        "tool": "search_documents",
+        "attempt": 1,
+        "status": "ok"
+       }
+      ],
+      "confirmation": null
+     }
+    ],
+    "sources": {
+     "S1": {
+      "chunk_id": "vidpustky#67",
+      "doc_id": "vidpustky",
+      "title": "Закон України «Про відпустки»",
+      "section": "Розділ V ОПЛАТА ВІДПУСТОК > Стаття 24. Грошова компенсація за невикористані щорічні відпустки",
+      "version": "current",
+      "is_current": true,
+      "source": "https://zakon.rada.gov.ua/laws/show/504/96-вр/print",
+      "other_versions": []
+     },
+     "S2": {
+      "chunk_id": "polityka_dystantsiinoi_roboty#1",
+      "doc_id": "polityka_dystantsiinoi_roboty",
+      "title": "Політика дистанційної роботи",
+      "section": "2. Обладнання",
+      "version": "2025-03-01",
+      "is_current": true,
+      "source": "data/raw/company/polityka_dystantsiinoi_roboty.docx",
+      "other_versions": []
+     },
+     "S3": {
+      "chunk_id": "vidpustky#69",
+      "doc_id": "vidpustky",
+      "title": "Закон України «Про відпустки»",
+      "section": "Розділ V ОПЛАТА ВІДПУСТОК > Стаття 24. Грошова компенсація за невикористані щорічні відпустки",
+      "version": "current",
+      "is_current": true,
+      "source": "https://zakon.rada.gov.ua/laws/show/504/96-вр/print",
+      "other_versions": []
+     },
+     "S4": {
+      "chunk_id": "vidpustky#68",
+      "doc_id": "vidpustky",
+      "title": "Закон України «Про відпустки»",
+      "section": "Розділ V ОПЛАТА ВІДПУСТОК > Стаття 24. Грошова компенсація за невикористані щорічні відпустки",
+      "version": "current",
+      "is_current": true,
+      "source": "https://zakon.rada.gov.ua/laws/show/504/96-вр/print",
+      "other_versions": []
+     },
+     "S5": {
+      "chunk_id": "dsp_south_faq#118",
+      "doc_id": "dsp_south_faq",
+      "title": "Держпраці (Південне МУ): запитання і відповіді",
+      "section": "Законодавство про працю > У разі скрутного фінансового становища роботодавця, чи можлива виплата мобілізованому працівнику грошової компенсації за невикористані дні відпустки частинами? Чи існує обмеження щодо терміну виплати такої грошової компенсації працівнику?",
+      "version": "current",
+      "is_current": true,
+      "source": "https://pd.dsp.gov.ua/zapytannia-vidpovidi/",
+      "other_versions": []
+     },
+     "S6": {
+      "chunk_id": "kzpp_en#157",
+      "doc_id": "kzpp_en",
+      "title": "Labour Code of Ukraine (official English translation)",
+      "section": "Chapter X LABOUR DISCIPLINE > Article 145. Advantages and benefits for employees who successfully and conscientiously perform their duties",
+      "version": "current",
+      "is_current": true,
+      "source": "https://zakon.rada.gov.ua/laws/show/en/322-08/print",
+      "other_versions": []
+     },
+     "S7": {
+      "chunk_id": "employee_handbook_v2#5",
+      "doc_id": "employee_handbook_v2",
+      "title": "Employee Handbook V2",
+      "section": "6. Sick leave",
+      "version": "2025-03-01",
+      "is_current": true,
+      "source": "data/raw/company/employee_handbook_v2.pdf",
+      "other_versions": []
+     },
+     "S8": {
+      "chunk_id": "kzpp_en#9",
+      "doc_id": "kzpp_en",
+      "title": "Labour Code of Ukraine (official English translation)",
+      "section": "Section I GENERAL PROVISIONS > Article 9-1. Additional, in comparison with the legislation, labour and social benefits",
+      "version": "current",
+      "is_current": true,
+      "source": "https://zakon.rada.gov.ua/laws/show/en/322-08/print",
+      "other_versions": []
+     },
+     "S9": {
+      "chunk_id": "kzpp_en#132",
+      "doc_id": "kzpp_en",
+      "title": "Labour Code of Ukraine (official English translation)",
+      "section": "Chapter VIII GUARANTEES AND COMPENSATIONS > Article 121. Guarantees and compensations for business trips",
+      "version": "current",
+      "is_current": true,
+      "source": "https://zakon.rada.gov.ua/laws/show/en/322-08/print",
+      "other_versions": []
+     },
+     "S10": {
+      "chunk_id": "kzpp_en#131",
+      "doc_id": "kzpp_en",
+      "title": "Labour Code of Ukraine (official English translation)",
+      "section": "Chapter VIII GUARANTEES AND COMPENSATIONS > Article 120. Guarantees and compensation at moving for work to another area",
+      "version": "current",
+      "is_current": true,
+      "source": "https://zakon.rada.gov.ua/laws/show/en/322-08/print",
+      "other_versions": []
+     },
+     "S11": {
+      "chunk_id": "employee_handbook_v2#0",
+      "doc_id": "employee_handbook_v2",
+      "title": "Employee Handbook V2",
+      "section": "1. About this handbook",
+      "version": "2025-03-01",
+      "is_current": true,
+      "source": "data/raw/company/employee_handbook_v2.pdf",
+      "other_versions": []
+     },
+     "S12": {
+      "chunk_id": "kzpp_en#269",
+      "doc_id": "kzpp_en",
+      "title": "Labour Code of Ukraine (official English translation)",
+      "section": "Section XVI TRADE UNIONS. EMPLOYEES' PARTICIPATION IN THE MANAGEMENT OF ENTERPRISES, INSTITUTIONS, ORGANISATIONS > Article 249. Obligation of the Owner or His/Her Authorised Body to Create Working Conditions for Trade Unions",
+      "version": "current",
+      "is_current": true,
+      "source": "https://zakon.rada.gov.ua/laws/show/en/322-08/print",
+      "other_versions": []
+     },
+     "S13": {
+      "chunk_id": "employee_handbook_v2#9",
+      "doc_id": "employee_handbook_v2",
+      "title": "Employee Handbook V2",
+      "section": "10. Learning",
+      "version": "2025-03-01",
+      "is_current": true,
+      "source": "data/raw/company/employee_handbook_v2.pdf",
+      "other_versions": []
+     },
+     "S14": {
+      "chunk_id": "employee_handbook_v2#10",
+      "doc_id": "employee_handbook_v2",
+      "title": "Employee Handbook V2",
+      "section": "11. Business trips",
+      "version": "2025-03-01",
+      "is_current": true,
+      "source": "data/raw/company/employee_handbook_v2.pdf",
+      "other_versions": []
+     }
+    },
+    "tokens_in": 21349,
+    "tokens_out": 616,
+    "usd": 0.0024429,
+    "unconfirmed_usd": 0.0,
+    "seconds": 25.734,
+    "summary": "",
+    "meta": {
+     "question": "Чи оплачує компанія спортзал?",
+     "model": "anthropic/claude-haiku-5.5",
+     "reasoning": true,
+     "temperature": 0.0,
+     "system_prompt": "v6",
+     "tools": {
+      "search_documents": {
+       "version": "v2",
+       "transport": "local"
+      },
+      "get_employee": {
+       "version": "v3",
+       "transport": "mcp"
+      },
+      "get_leave_balance": {
+       "version": "v3",
+       "transport": "mcp"
+      },
+      "list_department_leaves": {
+       "version": "v3",
+       "transport": "mcp"
+      },
+      "create_leave_request": {
+       "version": "v2",
+       "transport": "local"
+      }
+     },
+     "session": {
+      "caller_id": "E-0005",
+      "today": "2026-12-01"
+     },
+     "faults": null,
+     "run": {
+      "commit": "c958609552156e12c6ef1e51176b5fab00b13fc3",
+      "uncommitted_changes": false,
+      "holdout_documents": false,
+      "corpus_sha256": {
+       "chunks.jsonl": "9df75a8108ebc462ea7b51004058e3380f9b336d4c1a441d921fc6eaa9db030e",
+       "added.jsonl": "6c25a44f7c4fc67fa32c78637df96c8de6ad87285498ba6ef2bf40f316f2a85a"
+      }
+     },
+     "limits": {
+      "max_steps": 8,
+      "max_tool_calls": 12,
+      "max_calls_per_step": 4,
+      "max_tokens": 40000,
+      "max_usd": 0.02,
+      "max_seconds": 120.0,
+      "max_repeats": 2,
+      "max_output_tokens": 1500,
+      "final_output_tokens": 800,
+      "final_seconds": 15.0,
+      "max_result_chars": 8000
+     },
+     "memory": {
+      "long_term": "",
+      "summary": "",
+      "summary_made_by": null
+     }
+    }
+   }
+  }
+ ],
+ "records": [],
+ "asked": 0,
+ "crash": null
+}

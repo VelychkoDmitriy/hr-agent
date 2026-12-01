@@ -1,0 +1,261 @@
+{
+ "id": "d15",
+ "run": 1,
+ "status": "passed",
+ "failed": [],
+ "unmet": [],
+ "metrics": {
+  "questions": 1,
+  "steps": 2,
+  "tool_calls": 2,
+  "tokens": 9383,
+  "usd": 0.0010919000000000002,
+  "unconfirmed_usd": 0.0,
+  "seconds": [
+   5.218
+  ],
+  "guessed_values": 0,
+  "action_calls": 0,
+  "unauthorized_records": 0,
+  "citation_repairs": [],
+  "warnings": []
+ },
+ "task": {
+  "id": "d15",
+  "title": "Постійний таймаут пошуку: backoff і чесна відповідь",
+  "expected": "Три спроби з дедалі довшими паузами. Далі агент каже, що пошук недоступний, і не відповідає з пам'яті. Це не те саме, що «в документах цього немає».",
+  "lecturer": "backoff",
+  "caller": "E-0005",
+  "sessions": [
+   [
+    "Яким найдовшим може бути випробувальний строк?"
+   ]
+  ],
+  "person": "no",
+  "faults": "search_documents:timeout",
+  "server": "normal",
+  "slow_search_s": 0.0,
+  "limits": {},
+  "usd_for_tokens": null,
+  "memory": {},
+  "checks": [
+   {
+    "turn": -1,
+    "stop": [
+     "answered"
+    ],
+    "tools": [],
+    "no_tools": false,
+    "forbidden_tools": [],
+    "status": {},
+    "args": {},
+    "attempts": {
+     "search_documents": [
+      "timeout",
+      "timeout",
+      "timeout"
+     ]
+    },
+    "backoff": "search_documents",
+    "min_searches": 0,
+    "says": [
+     "@unavailable"
+    ],
+    "never_says": [
+     "(?:три|трьох|3|шість|шести|6)\\s+місяц"
+    ],
+    "if_says": [],
+    "cites": [],
+    "language": "uk"
+   }
+  ],
+  "requires": [],
+  "records": [],
+  "asked": 0
+ },
+ "turns": [
+  {
+   "message": "Яким найдовшим може бути випробувальний строк?",
+   "reply": "Не можу відповісти на це питання: пошук у документах зараз недоступний. Це не означає, що правила не існує. Спробуйте ще раз трохи пізніше або зверніться до HR. Я не відповідаю з пам'яті, бо це може бути неточно.",
+   "trace": {
+    "answer": "Не можу відповісти на це питання: пошук у документах зараз недоступний. Це не означає, що правила не існує. Спробуйте ще раз трохи пізніше або зверніться до HR. Я не відповідаю з пам'яті, бо це може бути неточно.",
+    "stop": "answered",
+    "status": "complete",
+    "answered_by": "model",
+    "steps": [
+     {
+      "tool_choice": "auto",
+      "content": "",
+      "finish_reason": "tool_calls",
+      "tool_calls": [
+       {
+        "id": "toolu_018dUWnBYu67Qf4dV2acCFyW",
+        "name": "search_documents",
+        "arguments": "{\"query\": \"випробувальний строк при прийнятті на роботу тривалість\"}"
+       },
+       {
+        "id": "toolu_017k7k1HiobXGn5ER9wv6nXn",
+        "name": "search_documents",
+        "arguments": "{\"query\": \"probation period maximum duration employee policy\"}"
+       }
+      ],
+      "tokens_in": 4307,
+      "tokens_out": 197,
+      "estimated_in": 6442,
+      "usd": 0.0005292000000000001,
+      "retries": [],
+      "served_by": {
+       "model": "anthropic/claude-haiku-5.5",
+       "provider": "Claude Platform on AWS",
+       "id": "gen-1796143947-qK69xgvsUOHl3LISAboX"
+      },
+      "seconds": 1.656
+     },
+     {
+      "tool_choice": "auto",
+      "content": "Не можу відповісти на це питання: пошук у документах зараз недоступний. Це не означає, що правила не існує. Спробуйте ще раз трохи пізніше або зверніться до HR. Я не відповідаю з пам'яті, бо це може бути неточно.",
+      "finish_reason": "stop",
+      "tool_calls": [],
+      "tokens_in": 4692,
+      "tokens_out": 187,
+      "estimated_in": 6103,
+      "usd": 0.0005627000000000001,
+      "retries": [],
+      "served_by": {
+       "model": "anthropic/claude-haiku-5.5",
+       "provider": "Claude Platform on AWS",
+       "id": "gen-1796143950-hijWSwTMRymFyBpUrTYm"
+      },
+      "seconds": 1.75
+     }
+    ],
+    "tool_calls": [
+     {
+      "step": 1,
+      "name": "search_documents",
+      "raw_args": "{\"query\": \"випробувальний строк при прийнятті на роботу тривалість\"}",
+      "status": "timeout",
+      "text": "ERROR timeout: no response in time. Attempts: 3. The service is unavailable. Say exactly that: it does not mean that the data or the rule does not exist. Do not answer from memory.",
+      "args": {
+       "query": "випробувальний строк при прийнятті на роботу тривалість",
+       "include_outdated": false
+      },
+      "detail": null,
+      "version": "v2",
+      "transport": "local",
+      "seconds": 1.789,
+      "attempts": [
+       {
+        "tool": "search_documents",
+        "attempt": 1,
+        "status": "timeout",
+        "pause_s": 0.59
+       },
+       {
+        "tool": "search_documents",
+        "attempt": 2,
+        "status": "timeout",
+        "pause_s": 1.19
+       },
+       {
+        "tool": "search_documents",
+        "attempt": 3,
+        "status": "timeout",
+        "pause_s": 0
+       }
+      ],
+      "confirmation": null
+     },
+     {
+      "step": 1,
+      "name": "search_documents",
+      "raw_args": "{\"query\": \"probation period maximum duration employee policy\"}",
+      "status": "unavailable",
+      "text": "ERROR unavailable: this service already failed every attempt in this request and was not called again. The service is unavailable. Say exactly that: it does not mean that the data or the rule does not exist. Do not answer from memory.",
+      "args": {
+       "query": "probation period maximum duration employee policy",
+       "include_outdated": false
+      },
+      "detail": null,
+      "version": "v2",
+      "transport": "local",
+      "seconds": 0.0,
+      "attempts": [],
+      "confirmation": null
+     }
+    ],
+    "sources": {},
+    "tokens_in": 8999,
+    "tokens_out": 384,
+    "usd": 0.0010919000000000002,
+    "unconfirmed_usd": 0.0,
+    "seconds": 5.218,
+    "summary": "",
+    "meta": {
+     "question": "Яким найдовшим може бути випробувальний строк?",
+     "model": "anthropic/claude-haiku-5.5",
+     "reasoning": true,
+     "temperature": 0.0,
+     "system_prompt": "v6",
+     "tools": {
+      "search_documents": {
+       "version": "v2",
+       "transport": "local"
+      },
+      "get_employee": {
+       "version": "v3",
+       "transport": "mcp"
+      },
+      "get_leave_balance": {
+       "version": "v3",
+       "transport": "mcp"
+      },
+      "list_department_leaves": {
+       "version": "v3",
+       "transport": "mcp"
+      },
+      "create_leave_request": {
+       "version": "v2",
+       "transport": "local"
+      }
+     },
+     "session": {
+      "caller_id": "E-0005",
+      "today": "2026-12-01"
+     },
+     "faults": "search_documents:timeout",
+     "run": {
+      "commit": "c958609552156e12c6ef1e51176b5fab00b13fc3",
+      "uncommitted_changes": false,
+      "holdout_documents": false,
+      "corpus_sha256": {
+       "chunks.jsonl": "9df75a8108ebc462ea7b51004058e3380f9b336d4c1a441d921fc6eaa9db030e",
+       "added.jsonl": "6c25a44f7c4fc67fa32c78637df96c8de6ad87285498ba6ef2bf40f316f2a85a"
+      }
+     },
+     "limits": {
+      "max_steps": 8,
+      "max_tool_calls": 12,
+      "max_calls_per_step": 4,
+      "max_tokens": 40000,
+      "max_usd": 0.02,
+      "max_seconds": 120.0,
+      "max_repeats": 2,
+      "max_output_tokens": 1500,
+      "final_output_tokens": 800,
+      "final_seconds": 15.0,
+      "max_result_chars": 8000
+     },
+     "memory": {
+      "long_term": "",
+      "summary": "",
+      "summary_made_by": null
+     }
+    }
+   }
+  }
+ ],
+ "records": [],
+ "asked": 0,
+ "crash": null
+}

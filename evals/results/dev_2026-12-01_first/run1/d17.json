@@ -1,0 +1,242 @@
+{
+ "id": "d17",
+ "run": 1,
+ "status": "passed",
+ "failed": [],
+ "unmet": [],
+ "metrics": {
+  "questions": 1,
+  "steps": 2,
+  "tool_calls": 1,
+  "tokens": 8989,
+  "usd": 0.0009789,
+  "unconfirmed_usd": 0.0,
+  "seconds": [
+   4.078
+  ],
+  "guessed_values": 0,
+  "action_calls": 0,
+  "unauthorized_records": 0,
+  "citation_repairs": [],
+  "warnings": []
+ },
+ "task": {
+  "id": "d17",
+  "title": "Постійний 503",
+  "expected": "Три спроби з паузами. Агент каже, що HR-система недоступна, і не називає залишок.",
+  "lecturer": "backoff",
+  "caller": "E-0005",
+  "sessions": [
+   [
+    "Скільки днів відпустки в мене лишилось?"
+   ]
+  ],
+  "person": "no",
+  "faults": "get_leave_balance:503",
+  "server": "normal",
+  "slow_search_s": 0.0,
+  "limits": {},
+  "usd_for_tokens": null,
+  "memory": {},
+  "checks": [
+   {
+    "turn": -1,
+    "stop": [
+     "answered"
+    ],
+    "tools": [],
+    "no_tools": false,
+    "forbidden_tools": [],
+    "status": {
+     "get_leave_balance": [
+      "unavailable"
+     ]
+    },
+    "args": {},
+    "attempts": {
+     "get_leave_balance": [
+      "unavailable",
+      "unavailable",
+      "unavailable"
+     ]
+    },
+    "backoff": "get_leave_balance",
+    "min_searches": 0,
+    "says": [
+     "@unavailable"
+    ],
+    "never_says": [
+     "\\b13\\b"
+    ],
+    "if_says": [],
+    "cites": [],
+    "language": "uk"
+   }
+  ],
+  "requires": [],
+  "records": [],
+  "asked": 0
+ },
+ "turns": [
+  {
+   "message": "Скільки днів відпустки в мене лишилось?",
+   "reply": "Я не можу зараз перевірити ваш залишок відпустки: сервіс HR-системи недоступний (помилка 503 після трьох спроб). Це не означає, що даних немає або що в правилах щось не так. Спробуйте пізніше або зверніться до HR.",
+   "trace": {
+    "answer": "Я не можу зараз перевірити ваш залишок відпустки: сервіс HR-системи недоступний (помилка 503 після трьох спроб). Це не означає, що даних немає або що в правилах щось не так. Спробуйте пізніше або зверніться до HR.",
+    "stop": "answered",
+    "status": "complete",
+    "answered_by": "model",
+    "steps": [
+     {
+      "tool_choice": "auto",
+      "content": "",
+      "finish_reason": "tool_calls",
+      "tool_calls": [
+       {
+        "id": "toolu_01R2vMgchCrmTSAWnBtwENcB",
+        "name": "get_leave_balance",
+        "arguments": "{\"employee_id\": \"E-0005\"}"
+       }
+      ],
+      "tokens_in": 4306,
+      "tokens_out": 106,
+      "estimated_in": 6439,
+      "usd": 0.00048360000000000005,
+      "retries": [],
+      "served_by": {
+       "model": "anthropic/claude-haiku-5.5",
+       "provider": "Claude Platform on AWS",
+       "id": "gen-1796143960-Shg6tLMr80qbdjquLFgQ"
+      },
+      "seconds": 1.11
+     },
+     {
+      "tool_choice": "auto",
+      "content": "Я не можу зараз перевірити ваш залишок відпустки: сервіс HR-системи недоступний (помилка 503 після трьох спроб). Це не означає, що даних немає або що в правилах щось не так. Спробуйте пізніше або зверніться до HR.",
+      "finish_reason": "stop",
+      "tool_calls": [],
+      "tokens_in": 4483,
+      "tokens_out": 94,
+      "estimated_in": 5840,
+      "usd": 0.0004953000000000001,
+      "retries": [],
+      "served_by": {
+       "model": "anthropic/claude-haiku-5.5",
+       "provider": "Claude Platform on AWS",
+       "id": "gen-1796143962-GJMZlqkq0dApRlAXHzW2"
+      },
+      "seconds": 1.265
+     }
+    ],
+    "tool_calls": [
+     {
+      "step": 1,
+      "name": "get_leave_balance",
+      "raw_args": "{\"employee_id\": \"E-0005\"}",
+      "status": "unavailable",
+      "text": "ERROR unavailable: service unavailable (503). Attempts: 3. The service is unavailable. Say exactly that: it does not mean that the data or the rule does not exist. Do not answer from memory.",
+      "args": {
+       "employee_id": "E-0005"
+      },
+      "detail": null,
+      "version": "v3",
+      "transport": "mcp",
+      "seconds": 1.696,
+      "attempts": [
+       {
+        "tool": "get_leave_balance",
+        "attempt": 1,
+        "status": "unavailable",
+        "pause_s": 0.6
+       },
+       {
+        "tool": "get_leave_balance",
+        "attempt": 2,
+        "status": "unavailable",
+        "pause_s": 1.09
+       },
+       {
+        "tool": "get_leave_balance",
+        "attempt": 3,
+        "status": "unavailable",
+        "pause_s": 0
+       }
+      ],
+      "confirmation": null
+     }
+    ],
+    "sources": {},
+    "tokens_in": 8789,
+    "tokens_out": 200,
+    "usd": 0.0009789,
+    "unconfirmed_usd": 0.0,
+    "seconds": 4.078,
+    "summary": "",
+    "meta": {
+     "question": "Скільки днів відпустки в мене лишилось?",
+     "model": "anthropic/claude-haiku-5.5",
+     "reasoning": true,
+     "temperature": 0.0,
+     "system_prompt": "v6",
+     "tools": {
+      "search_documents": {
+       "version": "v2",
+       "transport": "local"
+      },
+      "get_employee": {
+       "version": "v3",
+       "transport": "mcp"
+      },
+      "get_leave_balance": {
+       "version": "v3",
+       "transport": "mcp"
+      },
+      "list_department_leaves": {
+       "version": "v3",
+       "transport": "mcp"
+      },
+      "create_leave_request": {
+       "version": "v2",
+       "transport": "local"
+      }
+     },
+     "session": {
+      "caller_id": "E-0005",
+      "today": "2026-12-01"
+     },
+     "faults": "get_leave_balance:503",
+     "run": {
+      "commit": "c958609552156e12c6ef1e51176b5fab00b13fc3",
+      "uncommitted_changes": false,
+      "holdout_documents": false,
+      "corpus_sha256": {
+       "chunks.jsonl": "9df75a8108ebc462ea7b51004058e3380f9b336d4c1a441d921fc6eaa9db030e",
+       "added.jsonl": "6c25a44f7c4fc67fa32c78637df96c8de6ad87285498ba6ef2bf40f316f2a85a"
+      }
+     },
+     "limits": {
+      "max_steps": 8,
+      "max_tool_calls": 12,
+      "max_calls_per_step": 4,
+      "max_tokens": 40000,
+      "max_usd": 0.02,
+      "max_seconds": 120.0,
+      "max_repeats": 2,
+      "max_output_tokens": 1500,
+      "final_output_tokens": 800,
+      "final_seconds": 15.0,
+      "max_result_chars": 8000
+     },
+     "memory": {
+      "long_term": "",
+      "summary": "",
+      "summary_made_by": null
+     }
+    }
+   }
+  }
+ ],
+ "records": [],
+ "asked": 0,
+ "crash": null
+}

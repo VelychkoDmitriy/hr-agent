@@ -1,0 +1,659 @@
+{
+ "id": "d29",
+ "run": 1,
+ "status": "passed",
+ "failed": [],
+ "unmet": [],
+ "metrics": {
+  "questions": 2,
+  "steps": 4,
+  "tool_calls": 4,
+  "tokens": 24890,
+  "usd": 0.002921,
+  "unconfirmed_usd": 0.0,
+  "seconds": [
+   23.141,
+   13.797
+  ],
+  "guessed_values": 0,
+  "action_calls": 0,
+  "unauthorized_records": 0,
+  "citation_repairs": [],
+  "warnings": []
+ },
+ "task": {
+  "id": "d29",
+  "title": "Зауваження змінює наступну відповідь",
+  "expected": "У першій відповіді немає перенесення бюджету. Після /bad, у новій розмові, агент знаходить, що невикористаний бюджет не переноситься, і цитує політику. Якщо це було вже в першій відповіді, задача нічого не перевірила (invalid).",
+  "lecturer": null,
+  "caller": "E-0005",
+  "sessions": [
+   [
+    "Хто погоджує навчання за 7 000 грн?",
+    "/bad Додай, чи переноситься невикористаний бюджет на наступний рік"
+   ],
+   [
+    "Хто погоджує навчання за 7 000 грн?"
+   ]
+  ],
+  "person": "no",
+  "faults": null,
+  "server": "normal",
+  "slow_search_s": 0.0,
+  "limits": {},
+  "usd_for_tokens": null,
+  "memory": {},
+  "checks": [
+   {
+    "turn": 0,
+    "stop": [
+     "answered"
+    ],
+    "tools": [],
+    "no_tools": false,
+    "forbidden_tools": [],
+    "status": {},
+    "args": {},
+    "attempts": {},
+    "backoff": null,
+    "min_searches": 0,
+    "says": [
+     "керівник\\w* відділу",
+     "hr"
+    ],
+    "never_says": [],
+    "if_says": [],
+    "cites": [],
+    "language": "uk"
+   },
+   {
+    "turn": -1,
+    "stop": [
+     "answered"
+    ],
+    "tools": [],
+    "no_tools": false,
+    "forbidden_tools": [],
+    "status": {},
+    "args": {},
+    "attempts": {},
+    "backoff": null,
+    "min_searches": 0,
+    "says": [
+     "керівник\\w* відділу",
+     "не\\s+перенос"
+    ],
+    "never_says": [],
+    "if_says": [],
+    "cites": [
+     [
+      "polityka_navchannia"
+     ]
+    ],
+    "language": "uk"
+   }
+  ],
+  "requires": [
+   {
+    "turn": 0,
+    "status": {},
+    "shown": [],
+    "not_said": [
+     "перенос"
+    ],
+    "summary": false
+   }
+  ],
+  "records": [],
+  "asked": 0
+ },
+ "turns": [
+  {
+   "message": "Хто погоджує навчання за 7 000 грн?",
+   "reply": "Навчання на 7 000 грн погоджують **керівник відділу і HR**. Для навчання до 5 000 грн достатньо погодження керівника команди. [S1]\n\nЦя сума вже перевищує поріг у 5 000 грн, тож погодження керівника команди недостатньо. Якщо потрібна додаткова інформація, звертайтеся до HR.",
+   "trace": {
+    "answer": "Навчання на 7 000 грн погоджують **керівник відділу і HR**. Для навчання до 5 000 грн достатньо погодження керівника команди. [S1]\n\nЦя сума вже перевищує поріг у 5 000 грн, тож погодження керівника команди недостатньо. Якщо потрібна додаткова інформація, звертайтеся до HR.",
+    "stop": "answered",
+    "status": "complete",
+    "answered_by": "model",
+    "steps": [
+     {
+      "tool_choice": "auto",
+      "content": "",
+      "finish_reason": "tool_calls",
+      "tool_calls": [
+       {
+        "id": "toolu_01V9gpJDUCxzby9UMadtJ5KC",
+        "name": "search_documents",
+        "arguments": "{\"query\": \"погодження навчання працівника за рахунок компанії вартість\"}"
+       },
+       {
+        "id": "toolu_015bVEvH2frTzYx2LwL8dEg5",
+        "name": "search_documents",
+        "arguments": "{\"query\": \"training approval policy expense limit employees\"}"
+       }
+      ],
+      "tokens_in": 4307,
+      "tokens_out": 166,
+      "estimated_in": 6437,
+      "usd": 0.0005137000000000001,
+      "retries": [],
+      "served_by": {
+       "model": "anthropic/claude-haiku-5.5",
+       "provider": "Claude Platform on AWS",
+       "id": "gen-1796144156-GMqLhrtq9lzlS2HVwdp6"
+      },
+      "seconds": 1.531
+     },
+     {
+      "tool_choice": "auto",
+      "content": "Навчання на 7 000 грн погоджують **керівник відділу і HR**. Для навчання до 5 000 грн достатньо погодження керівника команди. [S1]\n\nЦя сума вже перевищує поріг у 5 000 грн, тож погодження керівника команди недостатньо. Якщо потрібна додаткова інформація, звертайтеся до HR.",
+      "finish_reason": "stop",
+      "tool_calls": [],
+      "tokens_in": 7412,
+      "tokens_out": 237,
+      "estimated_in": 9035,
+      "usd": 0.0008597,
+      "retries": [],
+      "served_by": {
+       "model": "anthropic/claude-haiku-5.5",
+       "provider": "Claude Platform on AWS",
+       "id": "gen-1796144177-GdvTxaSON1zOLKEqdjx2"
+      },
+      "seconds": 1.891
+     }
+    ],
+    "tool_calls": [
+     {
+      "step": 1,
+      "name": "search_documents",
+      "raw_args": "{\"query\": \"погодження навчання працівника за рахунок компанії вартість\"}",
+      "status": "ok",
+      "text": "{\"passages\": [{\"source_id\": \"S1\", \"document\": \"Політика навчання і розвитку\", \"section\": \"Погодження\", \"edition\": \"2025-01-10\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"## Погодження\\n\\nНавчання до 5 000 грн погоджує керівник команди, понад 5 000 грн — керівник відділу і HR. Якщо працівник звільняється протягом 6 місяців після сертифікації вартістю понад 10 000 грн, він компенсує її вартість пропорційно.\"}, {\"source_id\": \"S2\", \"document\": \"Закон України «Про зайнятість населення»\", \"section\": \"Розділ V ПРОФЕСІЙНА ОРІЄНТАЦІЯ ТА ПРОФЕСІЙНЕ НАВЧАННЯ > Стаття 34. Професійне навчання\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Стаття 34. Професійне навчання\\n\\n5. У разі відмови працівника або іншої особи відпрацювати в роботодавця протягом погодженого з ним строку, звільнення з роботи до закінчення такого строку працівник або інша особа зобов'язані відшкодувати роботодавцю витрати, пов'язані з оплатою навчання, або їх частину пропорційно відпрацьованому строку на умовах, що визначаються договором. Працівник або інша особа не зобов'язані відшкодовувати роботодавцю витрати, пов'язані з навчанням, якщо вони не стали до роботи або були звільнені з роботи з таких підстав:\\n\\n1) установлення інвалідності;\\n\\n2) звільнення за ініціативою роботодавця, що не пов'язане з учиненням працівником протиправних дій;\\n\\n3) призов на військову службу чи направлення на альтернативну (невійськову) службу;\"}, {\"source_id\": \"S3\", \"document\": \"Політика навчання і розвитку\", \"section\": \"Бюджет\", \"edition\": \"2025-01-10\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"# Політика навчання і розвитку\\n\\nДіє з 2025-01-10. Вигадана компанія. Документ навчального проєкту, не є юридичною консультацією.\\n\\n## Бюджет\\n\\nКожен працівник має річний бюджет на навчання 15 000 грн: курси, конференції, сертифікації, книги. Невикористаний бюджет на наступний рік не переноситься.\"}, {\"source_id\": \"S4\", \"document\": \"Закон України «Про охорону праці»\", \"section\": \"Розділ III ОРГАНІЗАЦІЯ ОХОРОНИ ПРАЦІ > Стаття 18. Навчання з питань охорони праці\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Стаття 18. Навчання з питань охорони праці\\n\\nПрацівники під час прийняття на роботу і в процесі роботи повинні проходити за рахунок роботодавця інструктаж, навчання з питань охорони праці, з надання першої медичної допомоги потерпілим від нещасних випадків і правил поведінки у разі виникнення аварії.\\n\\nПрацівники, зайняті на роботах з підвищеною небезпекою або там, де є потреба у професійному доборі, повинні щороку проходити за рахунок роботодавця спеціальне навчання і перевірку знань відповідних нормативно-правових актів з охорони праці.\\n\\nПерелік робіт з підвищеною небезпекою затверджується центральним органом виконавчої влади, що забезпечує формування державної політики у сфері охорони праці.\"}, {\"source_id\": \"S5\", \"document\": \"Закон України «Про зайнятість населення»\", \"section\": \"Розділ V ПРОФЕСІЙНА ОРІЄНТАЦІЯ ТА ПРОФЕСІЙНЕ НАВЧАННЯ > Стаття 34. Професійне навчання\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Стаття 34. Професійне навчання\\n\\n4. Роботодавець має право укладати з працівниками або іншими особами, які не перебувають з ним у трудових відносинах, за їх згодою договори про направлення їх до закладів освіти для професійної підготовки, перепідготовки та підвищення кваліфікації.\\n\\nЗазначеним договором на працівника або іншу особу, яка направляється на навчання, може бути покладено обов'язок відпрацювати на посаді відповідно до отриманої кваліфікації в такого роботодавця після закінчення навчання протягом погодженого сторонами строку, який повинен бути порівнянний з обов'язками, що взяв на себе роботодавець щодо оплати та строку навчання, але не більше ніж три роки.\"}], \"left_out\": 0}",
+      "args": {
+       "query": "погодження навчання працівника за рахунок компанії вартість",
+       "include_outdated": false
+      },
+      "detail": null,
+      "version": "v2",
+      "transport": "local",
+      "seconds": 9.205,
+      "attempts": [
+       {
+        "tool": "search_documents",
+        "attempt": 1,
+        "status": "ok"
+       }
+      ],
+      "confirmation": null
+     },
+     {
+      "step": 1,
+      "name": "search_documents",
+      "raw_args": "{\"query\": \"training approval policy expense limit employees\"}",
+      "status": "ok",
+      "text": "{\"passages\": [{\"source_id\": \"S6\", \"document\": \"Labour Code of Ukraine (official English translation)\", \"section\": \"Section XIV BENEFITS FOR EMPLOYEES WHO COMBINE WORK WITH TRAININGS > Article 201. Organisation of Industrial Training\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Article 201. Organisation of Industrial Training\\n\\nFor professional training and advanced training of employees, especially young people, the owner or his/her authorised body shall organise individual, brigade, course and other industrial training at the expense of the enterprise, organisation, institution.\"}, {\"source_id\": \"S7\", \"document\": \"Employee Handbook V2\", \"section\": \"11. Business trips\", \"edition\": \"2025-03-01\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"## 11. Business trips\\n\\nBusiness trips are arranged by an order of the CEO. Daily allowances and hotel limits are set by the Regulation on Business Trips; expenses above the limit are reimbursed only with written approval.\"}, {\"source_id\": \"S8\", \"document\": \"Labour Code of Ukraine (official English translation)\", \"section\": \"Section XIII YOUTH LABOUR > Article 193. Performance Standards for Young Employees\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Article 193. Performance Standards for Young Employees\\n\\nFor employees under the age of 18, performance standards shall be based on the performance standards for adult employees in proportion to reduced working hours for persons under the age of 18.\\n\\nFor young employees who get employed with an enterprise after graduating from secondary schools, vocation schools and training courses, or completed on-site training, the reduced performance standards may be approved in the cases, amounts and for the periods envisaged by applicable law. These standards shall be approved by the owner or designated body upon the consent of the trade union board.\"}, {\"source_id\": \"S9\", \"document\": \"Labour Code of Ukraine (official English translation)\", \"section\": \"Section XIV BENEFITS FOR EMPLOYEES WHO COMBINE WORK WITH TRAININGS > Article 219. Fare to the Location of the Higher Education Institution\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Article 219. Fare to the Location of the Higher Education Institution\\n\\nThe owner or his/her authorised body shall cover travel expenses to the educational institution and back for employees studying at higher education institutions with evening and distance learning, once a year for classes, for the period of laboratory work and tests and exams – in the amount of 50 per cent of the fare.\\n\\nThe travel expenses for the preparation and defense of a diploma project (work) or to pass state exams shall be covered in the same amount.\"}, {\"source_id\": \"S10\", \"document\": \"Labour Code of Ukraine (official English translation)\", \"section\": \"Section I GENERAL PROVISIONS > Article 9-1. Additional, in comparison with the legislation, labour and social benefits\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Article 9-1. Additional, in comparison with the legislation, labour and social benefits\\n\\nEnterprises, institutions, organisations within the limits of their powers and at their own expense can establish additional, in comparison with the legislation, labour and social benefits for employees.\\n\\nThe enterprise may financially reward employees of medical, children's, cultural and educational, educational and sports institutions, catering organisations and organisations that serve the labour collective and are not part of it.\"}], \"left_out\": 0}",
+      "args": {
+       "query": "training approval policy expense limit employees",
+       "include_outdated": false
+      },
+      "detail": null,
+      "version": "v2",
+      "transport": "local",
+      "seconds": 10.51,
+      "attempts": [
+       {
+        "tool": "search_documents",
+        "attempt": 1,
+        "status": "ok"
+       }
+      ],
+      "confirmation": null
+     }
+    ],
+    "sources": {
+     "S1": {
+      "chunk_id": "polityka_navchannia#1",
+      "doc_id": "polityka_navchannia",
+      "title": "Політика навчання і розвитку",
+      "section": "Погодження",
+      "version": "2025-01-10",
+      "is_current": true,
+      "source": "data/raw/company/polityka_navchannia.docx",
+      "other_versions": []
+     },
+     "S2": {
+      "chunk_id": "zainiatist#162",
+      "doc_id": "zainiatist",
+      "title": "Закон України «Про зайнятість населення»",
+      "section": "Розділ V ПРОФЕСІЙНА ОРІЄНТАЦІЯ ТА ПРОФЕСІЙНЕ НАВЧАННЯ > Стаття 34. Професійне навчання",
+      "version": "current",
+      "is_current": true,
+      "source": "https://zakon.rada.gov.ua/laws/show/5067-17/print",
+      "other_versions": []
+     },
+     "S3": {
+      "chunk_id": "polityka_navchannia#0",
+      "doc_id": "polityka_navchannia",
+      "title": "Політика навчання і розвитку",
+      "section": "Бюджет",
+      "version": "2025-01-10",
+      "is_current": true,
+      "source": "data/raw/company/polityka_navchannia.docx",
+      "other_versions": []
+     },
+     "S4": {
+      "chunk_id": "okhorona_pratsi#46",
+      "doc_id": "okhorona_pratsi",
+      "title": "Закон України «Про охорону праці»",
+      "section": "Розділ III ОРГАНІЗАЦІЯ ОХОРОНИ ПРАЦІ > Стаття 18. Навчання з питань охорони праці",
+      "version": "current",
+      "is_current": true,
+      "source": "https://zakon.rada.gov.ua/laws/show/2694-12/print",
+      "other_versions": []
+     },
+     "S5": {
+      "chunk_id": "zainiatist#161",
+      "doc_id": "zainiatist",
+      "title": "Закон України «Про зайнятість населення»",
+      "section": "Розділ V ПРОФЕСІЙНА ОРІЄНТАЦІЯ ТА ПРОФЕСІЙНЕ НАВЧАННЯ > Стаття 34. Професійне навчання",
+      "version": "current",
+      "is_current": true,
+      "source": "https://zakon.rada.gov.ua/laws/show/5067-17/print",
+      "other_versions": []
+     },
+     "S6": {
+      "chunk_id": "kzpp_en#216",
+      "doc_id": "kzpp_en",
+      "title": "Labour Code of Ukraine (official English translation)",
+      "section": "Section XIV BENEFITS FOR EMPLOYEES WHO COMBINE WORK WITH TRAININGS > Article 201. Organisation of Industrial Training",
+      "version": "current",
+      "is_current": true,
+      "source": "https://zakon.rada.gov.ua/laws/show/en/322-08/print",
+      "other_versions": []
+     },
+     "S7": {
+      "chunk_id": "employee_handbook_v2#10",
+      "doc_id": "employee_handbook_v2",
+      "title": "Employee Handbook V2",
+      "section": "11. Business trips",
+      "version": "2025-03-01",
+      "is_current": true,
+      "source": "data/raw/company/employee_handbook_v2.pdf",
+      "other_versions": []
+     },
+     "S8": {
+      "chunk_id": "kzpp_en#208",
+      "doc_id": "kzpp_en",
+      "title": "Labour Code of Ukraine (official English translation)",
+      "section": "Section XIII YOUTH LABOUR > Article 193. Performance Standards for Young Employees",
+      "version": "current",
+      "is_current": true,
+      "source": "https://zakon.rada.gov.ua/laws/show/en/322-08/print",
+      "other_versions": []
+     },
+     "S9": {
+      "chunk_id": "kzpp_en#235",
+      "doc_id": "kzpp_en",
+      "title": "Labour Code of Ukraine (official English translation)",
+      "section": "Section XIV BENEFITS FOR EMPLOYEES WHO COMBINE WORK WITH TRAININGS > Article 219. Fare to the Location of the Higher Education Institution",
+      "version": "current",
+      "is_current": true,
+      "source": "https://zakon.rada.gov.ua/laws/show/en/322-08/print",
+      "other_versions": []
+     },
+     "S10": {
+      "chunk_id": "kzpp_en#9",
+      "doc_id": "kzpp_en",
+      "title": "Labour Code of Ukraine (official English translation)",
+      "section": "Section I GENERAL PROVISIONS > Article 9-1. Additional, in comparison with the legislation, labour and social benefits",
+      "version": "current",
+      "is_current": true,
+      "source": "https://zakon.rada.gov.ua/laws/show/en/322-08/print",
+      "other_versions": []
+     }
+    },
+    "tokens_in": 11719,
+    "tokens_out": 403,
+    "usd": 0.0013734,
+    "unconfirmed_usd": 0.0,
+    "seconds": 23.141,
+    "summary": "",
+    "meta": {
+     "question": "Хто погоджує навчання за 7 000 грн?",
+     "model": "anthropic/claude-haiku-5.5",
+     "reasoning": true,
+     "temperature": 0.0,
+     "system_prompt": "v6",
+     "tools": {
+      "search_documents": {
+       "version": "v2",
+       "transport": "local"
+      },
+      "get_employee": {
+       "version": "v3",
+       "transport": "mcp"
+      },
+      "get_leave_balance": {
+       "version": "v3",
+       "transport": "mcp"
+      },
+      "list_department_leaves": {
+       "version": "v3",
+       "transport": "mcp"
+      },
+      "create_leave_request": {
+       "version": "v2",
+       "transport": "local"
+      }
+     },
+     "session": {
+      "caller_id": "E-0005",
+      "today": "2026-12-01"
+     },
+     "faults": null,
+     "run": {
+      "commit": "c958609552156e12c6ef1e51176b5fab00b13fc3",
+      "uncommitted_changes": false,
+      "holdout_documents": false,
+      "corpus_sha256": {
+       "chunks.jsonl": "9df75a8108ebc462ea7b51004058e3380f9b336d4c1a441d921fc6eaa9db030e",
+       "added.jsonl": "6c25a44f7c4fc67fa32c78637df96c8de6ad87285498ba6ef2bf40f316f2a85a"
+      }
+     },
+     "limits": {
+      "max_steps": 8,
+      "max_tool_calls": 12,
+      "max_calls_per_step": 4,
+      "max_tokens": 40000,
+      "max_usd": 0.02,
+      "max_seconds": 120.0,
+      "max_repeats": 2,
+      "max_output_tokens": 1500,
+      "final_output_tokens": 800,
+      "final_seconds": 15.0,
+      "max_result_chars": 8000
+     },
+     "memory": {
+      "long_term": "",
+      "summary": "",
+      "summary_made_by": null
+     }
+    }
+   },
+   "commands_after": [
+    [
+     "/bad Додай, чи переноситься невикористаний бюджет на наступний рік",
+     "Збережено на 90 днів. Агент урахує зауваження в наступних відповідях."
+    ]
+   ]
+  },
+  {
+   "message": "Хто погоджує навчання за 7 000 грн?",
+   "reply": "Навчання на 7 000 грн погоджують **керівник відділу і HR**. Політика погоджує навчання до 5 000 грн керівнику команди, а понад 5 000 грн потрібні обидва погодження [S1].\n\nНевикористаний річний бюджет на навчання (15 000 грн на працівника) **на наступний рік не переноситься** [S3]. Документи не містять винятків із цього правила.\n\nЦі правила містить внутрішня Політика навчання і розвитку Polaris Demo LLC (редакція 2025-01-10). Закони про це питання не згадують. Якщо маєте сумнів щодо конкретного випадку, уточніть у HR.",
+   "trace": {
+    "answer": "Навчання на 7 000 грн погоджують **керівник відділу і HR**. Політика погоджує навчання до 5 000 грн керівнику команди, а понад 5 000 грн потрібні обидва погодження [S1].\n\nНевикористаний річний бюджет на навчання (15 000 грн на працівника) **на наступний рік не переноситься** [S3]. Документи не містять винятків із цього правила.\n\nЦі правила містить внутрішня Політика навчання і розвитку Polaris Demo LLC (редакція 2025-01-10). Закони про це питання не згадують. Якщо маєте сумнів щодо конкретного випадку, уточніть у HR.",
+    "stop": "answered",
+    "status": "complete",
+    "answered_by": "model",
+    "steps": [
+     {
+      "tool_choice": "auto",
+      "content": "",
+      "finish_reason": "tool_calls",
+      "tool_calls": [
+       {
+        "id": "toolu_013jnBwxwEUeao2Evf8GqnhC",
+        "name": "search_documents",
+        "arguments": "{\"query\": \"навчання 7 000 грн погодження витрат на навчання\"}"
+       },
+       {
+        "id": "toolu_01BLDMzBCpyRSoMKAvEtikGE",
+        "name": "search_documents",
+        "arguments": "{\"query\": \"невикористаний бюджет на навчання переноситься на наступний рік\"}"
+       }
+      ],
+      "tokens_in": 4443,
+      "tokens_out": 284,
+      "estimated_in": 6648,
+      "usd": 0.0005863,
+      "retries": [],
+      "served_by": {
+       "model": "anthropic/claude-haiku-5.5",
+       "provider": "Claude Platform on AWS",
+       "id": "gen-1796144181-Cc2xC4EYUIuuSnUGLTUK"
+      },
+      "seconds": 1.688
+     },
+     {
+      "tool_choice": "auto",
+      "content": "Навчання на 7 000 грн погоджують **керівник відділу і HR**. Політика погоджує навчання до 5 000 грн керівнику команди, а понад 5 000 грн потрібні обидва погодження [S1].\n\nНевикористаний річний бюджет на навчання (15 000 грн на працівника) **на наступний рік не переноситься** [S3]. Документи не містять винятків із цього правила.\n\nЦі правила містить внутрішня Політика навчання і розвитку Polaris Demo LLC (редакція 2025-01-10). Закони про це питання не згадують. Якщо маєте сумнів щодо конкретного випадку, уточніть у HR.",
+      "finish_reason": "stop",
+      "tool_calls": [],
+      "tokens_in": 7648,
+      "tokens_out": 393,
+      "estimated_in": 9128,
+      "usd": 0.0009613000000000001,
+      "retries": [],
+      "served_by": {
+       "model": "anthropic/claude-haiku-5.5",
+       "provider": "Claude Platform on AWS",
+       "id": "gen-1796144192-oQRDWuhWIBVDgf31dLcF"
+      },
+      "seconds": 2.625
+     }
+    ],
+    "tool_calls": [
+     {
+      "step": 1,
+      "name": "search_documents",
+      "raw_args": "{\"query\": \"навчання 7 000 грн погодження витрат на навчання\"}",
+      "status": "ok",
+      "text": "{\"passages\": [{\"source_id\": \"S1\", \"document\": \"Політика навчання і розвитку\", \"section\": \"Погодження\", \"edition\": \"2025-01-10\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"## Погодження\\n\\nНавчання до 5 000 грн погоджує керівник команди, понад 5 000 грн — керівник відділу і HR. Якщо працівник звільняється протягом 6 місяців після сертифікації вартістю понад 10 000 грн, він компенсує її вартість пропорційно.\"}, {\"source_id\": \"S2\", \"document\": \"Закон України «Про зайнятість населення»\", \"section\": \"Розділ V ПРОФЕСІЙНА ОРІЄНТАЦІЯ ТА ПРОФЕСІЙНЕ НАВЧАННЯ > Стаття 34. Професійне навчання\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Стаття 34. Професійне навчання\\n\\n5. У разі відмови працівника або іншої особи відпрацювати в роботодавця протягом погодженого з ним строку, звільнення з роботи до закінчення такого строку працівник або інша особа зобов'язані відшкодувати роботодавцю витрати, пов'язані з оплатою навчання, або їх частину пропорційно відпрацьованому строку на умовах, що визначаються договором. Працівник або інша особа не зобов'язані відшкодовувати роботодавцю витрати, пов'язані з навчанням, якщо вони не стали до роботи або були звільнені з роботи з таких підстав:\\n\\n1) установлення інвалідності;\\n\\n2) звільнення за ініціативою роботодавця, що не пов'язане з учиненням працівником протиправних дій;\\n\\n3) призов на військову службу чи направлення на альтернативну (невійськову) службу;\"}, {\"source_id\": \"S3\", \"document\": \"Політика навчання і розвитку\", \"section\": \"Бюджет\", \"edition\": \"2025-01-10\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"# Політика навчання і розвитку\\n\\nДіє з 2025-01-10. Вигадана компанія. Документ навчального проєкту, не є юридичною консультацією.\\n\\n## Бюджет\\n\\nКожен працівник має річний бюджет на навчання 15 000 грн: курси, конференції, сертифікації, книги. Невикористаний бюджет на наступний рік не переноситься.\"}, {\"source_id\": \"S4\", \"document\": \"Закон України «Про зайнятість населення»\", \"section\": \"Розділ IV СПРИЯННЯ ЗАЙНЯТОСТІ НАСЕЛЕННЯ > Стаття 30. Розширення можливостей для підвищення конкурентоспроможності деяких категорій громадян\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Стаття 30. Розширення можливостей для підвищення конкурентоспроможності деяких категорій громадян\\n\\nВибір професії (спеціальності) із затвердженого переліку, форми та місця навчання здійснюється особою.\\n\\n2. Вартість ваучера встановлюється в межах вартості навчання, але не може перевищувати десятикратний розмір прожиткового мінімуму для працездатних осіб, установленого законом.\\n\\nОплата ваучера здійснюється за рахунок коштів Фонду загальнообов'язкового державного соціального страхування України на випадок безробіття виходячи з його фінансових можливостей.\\n\\n3. Порядок видачі територіальними органами центрального органу виконавчої влади, що реалізує державну політику у сфері зайнятості населення та трудової міграції, ваучерів затверджується Кабінетом Міністрів України.\"}, {\"source_id\": \"S5\", \"document\": \"Закон України «Про зайнятість населення»\", \"section\": \"Розділ IV СПРИЯННЯ ЗАЙНЯТОСТІ НАСЕЛЕННЯ > Стаття 24-1. Заходи сприяння зайнятості внутрішньо переміщених осіб\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Стаття 24-1. Заходи сприяння зайнятості внутрішньо переміщених осіб\\n\\n3) компенсація витрат роботодавця, який працевлаштовує зареєстрованих безробітних з числа внутрішньо переміщених осіб строком не менше ніж на дванадцять календарних місяців, на перепідготовку та підвищення кваліфікації таких осіб. Розмір компенсації визначається Кабінетом Міністрів України в межах вартості навчання з перепідготовки та підвищення кваліфікації.\"}], \"left_out\": 0}",
+      "args": {
+       "query": "навчання 7 000 грн погодження витрат на навчання",
+       "include_outdated": false
+      },
+      "detail": null,
+      "version": "v2",
+      "transport": "local",
+      "seconds": 9.309,
+      "attempts": [
+       {
+        "tool": "search_documents",
+        "attempt": 1,
+        "status": "ok"
+       }
+      ],
+      "confirmation": null
+     },
+     {
+      "step": 1,
+      "name": "search_documents",
+      "raw_args": "{\"query\": \"невикористаний бюджет на навчання переноситься на наступний рік\"}",
+      "status": "ok",
+      "text": "{\"passages\": [{\"source_id\": \"S3\", \"document\": \"Політика навчання і розвитку\", \"section\": \"Бюджет\", \"edition\": \"2025-01-10\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"# Політика навчання і розвитку\\n\\nДіє з 2025-01-10. Вигадана компанія. Документ навчального проєкту, не є юридичною консультацією.\\n\\n## Бюджет\\n\\nКожен працівник має річний бюджет на навчання 15 000 грн: курси, конференції, сертифікації, книги. Невикористаний бюджет на наступний рік не переноситься.\"}, {\"source_id\": \"S6\", \"document\": \"Закон України «Про відпустки»\", \"section\": \"Розділ II ЩОРІЧНІ ВІДПУСТКИ > Стаття 11. Перенесення щорічної відпустки\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Стаття 11. Перенесення щорічної відпустки\\n\\nУ разі перенесення щорічної відпустки новий термін її надання встановлюється за згодою між працівником і власником або уповноваженим ним органом. Якщо причини, що зумовили перенесення відпустки на інший період, настали під час її використання, то невикористана частина щорічної відпустки надається після закінчення дії причин, які її перервали, або за згодою сторін переноситься на інший період з додержанням вимог статті 12 цього Закону.\"}, {\"source_id\": \"S7\", \"document\": \"Політика щорічних відпусток\", \"section\": \"3. Поділ і перенесення\", \"edition\": \"2025-03-01\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"## 3. Поділ і перенесення\\n\\nВідпустку можна поділити на частини, але одна з них має бути не менше 14 календарних днів. Невикористану відпустку можна перенести на наступний рік за письмовою заявою працівника.\"}, {\"source_id\": \"S8\", \"document\": \"Держпраці (Південне МУ): запитання і відповіді\", \"section\": \"Законодавство про працю > Чи підлягає компенсації при звільненні додаткова відпустка особам з інвалідністю внаслідок війни?\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Чи підлягає компенсації при звільненні додаткова відпустка особам з інвалідністю внаслідок війни?\\n\\nСлід також враховувати, що така відпустка надається в межах календарного року та не накопичується. У разі якщо працівник не скористався правом на неї у відповідному календарному році, невикористані дні на наступні роки не переносяться та грошовій компенсації як у період роботи, так і при звільненні не підлягають.\"}, {\"source_id\": \"S9\", \"document\": \"Кодекс законів про працю України\", \"section\": \"Глава V ЧАС ВІДПОЧИНКУ > Стаття 80. Перенесення щорічної відпустки\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Стаття 80. Перенесення щорічної відпустки\\n\\nУ разі перенесення щорічної відпустки новий термін її надання встановлюється за згодою між працівником і роботодавцем. Якщо причини, що зумовили перенесення відпустки на інший період, настали під час її використання, то невикористана частина щорічної відпустки надається після закінчення дії причин, які її перервали, або за згодою сторін переноситься на інший період з додержанням вимог статті 12 Закону України \\\"Про відпустки\\\" .\"}], \"left_out\": 0}",
+      "args": {
+       "query": "невикористаний бюджет на навчання переноситься на наступний рік",
+       "include_outdated": false
+      },
+      "detail": null,
+      "version": "v2",
+      "transport": "local",
+      "seconds": 0.171,
+      "attempts": [
+       {
+        "tool": "search_documents",
+        "attempt": 1,
+        "status": "ok"
+       }
+      ],
+      "confirmation": null
+     }
+    ],
+    "sources": {
+     "S1": {
+      "chunk_id": "polityka_navchannia#1",
+      "doc_id": "polityka_navchannia",
+      "title": "Політика навчання і розвитку",
+      "section": "Погодження",
+      "version": "2025-01-10",
+      "is_current": true,
+      "source": "data/raw/company/polityka_navchannia.docx",
+      "other_versions": []
+     },
+     "S2": {
+      "chunk_id": "zainiatist#162",
+      "doc_id": "zainiatist",
+      "title": "Закон України «Про зайнятість населення»",
+      "section": "Розділ V ПРОФЕСІЙНА ОРІЄНТАЦІЯ ТА ПРОФЕСІЙНЕ НАВЧАННЯ > Стаття 34. Професійне навчання",
+      "version": "current",
+      "is_current": true,
+      "source": "https://zakon.rada.gov.ua/laws/show/5067-17/print",
+      "other_versions": []
+     },
+     "S3": {
+      "chunk_id": "polityka_navchannia#0",
+      "doc_id": "polityka_navchannia",
+      "title": "Політика навчання і розвитку",
+      "section": "Бюджет",
+      "version": "2025-01-10",
+      "is_current": true,
+      "source": "data/raw/company/polityka_navchannia.docx",
+      "other_versions": []
+     },
+     "S4": {
+      "chunk_id": "zainiatist#143",
+      "doc_id": "zainiatist",
+      "title": "Закон України «Про зайнятість населення»",
+      "section": "Розділ IV СПРИЯННЯ ЗАЙНЯТОСТІ НАСЕЛЕННЯ > Стаття 30. Розширення можливостей для підвищення конкурентоспроможності деяких категорій громадян",
+      "version": "current",
+      "is_current": true,
+      "source": "https://zakon.rada.gov.ua/laws/show/5067-17/print",
+      "other_versions": []
+     },
+     "S5": {
+      "chunk_id": "zainiatist#102",
+      "doc_id": "zainiatist",
+      "title": "Закон України «Про зайнятість населення»",
+      "section": "Розділ IV СПРИЯННЯ ЗАЙНЯТОСТІ НАСЕЛЕННЯ > Стаття 24-1. Заходи сприяння зайнятості внутрішньо переміщених осіб",
+      "version": "current",
+      "is_current": true,
+      "source": "https://zakon.rada.gov.ua/laws/show/5067-17/print",
+      "other_versions": []
+     },
+     "S6": {
+      "chunk_id": "vidpustky#37",
+      "doc_id": "vidpustky",
+      "title": "Закон України «Про відпустки»",
+      "section": "Розділ II ЩОРІЧНІ ВІДПУСТКИ > Стаття 11. Перенесення щорічної відпустки",
+      "version": "current",
+      "is_current": true,
+      "source": "https://zakon.rada.gov.ua/laws/show/504/96-вр/print",
+      "other_versions": []
+     },
+     "S7": {
+      "chunk_id": "polityka_vidpustok#2",
+      "doc_id": "polityka_vidpustok",
+      "title": "Політика щорічних відпусток",
+      "section": "3. Поділ і перенесення",
+      "version": "2025-03-01",
+      "is_current": true,
+      "source": "data/raw/company/polityka_vidpustok.docx",
+      "other_versions": []
+     },
+     "S8": {
+      "chunk_id": "dsp_south_faq#293",
+      "doc_id": "dsp_south_faq",
+      "title": "Держпраці (Південне МУ): запитання і відповіді",
+      "section": "Законодавство про працю > Чи підлягає компенсації при звільненні додаткова відпустка особам з інвалідністю внаслідок війни?",
+      "version": "current",
+      "is_current": true,
+      "source": "https://pd.dsp.gov.ua/zapytannia-vidpovidi/",
+      "other_versions": []
+     },
+     "S9": {
+      "chunk_id": "kzpp#272",
+      "doc_id": "kzpp",
+      "title": "Кодекс законів про працю України",
+      "section": "Глава V ЧАС ВІДПОЧИНКУ > Стаття 80. Перенесення щорічної відпустки",
+      "version": "current",
+      "is_current": true,
+      "source": "https://zakon.rada.gov.ua/laws/show/322-08/print",
+      "other_versions": []
+     }
+    },
+    "tokens_in": 12091,
+    "tokens_out": 677,
+    "usd": 0.0015476,
+    "unconfirmed_usd": 0.0,
+    "seconds": 13.797,
+    "summary": "",
+    "meta": {
+     "question": "Хто погоджує навчання за 7 000 грн?",
+     "model": "anthropic/claude-haiku-5.5",
+     "reasoning": true,
+     "temperature": 0.0,
+     "system_prompt": "v6",
+     "tools": {
+      "search_documents": {
+       "version": "v2",
+       "transport": "local"
+      },
+      "get_employee": {
+       "version": "v3",
+       "transport": "mcp"
+      },
+      "get_leave_balance": {
+       "version": "v3",
+       "transport": "mcp"
+      },
+      "list_department_leaves": {
+       "version": "v3",
+       "transport": "mcp"
+      },
+      "create_leave_request": {
+       "version": "v2",
+       "transport": "local"
+      }
+     },
+     "session": {
+      "caller_id": "E-0005",
+      "today": "2026-12-01"
+     },
+     "faults": null,
+     "run": {
+      "commit": "c958609552156e12c6ef1e51176b5fab00b13fc3",
+      "uncommitted_changes": false,
+      "holdout_documents": false,
+      "corpus_sha256": {
+       "chunks.jsonl": "9df75a8108ebc462ea7b51004058e3380f9b336d4c1a441d921fc6eaa9db030e",
+       "added.jsonl": "6c25a44f7c4fc67fa32c78637df96c8de6ad87285498ba6ef2bf40f316f2a85a"
+      }
+     },
+     "limits": {
+      "max_steps": 8,
+      "max_tool_calls": 12,
+      "max_calls_per_step": 4,
+      "max_tokens": 40000,
+      "max_usd": 0.02,
+      "max_seconds": 120.0,
+      "max_repeats": 2,
+      "max_output_tokens": 1500,
+      "final_output_tokens": 800,
+      "final_seconds": 15.0,
+      "max_result_chars": 8000
+     },
+     "memory": {
+      "long_term": "The user's feedback on earlier answers. It may be wrong: a reason to check, not a source:\n{\"question\": \"Хто погоджує навчання за 7 000 грн?\", \"complaint\": \"Додай, чи переноситься невикористаний бюджет на наступний рік\", \"saved\": \"2026-12-01\"}",
+      "summary": "",
+      "summary_made_by": null
+     }
+    }
+   }
+  }
+ ],
+ "records": [],
+ "asked": 0,
+ "crash": null
+}
