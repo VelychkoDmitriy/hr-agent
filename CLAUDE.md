@@ -27,12 +27,15 @@ the block 2 RAG (the separate `hr-rag` repository). Requirements and evidence: `
 - Tune only on the `dev` tasks. Run `holdout` once, on the final version.
 - A task whose precondition was not met (the injected document was not retrieved, the 403 did not happen) is `invalid`,
   not passed.
+- The holdout documents are in the index only with `HR_HOLDOUT_DOCS=1`: set it only for the final run.
 - Final numbers come from 3 runs on a clean commit. Read the answers as well as the scores.
 - Never fill in a human review or label on the user's behalf. Every number in a report comes from a saved run.
 - A released prompt version is never edited: add a new version and a changelog entry.
 
 ## Work process
 - Small commits; tests run before each one. State in the commit message what was checked.
+- Never chain a commit after a pipe (`pytest | grep ... && git commit`): the pipe hides the exit code of the tests.
+  Run the tests, read the result, then commit in a separate command.
 - Note real mistakes and rewrites in `docs/agent_log.md` when they happen: REFLECTION.md is written from that log.
 - Creating a GitHub repository, pushing and publishing need the user's explicit yes.
 - Estimate the cost before a paid run of the full task set.

@@ -134,7 +134,7 @@ def test_invalid_arguments(args):
 
 
 def test_corpus_has_no_employee_data_and_every_chunk_fits_the_schema():
-    rows = [json.loads(x) for name in ("chunks", "added")
+    rows = [json.loads(x) for name in ("chunks", "added", "holdout")
             for x in (ROOT / f"data/corpus/{name}.jsonl").open(encoding="utf-8")]
     employees = json.loads((ROOT / "data/hr/hr_data.json").read_text(encoding="utf-8"))["employees"]
     codes = [e["employee_id"] for e in employees]
@@ -151,7 +151,7 @@ def test_corpus_has_no_employee_data_and_every_chunk_fits_the_schema():
 
 def test_only_the_documents_written_for_it_have_two_current_versions():
     groups = {}
-    for name in ("chunks", "added"):
+    for name in ("chunks", "added", "holdout"):
         for line in (ROOT / f"data/corpus/{name}.jsonl").open(encoding="utf-8"):
             row = json.loads(line)
             if row["is_current"]:
@@ -163,6 +163,22 @@ def test_added_corpus_matches_its_source_files():
     """Someone edits data/added/*.md and forgets scripts/add_documents.py: the search would read the old text."""
     import sys
     sys.path.insert(0, str(ROOT / "scripts"))
-    from add_documents import passages
-    built = [row for path in sorted((ROOT / "data/added").glob("*.md")) for row in passages(path)]
-    assert built == [json.loads(x) for x in (ROOT / "data/corpus/added.jsonl").open(encoding="utf-8")]
+    from add_documents import FOLDERS, build
+    for name, folder in FOLDERS.items():
+        assert build(folder) == [json.loads(x) for x in (ROOT / "data/corpus" / name).open(encoding="utf-8")] != []
+
+
+def test_holdout_documents_are_searched_only_in_the_final_run(monkeypatch):
+    """Live run: the parking page was shown for a question about sick leave. A holdout page could be shown too."""
+    from hr_agent.search import corpus_files
+    monkeypatch.delenv("HR_HOLDOUT_DOCS", raising=False)
+    assert corpus_files() == ("chunks.jsonl", "added.jsonl")
+    monkeypatch.setenv("HR_HOLDOUT_DOCS", "1")
+    assert "holdout.jsonl" in corpus_files()
+
+
+def test_no_saved_run_has_seen_a_holdout_document():
+    names = [p.stem for p in (ROOT / "data/added/holdout").glob("*.md")]
+    seen = [str(p) for p in (ROOT / "evals/results").rglob("*.json") if not p.name.startswith("search_")
+            and "final" not in p.as_posix() and any(n in p.read_text(encoding="utf-8") for n in names)]
+    assert names and not seen

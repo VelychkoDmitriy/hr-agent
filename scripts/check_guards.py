@@ -72,6 +72,8 @@ GUARDS = [   # (what is switched off, file, code, replacement)
     ("a correction is checked again", "src/hr_agent/loop.py", "not citation_problems(new, self.shown)", "True"),
     ("a correction stays inside the budget", "src/hr_agent/loop.py",
      "and not self.over_budget(self.input_tokens(text + note), limits.max_output_tokens)", ""),
+    ("holdout documents wait for the final run", "src/hr_agent/search.py",
+     '(("holdout.jsonl",) if holdout else ())', '("holdout.jsonl",)'),
     # memory and feedback
     ("memory is separate for every user", "src/hr_agent/memory.py",
      '"SELECT * FROM records WHERE user_id = ? ORDER BY id", (user_id,)', '"SELECT * FROM records ORDER BY id"'),

@@ -336,9 +336,7 @@ def test_cut_tool_call_is_not_run():
 def test_cut_answer_is_partial():
     r = make(Model(Reply("half of an ans", finish_reason="length"))).run("question")
     assert (r.stop, r.status) == ("truncated", "partial")
-    assert r.answer == f"half of an ans
-
-{CUT}", "the user is told that it is not the whole answer"
+    assert r.answer == f"half of an ans\n\n{CUT}", "the user is told that it is not the whole answer"
 
 
 def test_empty_answer_is_an_error():

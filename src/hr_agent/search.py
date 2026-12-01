@@ -11,6 +11,7 @@ Embeddings are cached in data/index/ by chunk content, so the index is rebuilt i
 import atexit
 import hashlib
 import json
+import os
 import re
 from dataclasses import dataclass
 from functools import lru_cache
@@ -169,8 +170,16 @@ class Hit:
     rank: int
 
 
+def corpus_files(holdout: bool | None = None) -> tuple[str, ...]:
+    """The holdout documents are searched only in the final run (HR_HOLDOUT_DOCS=1)."""
+    if holdout is None:
+        holdout = os.environ.get("HR_HOLDOUT_DOCS") == "1"
+    return ("chunks.jsonl", "added.jsonl") + (("holdout.jsonl",) if holdout else ())
+
+
 class Index:
-    def __init__(self, chunks_files: tuple[str, ...] = ("chunks.jsonl", "added.jsonl"), name: str = "structure"):
+    def __init__(self, chunks_files: tuple[str, ...] | None = None, name: str = "structure"):
+        chunks_files = chunks_files or corpus_files()
         self.chunks = [json.loads(l) for f in chunks_files for l in (PROCESSED / f).open(encoding="utf-8")]
         self.current: dict[str, set[str]] = {}       # version group -> its documents that are marked as current
         for c in self.chunks:

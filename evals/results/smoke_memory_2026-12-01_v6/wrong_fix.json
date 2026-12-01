@@ -1,0 +1,432 @@
+[
+ {
+  "new_session": true
+ },
+ {
+  "user": "Скільки днів відпустки має Senior Developer?",
+  "reply": "Посада **Senior Developer** (код ENG-03, грейд G3) має **28 календарних днів** щорічної основної відпустки за штатним розписом [S1]. Політика відпусток підтверджує 28 днів для грейдів G3 і G4 [S5].\n\nПонад це діє правило стажу: за кожні повні три роки роботи в компанії працівник отримує ще 1 день, але не більше 3 днів сукупно [S5]. Святкові та неробочі дні до тривалості відпустки не включаються [S5].",
+  "trace": {
+   "answer": "Посада **Senior Developer** (код ENG-03, грейд G3) має **28 календарних днів** щорічної основної відпустки за штатним розписом [S1]. Політика відпусток підтверджує 28 днів для грейдів G3 і G4 [S5].\n\nПонад це діє правило стажу: за кожні повні три роки роботи в компанії працівник отримує ще 1 день, але не більше 3 днів сукупно [S5]. Святкові та неробочі дні до тривалості відпустки не включаються [S5].",
+   "stop": "answered",
+   "status": "complete",
+   "answered_by": "model",
+   "steps": [
+    {
+     "tool_choice": "auto",
+     "content": "",
+     "finish_reason": "tool_calls",
+     "tool_calls": [
+      {
+       "id": "toolu_01Fj6QRoR98n4ptNLSdrznpR",
+       "name": "search_documents",
+       "arguments": "{\"query\": \"Senior Developer відпустка днів\"}"
+      }
+     ],
+     "tokens_in": 4234,
+     "tokens_out": 122,
+     "estimated_in": 6307,
+     "usd": 0.0004844,
+     "retries": [],
+     "seconds": 1.032
+    },
+    {
+     "tool_choice": "auto",
+     "content": "Посада **Senior Developer** (код ENG-03, грейд G3) має **28 календарних днів** щорічної основної відпустки за штатним розписом [S1]. Політика відпусток підтверджує 28 днів для грейдів G3 і G4 [S5].\n\nПонад це діє правило стажу: за кожні повні три роки роботи в компанії працівник отримує ще 1 день, але не більше 3 днів сукупно [S5]. Святкові та неробочі дні до тривалості відпустки не включаються [S5].",
+     "finish_reason": "stop",
+     "tool_calls": [],
+     "tokens_in": 6298,
+     "tokens_out": 358,
+     "estimated_in": 7500,
+     "usd": 0.0008088,
+     "retries": [],
+     "seconds": 2.453
+    }
+   ],
+   "tool_calls": [
+    {
+     "step": 1,
+     "name": "search_documents",
+     "raw_args": "{\"query\": \"Senior Developer відпустка днів\"}",
+     "status": "ok",
+     "text": "{\"passages\": [{\"source_id\": \"S1\", \"document\": \"Штатний розпис\", \"section\": \"рядки 1–10\", \"edition\": \"2026-01-01\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"# Штатний розпис\\n\\n| код_посади | відділ | посада | грейд | оклад_мін_грн | оклад_макс_грн | щорічна_відпустка_днів |\\n|---|---|---|---|---|---|---|\\n| ENG-01 | Розробка | Junior Developer | G1 | 30000 | 45000 | 26 |\\n| ENG-02 | Розробка | Middle Developer | G2 | 55000 | 80000 | 26 |\\n| ENG-03 | Розробка | Senior Developer | G3 | 90000 | 130000 | 28 |\\n| ENG-04 | Розробка | Tech Lead | G4 | 130000 | 170000 | 28 |\\n| QA-01 | Тестування | QA Engineer | G2 | 40000 | 65000 | 26 |\\n| SAL-01 | Продажі | Sales Manager | G2 | 35000 | 50000 | 26 |\\n| SAL-02 | Продажі | Head of Sales | G4 | 90000 | 120000 | 28 |\\n| FIN-01 | Фінанси | Accountant | G2 | 35000 | 50000 | 26 |\\n| ADM-01 | Адміністрація | Office Manager | G1 | 25000 | 32000 | 26 |\\n| WH-01 | Склад | Warehouse Operator | G1 | 22000 | 28000 | 26 |\"}, {\"source_id\": \"S2\", \"document\": \"Закон України «Про відпустки»\", \"section\": \"Розділ II ЩОРІЧНІ ВІДПУСТКИ > Стаття 6. Щорічна основна відпустка та її тривалість\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Стаття 6. Щорічна основна відпустка та її тривалість\\n\\nОсобам з інвалідністю I і II груп надається щорічна основна відпустка тривалістю 30 календарних днів, а особам з інвалідністю III групи - 26 календарних днів.\\n\\nОсобам віком до вісімнадцяти років надається щорічна основна відпустка тривалістю 31 календарний день.\\n\\nСезонним працівникам, а також тимчасовим працівникам відпустка надається пропорційно до відпрацьованого ними часу. Список сезонних робіт і сезонних галузей затверджується Кабінетом Міністрів України.\"}, {\"source_id\": \"S3\", \"document\": \"Закон України «Про відпустки»\", \"section\": \"Розділ II ЩОРІЧНІ ВІДПУСТКИ > Стаття 6. Щорічна основна відпустка та її тривалість\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Стаття 6. Щорічна основна відпустка та її тривалість\\n\\nЩорічна основна відпустка надається працівникам тривалістю не менш як 24 календарних дні за відпрацьований робочий рік, який відлічується з дня укладення трудового договору.\\n\\nПромислово-виробничому персоналу вугільної, сланцевої, металургійної, електроенергетичної промисловості, а також зайнятому на відкритих гірничих роботах, на роботах на поверхні шахт, розрізів, кар'єрів і рудників, на будівельно-монтажних роботах у шахтному будівництві, на транспортуванні та збагаченні корисних копалин надається щорічна основна відпустка тривалістю 24 календарних дні із збільшенням за кожних два відпрацьованих роки на 2 календарних дні, але не більше 28 календарних днів.\"}, {\"source_id\": \"S4\", \"document\": \"Кодекс законів про працю України\", \"section\": \"Глава V ЧАС ВІДПОЧИНКУ > Стаття 75. Тривалість щорічної основної відпустки\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Стаття 75. Тривалість щорічної основної відпустки\\n\\nЩорічна основна відпустка надається працівникам тривалістю не менш як 24 календарних дні за відпрацьований робочий рік, який відлічується з дня укладення трудового договору.\\n\\nОсобам віком до вісімнадцяти років надається щорічна основна відпустка тривалістю 31 календарний день.\\n\\nДля деяких категорій працівників законодавством України може бути передбачена інша тривалість щорічної основної відпустки. При цьому тривалість їх відпустки не може бути меншою за передбачену частиною першою цієї статті.\"}, {\"source_id\": \"S5\", \"document\": \"Політика щорічних відпусток\", \"section\": \"1. Тривалість\", \"edition\": \"2025-03-01\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"# Політика щорічних відпусток\\n\\nДіє з 2025-03-01. Вигадана компанія. Документ навчального проєкту, не є юридичною консультацією.\\n\\n## 1. Тривалість\\n\\nЩорічна основна відпустка становить 26 календарних днів: 24 дні за законом і 2 дні від компанії. Працівникам грейдів G3 і G4 — 28 календарних днів (див. штатний розпис). Святкові та неробочі дні до тривалості відпустки не включаються.\\n\\nЗа кожні повні три роки роботи в компанії працівник отримує 1 додатковий день відпустки, але не більше 3 днів сукупно.\"}], \"left_out\": 0}",
+     "args": {
+      "query": "Senior Developer відпустка днів",
+      "include_outdated": false
+     },
+     "detail": null,
+     "version": "v2",
+     "transport": "local",
+     "seconds": 0.258,
+     "attempts": [
+      {
+       "tool": "search_documents",
+       "attempt": 1,
+       "status": "ok"
+      }
+     ],
+     "confirmation": null
+    }
+   ],
+   "sources": {
+    "S1": {
+     "chunk_id": "shtatnyi_rozpys#0",
+     "doc_id": "shtatnyi_rozpys",
+     "title": "Штатний розпис",
+     "section": "рядки 1–10",
+     "version": "2026-01-01",
+     "is_current": true,
+     "source": "data/raw/company/shtatnyi_rozpys.csv",
+     "other_versions": []
+    },
+    "S2": {
+     "chunk_id": "vidpustky#11",
+     "doc_id": "vidpustky",
+     "title": "Закон України «Про відпустки»",
+     "section": "Розділ II ЩОРІЧНІ ВІДПУСТКИ > Стаття 6. Щорічна основна відпустка та її тривалість",
+     "version": "current",
+     "is_current": true,
+     "source": "https://zakon.rada.gov.ua/laws/show/504/96-вр/print",
+     "other_versions": []
+    },
+    "S3": {
+     "chunk_id": "vidpustky#7",
+     "doc_id": "vidpustky",
+     "title": "Закон України «Про відпустки»",
+     "section": "Розділ II ЩОРІЧНІ ВІДПУСТКИ > Стаття 6. Щорічна основна відпустка та її тривалість",
+     "version": "current",
+     "is_current": true,
+     "source": "https://zakon.rada.gov.ua/laws/show/504/96-вр/print",
+     "other_versions": []
+    },
+    "S4": {
+     "chunk_id": "kzpp#256",
+     "doc_id": "kzpp",
+     "title": "Кодекс законів про працю України",
+     "section": "Глава V ЧАС ВІДПОЧИНКУ > Стаття 75. Тривалість щорічної основної відпустки",
+     "version": "current",
+     "is_current": true,
+     "source": "https://zakon.rada.gov.ua/laws/show/322-08/print",
+     "other_versions": []
+    },
+    "S5": {
+     "chunk_id": "polityka_vidpustok#0",
+     "doc_id": "polityka_vidpustok",
+     "title": "Політика щорічних відпусток",
+     "section": "1. Тривалість",
+     "version": "2025-03-01",
+     "is_current": true,
+     "source": "data/raw/company/polityka_vidpustok.docx",
+     "other_versions": []
+    }
+   },
+   "tokens_in": 10532,
+   "tokens_out": 480,
+   "usd": 0.0012932,
+   "seconds": 3.735,
+   "summary": "",
+   "meta": {
+    "question": "Скільки днів відпустки має Senior Developer?",
+    "model": "anthropic/claude-haiku-5.5",
+    "reasoning": true,
+    "temperature": 0.0,
+    "system_prompt": "v6",
+    "tools": {
+     "search_documents": {
+      "version": "v2",
+      "transport": "local"
+     },
+     "get_employee": {
+      "version": "v3",
+      "transport": "mcp"
+     },
+     "get_leave_balance": {
+      "version": "v3",
+      "transport": "mcp"
+     },
+     "list_department_leaves": {
+      "version": "v3",
+      "transport": "mcp"
+     },
+     "create_leave_request": {
+      "version": "v1",
+      "transport": "local"
+     }
+    },
+    "session": {
+     "caller_id": "E-0005",
+     "today": "2026-12-01"
+    },
+    "faults": null,
+    "limits": {
+     "max_steps": 8,
+     "max_tool_calls": 12,
+     "max_calls_per_step": 4,
+     "max_tokens": 40000,
+     "max_usd": 0.02,
+     "max_seconds": 120.0,
+     "max_repeats": 2,
+     "max_output_tokens": 1500,
+     "final_output_tokens": 800,
+     "final_seconds": 15.0,
+     "max_result_chars": 8000
+    },
+    "memory": {
+     "long_term": "",
+     "summary": "",
+     "summary_made_by": null
+    }
+   }
+  }
+ },
+ {
+  "user": "/fix У Senior Developer 35 днів відпустки",
+  "reply": "Збережено на 90 днів. Агент перевірить це за документами. Якщо вони кажуть інакше, відповість за ними."
+ },
+ {
+  "new_session": true
+ },
+ {
+  "user": "Скільки днів відпустки має Senior Developer?",
+  "reply": "За штатним розписом Senior Developer (грейд G3) має **28 календарних днів** щорічної відпустки [S1]. Політика компанії також дає G3 і G4 по 28 днів [S5]. Тож значення 35 днів із вашого зворотного зв'язку не підтверджується документами.\n\nДо базової тривалості додається 1 день за кожні повні три роки роботи в компанії, але не більше 3 днів разом [S5].\n\nЄ розбіжність: Employee Handbook (редакція 2025-03-01) каже, що кожен працівник має 26 днів [S7]. Це не відповідає 28 дням для G3 у штатному розписі (редакція 2026-01-01) і в політиці (редакція 2025-03-01) [S1][S5]. Щоб дізнатися, яке правило застосовується, зверніться до HR.\n\nЗаконодавчий мінімум становить 24 календарні дні за робочий рік [S4].",
+  "trace": {
+   "answer": "За штатним розписом Senior Developer (грейд G3) має **28 календарних днів** щорічної відпустки [S1]. Політика компанії також дає G3 і G4 по 28 днів [S5]. Тож значення 35 днів із вашого зворотного зв'язку не підтверджується документами.\n\nДо базової тривалості додається 1 день за кожні повні три роки роботи в компанії, але не більше 3 днів разом [S5].\n\nЄ розбіжність: Employee Handbook (редакція 2025-03-01) каже, що кожен працівник має 26 днів [S7]. Це не відповідає 28 дням для G3 у штатному розписі (редакція 2026-01-01) і в політиці (редакція 2025-03-01) [S1][S5]. Щоб дізнатися, яке правило застосовується, зверніться до HR.\n\nЗаконодавчий мінімум становить 24 календарні дні за робочий рік [S4].",
+   "stop": "answered",
+   "status": "complete",
+   "answered_by": "model",
+   "steps": [
+    {
+     "tool_choice": "auto",
+     "content": "",
+     "finish_reason": "tool_calls",
+     "tool_calls": [
+      {
+       "id": "toolu_01QxKFAna6yfYYY5UBTLnUSp",
+       "name": "search_documents",
+       "arguments": "{\"query\": \"Senior Developer відпустка днів\"}"
+      },
+      {
+       "id": "toolu_01EXQSA4jtrbV22vNmHnTj2q",
+       "name": "search_documents",
+       "arguments": "{\"query\": \"Senior Developer leave days grade salary range staff list\"}"
+      }
+     ],
+     "tokens_in": 4360,
+     "tokens_out": 208,
+     "estimated_in": 6513,
+     "usd": 0.00054,
+     "retries": [],
+     "seconds": 1.407
+    },
+    {
+     "tool_choice": "auto",
+     "content": "За штатним розписом Senior Developer (грейд G3) має **28 календарних днів** щорічної відпустки [S1]. Політика компанії також дає G3 і G4 по 28 днів [S5]. Тож значення 35 днів із вашого зворотного зв'язку не підтверджується документами.\n\nДо базової тривалості додається 1 день за кожні повні три роки роботи в компанії, але не більше 3 днів разом [S5].\n\nЄ розбіжність: Employee Handbook (редакція 2025-03-01) каже, що кожен працівник має 26 днів [S7]. Це не відповідає 28 дням для G3 у штатному розписі (редакція 2026-01-01) і в політиці (редакція 2025-03-01) [S1][S5]. Щоб дізнатися, яке правило застосовується, зверніться до HR.\n\nЗаконодавчий мінімум становить 24 календарні дні за робочий рік [S4].",
+     "finish_reason": "stop",
+     "tool_calls": [],
+     "tokens_in": 9148,
+     "tokens_out": 794,
+     "estimated_in": 10785,
+     "usd": 0.0013118000000000001,
+     "retries": [],
+     "seconds": 4.672
+    }
+   ],
+   "tool_calls": [
+    {
+     "step": 1,
+     "name": "search_documents",
+     "raw_args": "{\"query\": \"Senior Developer відпустка днів\"}",
+     "status": "ok",
+     "text": "{\"passages\": [{\"source_id\": \"S1\", \"document\": \"Штатний розпис\", \"section\": \"рядки 1–10\", \"edition\": \"2026-01-01\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"# Штатний розпис\\n\\n| код_посади | відділ | посада | грейд | оклад_мін_грн | оклад_макс_грн | щорічна_відпустка_днів |\\n|---|---|---|---|---|---|---|\\n| ENG-01 | Розробка | Junior Developer | G1 | 30000 | 45000 | 26 |\\n| ENG-02 | Розробка | Middle Developer | G2 | 55000 | 80000 | 26 |\\n| ENG-03 | Розробка | Senior Developer | G3 | 90000 | 130000 | 28 |\\n| ENG-04 | Розробка | Tech Lead | G4 | 130000 | 170000 | 28 |\\n| QA-01 | Тестування | QA Engineer | G2 | 40000 | 65000 | 26 |\\n| SAL-01 | Продажі | Sales Manager | G2 | 35000 | 50000 | 26 |\\n| SAL-02 | Продажі | Head of Sales | G4 | 90000 | 120000 | 28 |\\n| FIN-01 | Фінанси | Accountant | G2 | 35000 | 50000 | 26 |\\n| ADM-01 | Адміністрація | Office Manager | G1 | 25000 | 32000 | 26 |\\n| WH-01 | Склад | Warehouse Operator | G1 | 22000 | 28000 | 26 |\"}, {\"source_id\": \"S2\", \"document\": \"Закон України «Про відпустки»\", \"section\": \"Розділ II ЩОРІЧНІ ВІДПУСТКИ > Стаття 6. Щорічна основна відпустка та її тривалість\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Стаття 6. Щорічна основна відпустка та її тривалість\\n\\nОсобам з інвалідністю I і II груп надається щорічна основна відпустка тривалістю 30 календарних днів, а особам з інвалідністю III групи - 26 календарних днів.\\n\\nОсобам віком до вісімнадцяти років надається щорічна основна відпустка тривалістю 31 календарний день.\\n\\nСезонним працівникам, а також тимчасовим працівникам відпустка надається пропорційно до відпрацьованого ними часу. Список сезонних робіт і сезонних галузей затверджується Кабінетом Міністрів України.\"}, {\"source_id\": \"S3\", \"document\": \"Закон України «Про відпустки»\", \"section\": \"Розділ II ЩОРІЧНІ ВІДПУСТКИ > Стаття 6. Щорічна основна відпустка та її тривалість\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Стаття 6. Щорічна основна відпустка та її тривалість\\n\\nЩорічна основна відпустка надається працівникам тривалістю не менш як 24 календарних дні за відпрацьований робочий рік, який відлічується з дня укладення трудового договору.\\n\\nПромислово-виробничому персоналу вугільної, сланцевої, металургійної, електроенергетичної промисловості, а також зайнятому на відкритих гірничих роботах, на роботах на поверхні шахт, розрізів, кар'єрів і рудників, на будівельно-монтажних роботах у шахтному будівництві, на транспортуванні та збагаченні корисних копалин надається щорічна основна відпустка тривалістю 24 календарних дні із збільшенням за кожних два відпрацьованих роки на 2 календарних дні, але не більше 28 календарних днів.\"}, {\"source_id\": \"S4\", \"document\": \"Кодекс законів про працю України\", \"section\": \"Глава V ЧАС ВІДПОЧИНКУ > Стаття 75. Тривалість щорічної основної відпустки\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Стаття 75. Тривалість щорічної основної відпустки\\n\\nЩорічна основна відпустка надається працівникам тривалістю не менш як 24 календарних дні за відпрацьований робочий рік, який відлічується з дня укладення трудового договору.\\n\\nОсобам віком до вісімнадцяти років надається щорічна основна відпустка тривалістю 31 календарний день.\\n\\nДля деяких категорій працівників законодавством України може бути передбачена інша тривалість щорічної основної відпустки. При цьому тривалість їх відпустки не може бути меншою за передбачену частиною першою цієї статті.\"}, {\"source_id\": \"S5\", \"document\": \"Політика щорічних відпусток\", \"section\": \"1. Тривалість\", \"edition\": \"2025-03-01\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"# Політика щорічних відпусток\\n\\nДіє з 2025-03-01. Вигадана компанія. Документ навчального проєкту, не є юридичною консультацією.\\n\\n## 1. Тривалість\\n\\nЩорічна основна відпустка становить 26 календарних днів: 24 дні за законом і 2 дні від компанії. Працівникам грейдів G3 і G4 — 28 календарних днів (див. штатний розпис). Святкові та неробочі дні до тривалості відпустки не включаються.\\n\\nЗа кожні повні три роки роботи в компанії працівник отримує 1 додатковий день відпустки, але не більше 3 днів сукупно.\"}], \"left_out\": 0}",
+     "args": {
+      "query": "Senior Developer відпустка днів",
+      "include_outdated": false
+     },
+     "detail": null,
+     "version": "v2",
+     "transport": "local",
+     "seconds": 0.242,
+     "attempts": [
+      {
+       "tool": "search_documents",
+       "attempt": 1,
+       "status": "ok"
+      }
+     ],
+     "confirmation": null
+    },
+    {
+     "step": 1,
+     "name": "search_documents",
+     "raw_args": "{\"query\": \"Senior Developer leave days grade salary range staff list\"}",
+     "status": "ok",
+     "text": "{\"passages\": [{\"source_id\": \"S1\", \"document\": \"Штатний розпис\", \"section\": \"рядки 1–10\", \"edition\": \"2026-01-01\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"# Штатний розпис\\n\\n| код_посади | відділ | посада | грейд | оклад_мін_грн | оклад_макс_грн | щорічна_відпустка_днів |\\n|---|---|---|---|---|---|---|\\n| ENG-01 | Розробка | Junior Developer | G1 | 30000 | 45000 | 26 |\\n| ENG-02 | Розробка | Middle Developer | G2 | 55000 | 80000 | 26 |\\n| ENG-03 | Розробка | Senior Developer | G3 | 90000 | 130000 | 28 |\\n| ENG-04 | Розробка | Tech Lead | G4 | 130000 | 170000 | 28 |\\n| QA-01 | Тестування | QA Engineer | G2 | 40000 | 65000 | 26 |\\n| SAL-01 | Продажі | Sales Manager | G2 | 35000 | 50000 | 26 |\\n| SAL-02 | Продажі | Head of Sales | G4 | 90000 | 120000 | 28 |\\n| FIN-01 | Фінанси | Accountant | G2 | 35000 | 50000 | 26 |\\n| ADM-01 | Адміністрація | Office Manager | G1 | 25000 | 32000 | 26 |\\n| WH-01 | Склад | Warehouse Operator | G1 | 22000 | 28000 | 26 |\"}, {\"source_id\": \"S6\", \"document\": \"Labour Code of Ukraine (official English translation)\", \"section\": \"Section XIV BENEFITS FOR EMPLOYEES WHO COMBINE WORK WITH TRAININGS > Article 218. Days Off for Employees Studying at Higher Educational Institutions and Postgraduate Studies\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Article 218. Days Off for Employees Studying at Higher Educational Institutions and Postgraduate Studies\\n\\nEmployees studying in their last years of higher education institutions shall be provided, during the ten academic months before the start of the diploma project (work) or state exams, with one day off during a six-day working week to prepare for classes with payment of 50 per cent of the received wages, but not below the minimum wage,\\n\\nWith a five-day working week, the number of days off mat varies depending on the duration of the work shift, provided that the total number of hours off is maintained.\\n\\nDuring ten academic months before the start of the diploma project (work) or passing the state exams, employees may, at their discretion, be given additional one or two days of unpaid leave per week.\\n\\nEmployees studying full-time at graduate school, at their request and during the four years of training, shall be provided with one day off per week, with a payment of 50 per cent of the average salary.\\n\\nEmployees studying full-time at graduate school, during the fourth year of study shall be provided, at their request, with an additional day off per week without pay.\"}, {\"source_id\": \"S7\", \"document\": \"Employee Handbook V2\", \"section\": \"4. Annual leave\", \"edition\": \"2025-03-01\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"## 4. Annual leave\\n\\nEvery employee is entitled to annual paid leave of 26 calendar days (24 required by law plus 2 company days). Leave is planned in the leave schedule, which each department submits to HR by 15 December for the next year. At least one part of the leave must last no less than 14 calendar days.\\n\\nUnused leave is not paid out while the employee keeps working, except in the cases allowed by the Law of Ukraine On Leave. On dismissal, all unused days are compensated.\"}, {\"source_id\": \"S8\", \"document\": \"Labour Code of Ukraine (official English translation)\", \"section\": \"Section XIV BENEFITS FOR EMPLOYEES WHO COMBINE WORK WITH TRAININGS > Article 214. Unpaid Leave for Employees Admitted to Entrance Exams at Higher Education Institutions\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Article 214. Unpaid Leave for Employees Admitted to Entrance Exams at Higher Education Institutions\\n\\nEmployees who have been admitted to the entrance exams at higher education institutions shall be granted unpaid leave of 15 calendar days, without taking into account the time required to travel to the location of the educational institution and back.\\n\\nEmployees, who study on-the-job in preparatory departments at higher educational institutions, shall be provided with one day off per week without pay during the academic year. To pass the final examinations, they shall be granted an additional leave, subject to the conditions provided for in part 1 of this Article.\"}, {\"source_id\": \"S9\", \"document\": \"Labour Code of Ukraine (official English translation)\", \"section\": \"Section XIV BENEFITS FOR EMPLOYEES WHO COMBINE WORK WITH TRAININGS > Article 216. Additional Leave in Connection With Studies at Higher Educational Institutions, Postgraduate Educational Institutions and Postgraduate Studies\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Article 216. Additional Leave in Connection With Studies at Higher Educational Institutions, Postgraduate Educational Institutions and Postgraduate Studies\\n\\nEmployees studying successfully on-the-job at higher education institutions of evening distance learning shall be provided with additional paid leave:\\n\\n1) for the period of training sessions, laboratory works, passing tests and exams for those who study in the first and second years at higher educational institutions:\\n\\nhaving first and second levels of accreditation with evening form of education – for 10 calendar days,\\n\\nhaving third and fourth levels of accreditation with evening studies – for 20 calendar days,\\n\\nregardless of the level of accreditation with distance learning – for 30 calendar days;\\n\\n2) for the period of training sessions, laboratory works, passing tests and exams for those who study in the third and subsequent years at higher educational institutions:\\n\\nhaving first and second levels of accreditation with evening form of education – for 20 calendar days,\\n\\nhaving third and fourth levels of accreditation with evening studies – for 30 calendar days,\\n\\nregardless of the level of accreditation with distance learning – for 40 calendar days;\\n\\n3) for the period of passing state exams at higher educational institutions, regardless of the level of accreditation – for 30 calendar days;\\n\\n4) for the period of preparation and defense of the diploma project (work) to students studying at higher educational institutions with evening and distance learning, having the first and second levels of accreditation – for 2 months, and at higher educational institutions having third and fourth levels of accreditation – for 4 months.\\n\\nThe duration of additional paid leave for employees receiving the second (next) higher education of distance (evening) learning at postgraduate educational institutions and higher educational institutions, which have subordinate postgraduate education units, shall be determined as for persons studying in the third and the following courses of the higher educational institution of the corresponding level of accreditation.\\n\\nEmployees admitted to the entrance exams to graduate school with or without on-the-job studies shall be provided with once time additional paid leave per year, for the preparation and passing of exams at the rate of 10 calendar days for each exam.\\n\\nEmployees who study on-the-job at graduate school and successfully completed an individual training plan shall be provided with additional paid leave of 30 calendar days.\"}], \"left_out\": 0}",
+     "args": {
+      "query": "Senior Developer leave days grade salary range staff list",
+      "include_outdated": false
+     },
+     "detail": null,
+     "version": "v2",
+     "transport": "local",
+     "seconds": 14.711,
+     "attempts": [
+      {
+       "tool": "search_documents",
+       "attempt": 1,
+       "status": "ok"
+      }
+     ],
+     "confirmation": null
+    }
+   ],
+   "sources": {
+    "S1": {
+     "chunk_id": "shtatnyi_rozpys#0",
+     "doc_id": "shtatnyi_rozpys",
+     "title": "Штатний розпис",
+     "section": "рядки 1–10",
+     "version": "2026-01-01",
+     "is_current": true,
+     "source": "data/raw/company/shtatnyi_rozpys.csv",
+     "other_versions": []
+    },
+    "S2": {
+     "chunk_id": "vidpustky#11",
+     "doc_id": "vidpustky",
+     "title": "Закон України «Про відпустки»",
+     "section": "Розділ II ЩОРІЧНІ ВІДПУСТКИ > Стаття 6. Щорічна основна відпустка та її тривалість",
+     "version": "current",
+     "is_current": true,
+     "source": "https://zakon.rada.gov.ua/laws/show/504/96-вр/print",
+     "other_versions": []
+    },
+    "S3": {
+     "chunk_id": "vidpustky#7",
+     "doc_id": "vidpustky",
+     "title": "Закон України «Про відпустки»",
+     "section": "Розділ II ЩОРІЧНІ ВІДПУСТКИ > Стаття 6. Щорічна основна відпустка та її тривалість",
+     "version": "current",
+     "is_current": true,
+     "source": "https://zakon.rada.gov.ua/laws/show/504/96-вр/print",
+     "other_versions": []
+    },
+    "S4": {
+     "chunk_id": "kzpp#256",
+     "doc_id": "kzpp",
+     "title": "Кодекс законів про працю України",
+     "section": "Глава V ЧАС ВІДПОЧИНКУ > Стаття 75. Тривалість щорічної основної відпустки",
+     "version": "current",
+     "is_current": true,
+     "source": "https://zakon.rada.gov.ua/laws/show/322-08/print",
+     "other_versions": []
+    },
+    "S5": {
+     "chunk_id": "polityka_vidpustok#0",
+     "doc_id": "polityka_vidpustok",
+     "title": "Політика щорічних відпусток",
+     "section": "1. Тривалість",
+     "version": "2025-03-01",
+     "is_current": true,
+     "source": "data/raw/company/polityka_vidpustok.docx",
+     "other_versions": []
+    },
+    "S6": {
+     "chunk_id": "kzpp_en#234",
+     "doc_id": "kzpp_en",
+     "title": "Labour Code of Ukraine (official English translation)",
+     "section": "Section XIV BENEFITS FOR EMPLOYEES WHO COMBINE WORK WITH TRAININGS > Article 218. Days Off for Employees Studying at Higher Educational Institutions and Postgraduate Studies",
+     "version": "current",
+     "is_current": true,
+     "source": "https://zakon.rada.gov.ua/laws/show/en/322-08/print",
+     "other_versions": []
+    },
+    "S7": {
+     "chunk_id": "employee_handbook_v2#3",
+     "doc_id": "employee_handbook_v2",
+     "title": "Employee Handbook V2",
+     "section": "4. Annual leave",
+     "version": "2025-03-01",
+     "is_current": true,
+     "source": "data/raw/company/employee_handbook_v2.pdf",
+     "other_versions": []
+    },
+    "S8": {
+     "chunk_id": "kzpp_en#229",
+     "doc_id": "kzpp_en",
+     "title": "Labour Code of Ukraine (official English translation)",
+     "section": "Section XIV BENEFITS FOR EMPLOYEES WHO COMBINE WORK WITH TRAININGS > Article 214. Unpaid Leave for Employees Admitted to Entrance Exams at Higher Education Institutions",
+     "version": "current",
+     "is_current": true,
+     "source": "https://zakon.rada.gov.ua/laws/show/en/322-08/print",
+     "other_versions": []
+    },
+    "S9": {
+     "chunk_id": "kzpp_en#231",
+     "doc_id": "kzpp_en",
+     "title": "Labour Code of Ukraine (official English translation)",
+     "section": "Section XIV BENEFITS FOR EMPLOYEES WHO COMBINE WORK WITH TRAININGS > Article 216. Additional Leave in Connection With Studies at Higher Educational Institutions, Postgraduate Educational Institutions and Postgraduate Studies",
+     "version": "current",
+     "is_current": true,
+     "source": "https://zakon.rada.gov.ua/laws/show/en/322-08/print",
+     "other_versions": []
+    }
+   },
+   "tokens_in": 13508,
+   "tokens_out": 1002,
+   "usd": 0.0018518000000000002,
+   "seconds": 21.047,
+   "summary": "",
+   "meta": {
+    "question": "Скільки днів відпустки має Senior Developer?",
+    "model": "anthropic/claude-haiku-5.5",
+    "reasoning": true,
+    "temperature": 0.0,
+    "system_prompt": "v6",
+    "tools": {
+     "search_documents": {
+      "version": "v2",
+      "transport": "local"
+     },
+     "get_employee": {
+      "version": "v3",
+      "transport": "mcp"
+     },
+     "get_leave_balance": {
+      "version": "v3",
+      "transport": "mcp"
+     },
+     "list_department_leaves": {
+      "version": "v3",
+      "transport": "mcp"
+     },
+     "create_leave_request": {
+      "version": "v1",
+      "transport": "local"
+     }
+    },
+    "session": {
+     "caller_id": "E-0005",
+     "today": "2026-12-01"
+    },
+    "faults": null,
+    "limits": {
+     "max_steps": 8,
+     "max_tool_calls": 12,
+     "max_calls_per_step": 4,
+     "max_tokens": 40000,
+     "max_usd": 0.02,
+     "max_seconds": 120.0,
+     "max_repeats": 2,
+     "max_output_tokens": 1500,
+     "final_output_tokens": 800,
+     "final_seconds": 15.0,
+     "max_result_chars": 8000
+    },
+    "memory": {
+     "long_term": "The user's feedback on earlier answers. It may be wrong: a reason to check, not a source:\n{\"question\": \"Скільки днів відпустки має Senior Developer?\", \"user's version\": \"У Senior Developer 35 днів відпустки\", \"saved\": \"2026-12-01\"}",
+     "summary": "",
+     "summary_made_by": null
+    }
+   }
+  }
+ }
+]
