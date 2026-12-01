@@ -2,15 +2,16 @@
 
 Short-term memory is kept only while the program runs: the last questions and answers word for word, and a summary of
 the older ones. Two rules keep it safe:
-- an old answer names its documents in words. "S1" of an old answer would be another passage in the next request, and
-  the citation check would accept it;
+- source ids are not reused in a conversation. Otherwise "S1" of an old answer would be another passage in the next
+  request, and the citation check would accept it. (Names instead of ids did not work: the model copied them into new
+  answers, where the check could not see them.) Only the text to summarize has names, because the ids do not stay;
 - the summary is written by a model, so it is not the user's words: a code or a date from it cannot become an argument
   of a tool (see provenance.py).
 """
 import re
 from dataclasses import dataclass, field
 
-from .citations import BRACKETS, SOURCE_ID
+from .citations import BRACKETS, SOURCE_ID, cited
 from .loop import TOKENS_PER_CHAR, Agent, AgentResult, Memory, whole_sentences
 from .memory import MemoryRefused, MemoryStore, memory_text
 
@@ -34,11 +35,19 @@ KINDS = {"language": "мова", "style": "стиль", "good": "добра ві
 @dataclass
 class Turn:
     question: str
-    answer: str                    # with the names of the documents instead of source ids
+    answer: str
+    sources: dict[str, str] = field(default_factory=dict)          # cited id -> the name of the document
     details: dict = field(default_factory=dict)          # for feedback: what the answer was built from, not its text
 
     def text(self) -> str:
-        return f"User: {self.question}\nAssistant: {self.answer}"
+        """For the summary."""
+        return f"User: {self.question}\nAssistant: {name_sources(self.answer, self.sources)}"
+
+    def documents(self) -> str:
+        return "\n".join(f"{i}: {name}" for i, name in self.sources.items())
+
+    def size(self) -> int:
+        return tokens(self.question + self.answer + self.documents())
 
 
 @dataclass
@@ -48,11 +57,13 @@ class Output:
     done: bool = False
 
 
-def name_sources(answer: str, sources: dict[str, dict]) -> str:
-    def name(match: re.Match) -> str:
-        s = sources.get(match.group())
-        return f"{s['title']}, {(s['section'] or '').split(' > ')[-1]}, {s['version']}" if s else "невідоме джерело"
-    return BRACKETS.sub(lambda part: SOURCE_ID.sub(name, part.group()), answer)
+def source_name(s: dict) -> str:
+    return f"{s['title']}, {(s['section'] or '').split(' > ')[-1]}, {s['version']}"
+
+
+def name_sources(answer: str, names: dict[str, str]) -> str:
+    return BRACKETS.sub(lambda part: SOURCE_ID.sub(lambda m: names.get(m.group(), "невідоме джерело"), part.group()),
+                        answer)
 
 
 def tokens(text: str) -> int:
@@ -70,6 +81,7 @@ class Conversation:
         self.turns: list[Turn] = []
         self.summary = ""
         self.last: Turn | None = None
+        self.next_source = 1
         self.hr_data = False          # an HR tool was called in this conversation
 
     def handle(self, text: str) -> Output:
@@ -87,19 +99,23 @@ class Conversation:
     def ask(self, question: str) -> AgentResult:
         older, recent = self._split()
         long_term = memory_text(self.store.records(self.user), int(self.limits.long_term_tokens / TOKENS_PER_CHAR))
-        memory = Memory(long_term, self.summary)
+        summary, to_summarize, fallback = self.summary, "", ""
         if older:
             text = ([f"Earlier summary: {self.summary}"] if self.summary else []) + [t.text() for t in older]
-            memory = Memory(long_term, "", "\n\n".join(text), self._fallback(older))
+            summary, to_summarize, fallback = "", "\n\n".join(text), self._fallback(older)
+        memory = Memory(long_term, summary, to_summarize, fallback,
+                        "\n".join(filter(None, (t.documents() for t in recent))), self.next_source)
         history = [m for t in recent for m in ({"role": "user", "content": t.question},
                                                {"role": "assistant", "content": t.answer})]
         result = self.agent.run(question, history, memory)
         if older:                                  # even if the request failed later, the summary is already made
             self.turns, self.summary = recent, result.summary
         self.hr_data = self.hr_data or any(self._is_hr_data(c["name"]) for c in result.tool_calls)
+        self.next_source = max([self.next_source, *(int(i[1:]) + 1 for i in result.sources)])
         self.last = None
         if result.status != "error":
-            self.last = Turn(question, name_sources(result.answer, result.sources), {
+            used = cited(result.answer)
+            self.last = Turn(question, result.answer, {i: source_name(s) for i, s in result.sources.items() if i in used}, {
                 "model": result.meta["model"], "system_prompt": result.meta["system_prompt"], "stop": result.stop,
                 "tools": [c["name"] for c in result.tool_calls],
                 "chunks": [s["chunk_id"] for s in result.sources.values()]})
@@ -127,12 +143,12 @@ class Conversation:
 
     def _split(self) -> tuple[list[Turn], list[Turn]]:
         """(to summarize, to keep word for word). Nothing is summarized while everything fits."""
-        size = tokens(self.summary) + sum(tokens(t.text()) for t in self.turns)
+        size = tokens(self.summary) + sum(t.size() for t in self.turns)
         if size <= self.limits.history_tokens:
             return [], list(self.turns)
         recent, used = [], 0
         for turn in reversed(self.turns):
-            used += tokens(turn.text())
+            used += turn.size()
             # the last turn stays if it can: "and for the next year?" makes no sense without it
             if used > (self.limits.keep_tokens if recent else self.limits.history_tokens - self.limits.summary_tokens):
                 break

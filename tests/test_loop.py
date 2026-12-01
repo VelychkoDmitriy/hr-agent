@@ -6,7 +6,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from hr_agent.config import load_settings, load_system_prompt
 from hr_agent.llm import ModelError, Reply, ToolCall
-from hr_agent.loop import Agent
+from hr_agent.loop import CUT, Agent
 from hr_agent.tools import Prepared, ToolError, local_tool
 
 REAL = load_settings()
@@ -335,7 +335,10 @@ def test_cut_tool_call_is_not_run():
 
 def test_cut_answer_is_partial():
     r = make(Model(Reply("half of an ans", finish_reason="length"))).run("question")
-    assert (r.stop, r.status, r.answer) == ("truncated", "partial", "half of an ans")
+    assert (r.stop, r.status) == ("truncated", "partial")
+    assert r.answer == f"half of an ans
+
+{CUT}", "the user is told that it is not the whole answer"
 
 
 def test_empty_answer_is_an_error():

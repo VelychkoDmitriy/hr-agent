@@ -33,6 +33,7 @@ CODE_ANSWER = ("Відповідь часткова: запит зупинено
                "Успішних викликів інструментів: {ok} ({names}); невдалих або не виконаних: {other}. "
                "Висновку немає: решту не перевірено. Спробуйте поставити вужче питання.")
 MODEL_DOWN = "Модель зараз недоступна, тому я не можу відповісти. Спробуйте пізніше."
+CUT = "Відповідь обірвана через обмеження довжини, тож важливі умови могли не вміститися. Поставте вужче питання."
 NO_ANSWER = "Модель не повернула повної відповіді. Спробуйте поставити питання інакше."
 
 
@@ -47,6 +48,8 @@ class Memory:
     summary: str = ""            # of the older turns
     to_summarize: str = ""       # if set, a new summary is made of this text...
     fallback: str = ""           # ...and this is used if the model could not make one
+    documents: str = ""          # what the source ids of the earlier answers mean
+    first_source: int = 1        # the next free number: an id of an earlier answer never means another passage
 
 
 @dataclass
@@ -95,7 +98,7 @@ class _Request:
         self.started = agent.clock()
         self.ctx = RequestContext(user_text="\n".join([m["content"] for m in history if m["role"] == "user"]
                                                       + [question]),
-                                  caller_id=agent.session.get("caller_id"),
+                                  caller_id=agent.session.get("caller_id"), first_source=memory.first_source,
                                   today=date.fromisoformat(agent.settings.today))
         self.executor = Executor(agent.tools, self.ctx, self.limits.max_repeats, self.limits.max_result_chars,
                                  agent.confirm, agent.clock, agent.sleep)
@@ -182,7 +185,9 @@ class _Request:
             summary = summary or memory.fallback
         self.result.summary = summary
         self.result.meta["memory"] = {"long_term": memory.long_term, "summary": summary, "summary_made_by": made_by}
-        parts = [memory.long_term, f"Summary of the older part of this conversation:\n{summary}" if summary else ""]
+        parts = [memory.long_term, f"Summary of the older part of this conversation:\n{summary}" if summary else "",
+                 "Source ids in your earlier answers. They are not sources for this question:\n" + memory.documents
+                 if memory.documents else ""]
         if any(parts):
             self.messages.insert(1, {"role": "user", "content": "\n\n".join([MEMORY_NOTE, *filter(None, parts)])})
 
@@ -284,15 +289,21 @@ class _Request:
             stop, status = "empty", "error"
         if not text or status == "error":
             return self._close(NO_ANSWER, stop, status, "code")
-        if found := citation_problems(text, self.shown):
+        found = citation_problems(text, self.shown)
+        if stop == "answered" and self.shown and not cited(text):
+            found["uncited"] = True
+        if found:
             text, corrected = self.fix_citations(text, found, may_repair=stop == "answered")
             if not corrected and stop == "answered":
                 stop, status = "citations", "partial"
+        if reply.finish_reason == "length":            # the reply that was cut, not its correction: that one is refused
+            text += f"\n\n{CUT}"
         return self._close(text, stop, status, "model")
 
     def fix_citations(self, text: str, found: dict, may_repair: bool) -> tuple[str, bool]:
         """One call to correct the citations. The new text is taken only if it has no problem and keeps every valid
-        citation: otherwise deleting the citations would be the easiest way to pass."""
+        citation: otherwise deleting the citations would be the easiest way to pass. If the only problem was that
+        there are no citations and the model still gives none, it says that no source is needed: the first text stays."""
         trace = self.result.meta["citations"] = {"problems": found, "first_answer": text, "repair": "not possible"}
         note, limits = repair_note(found), self.limits
         # a step is left for sure: the last one is reserved for an answer without tools, and this is such an answer
@@ -306,6 +317,9 @@ class _Request:
             else:
                 new, valid = reply.content.strip(), cited(text) & set(self.shown)
                 complete = new and not reply.tool_calls and reply.finish_reason != "length"
+                if complete and not cited(new) and set(found) == {"uncited"}:
+                    trace["repair"] = "no source needed"
+                    return text, True
                 if complete and not citation_problems(new, self.shown) and valid <= cited(new):
                     trace["repair"] = "accepted"
                     return new, True

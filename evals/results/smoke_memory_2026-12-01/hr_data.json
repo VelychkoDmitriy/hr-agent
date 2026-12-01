@@ -1,0 +1,137 @@
+[
+ {
+  "new_session": true
+ },
+ {
+  "user": "Скільки днів відпустки в мене лишилось?",
+  "reply": "У вас залишилось 13 днів відпустки на 2026 рік. Це дані з HR-системи: базова відпустка 26 днів, додатково 1 день за стаж, використано 14 днів.",
+  "trace": {
+   "answer": "У вас залишилось 13 днів відпустки на 2026 рік. Це дані з HR-системи: базова відпустка 26 днів, додатково 1 день за стаж, використано 14 днів.",
+   "stop": "answered",
+   "status": "complete",
+   "answered_by": "model",
+   "steps": [
+    {
+     "tool_choice": "auto",
+     "content": "",
+     "finish_reason": "tool_calls",
+     "tool_calls": [
+      {
+       "id": "toolu_012n2d1JFqj5rxSuj2NgJMkh",
+       "name": "get_leave_balance",
+       "arguments": "{\"employee_id\": \"E-0005\"}"
+      }
+     ],
+     "tokens_in": 4196,
+     "tokens_out": 57,
+     "estimated_in": 6238,
+     "usd": 0.0004481,
+     "retries": [],
+     "seconds": 0.906
+    },
+    {
+     "tool_choice": "auto",
+     "content": "У вас залишилось 13 днів відпустки на 2026 рік. Це дані з HR-системи: базова відпустка 26 днів, додатково 1 день за стаж, використано 14 днів.",
+     "finish_reason": "stop",
+     "tool_calls": [],
+     "tokens_in": 4326,
+     "tokens_out": 69,
+     "estimated_in": 5215,
+     "usd": 0.0004671,
+     "retries": [],
+     "seconds": 0.938
+    }
+   ],
+   "tool_calls": [
+    {
+     "step": 1,
+     "name": "get_leave_balance",
+     "raw_args": "{\"employee_id\": \"E-0005\"}",
+     "status": "ok",
+     "text": "{\"employee_id\": \"E-0005\", \"year\": 2026, \"base_days\": 26, \"service_days\": 1, \"used_days\": 14, \"remaining_days\": 13, \"as_of\": \"2026-12-01\"}",
+     "args": {
+      "employee_id": "E-0005"
+     },
+     "detail": null,
+     "version": "v3",
+     "transport": "mcp",
+     "seconds": 0.031,
+     "attempts": [
+      {
+       "tool": "get_leave_balance",
+       "attempt": 1,
+       "status": "ok"
+      }
+     ],
+     "confirmation": null
+    }
+   ],
+   "sources": {},
+   "tokens_in": 8522,
+   "tokens_out": 126,
+   "usd": 0.0009152,
+   "seconds": 1.875,
+   "summary": "",
+   "meta": {
+    "question": "Скільки днів відпустки в мене лишилось?",
+    "model": "anthropic/claude-haiku-5.5",
+    "reasoning": true,
+    "temperature": 0.0,
+    "system_prompt": "v5",
+    "tools": {
+     "search_documents": {
+      "version": "v2",
+      "transport": "local"
+     },
+     "get_employee": {
+      "version": "v3",
+      "transport": "mcp"
+     },
+     "get_leave_balance": {
+      "version": "v3",
+      "transport": "mcp"
+     },
+     "list_department_leaves": {
+      "version": "v3",
+      "transport": "mcp"
+     },
+     "create_leave_request": {
+      "version": "v1",
+      "transport": "local"
+     }
+    },
+    "session": {
+     "caller_id": "E-0005",
+     "today": "2026-12-01"
+    },
+    "faults": null,
+    "limits": {
+     "max_steps": 8,
+     "max_tool_calls": 12,
+     "max_calls_per_step": 4,
+     "max_tokens": 40000,
+     "max_usd": 0.02,
+     "max_seconds": 120.0,
+     "max_repeats": 2,
+     "max_output_tokens": 1500,
+     "final_output_tokens": 800,
+     "final_seconds": 15.0,
+     "max_result_chars": 8000
+    },
+    "memory": {
+     "long_term": "",
+     "summary": "",
+     "summary_made_by": null
+    }
+   }
+  }
+ },
+ {
+  "user": "/fix У мене має бути 20 днів",
+  "reply": "Не збережено: у цій розмові були кадрові дані, а в пам'ять вони не потрапляють. Помилку в кадрових даних виправляє HR. Щоб залишити відгук про документи, почніть нову розмову (/new) і поставте питання ще раз."
+ },
+ {
+  "user": "/memory",
+  "reply": "Довга пам'ять порожня."
+ }
+]

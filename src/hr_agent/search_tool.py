@@ -85,7 +85,7 @@ def _source_id(chunk: dict, ctx: RequestContext) -> str:
     for source_id, known in ctx.sources.items():
         if known["chunk_id"] == chunk["chunk_id"]:
             return source_id
-    source_id = f"S{len(ctx.sources) + 1}"
+    source_id = f"S{ctx.first_source + len(ctx.sources)}"
     ctx.sources[source_id] = {k: chunk.get(k) for k in ("chunk_id", "doc_id", "title", "section", "version",
                                                         "is_current", "source")}
     ctx.sources[source_id]["other_versions"] = []

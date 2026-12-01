@@ -1,0 +1,775 @@
+[
+ {
+  "new_session": true
+ },
+ {
+  "user": "Скільки триває випробувальний строк?",
+  "reply": "Випробувальний строк при прийнятті на роботу не може перевищувати **трьох місяців**. У виняткових випадках, за погодженням з відповідним виборним органом первинної профспілкової організації, він може становити **шість місяців** [S1][S7]. Для робітників строк не може перевищувати **одного місяця** [S1][S7].\n\nЩодо умов:\n- Випробування встановлюється лише за згодою працівника, і умова про нього має бути зазначена в наказі про прийняття на роботу та в трудовому договорі. Якщо її немає, працівника вважають прийнятим без випробування [S4][S9].\n- До строку не зараховуються дні, коли працівник фактично не працював, незалежно від причини [S1][S7].\n- Якщо випробування закінчилося, а працівник продовжує працювати, він вважається такого, що його пройшов. Звільнення після цього можливе лише на загальних підставах [S10].\n- Якщо роботодавець вирішує, що працівник не відповідає посаді, він може звільнити його під час випробування, попередивши письмово за три дні [S10].\n\nВиключення з обов'язкового випробування, згідно з Кодексом, включають, зокрема, осіб до 18 років, молодих фахівців після закладу освіти, вагітних жінок, осіб на строкових договорах до 12 місяців і тимчасових чи сезонних робіт та інших [S9]. Політика компанії (Employee Handbook) передбачає випробування до трьох місяців і виключає осіб до 18 років та випускників на першій роботі [S6]. Строк у політиці та в законі збігається, але перелік винятків у Кодексі ширший.\n\nЩе один момент: за політикою компанії внутрішній онбординг передбачає оцінку за два тижні до завершення випробування [S2]. Щоб дізнатися, чи застосовується конкретний виняток до вас або ваших колег, уточніть це у HR.",
+  "trace": {
+   "answer": "Випробувальний строк при прийнятті на роботу не може перевищувати **трьох місяців**. У виняткових випадках, за погодженням з відповідним виборним органом первинної профспілкової організації, він може становити **шість місяців** [S1][S7]. Для робітників строк не може перевищувати **одного місяця** [S1][S7].\n\nЩодо умов:\n- Випробування встановлюється лише за згодою працівника, і умова про нього має бути зазначена в наказі про прийняття на роботу та в трудовому договорі. Якщо її немає, працівника вважають прийнятим без випробування [S4][S9].\n- До строку не зараховуються дні, коли працівник фактично не працював, незалежно від причини [S1][S7].\n- Якщо випробування закінчилося, а працівник продовжує працювати, він вважається такого, що його пройшов. Звільнення після цього можливе лише на загальних підставах [S10].\n- Якщо роботодавець вирішує, що працівник не відповідає посаді, він може звільнити його під час випробування, попередивши письмово за три дні [S10].\n\nВиключення з обов'язкового випробування, згідно з Кодексом, включають, зокрема, осіб до 18 років, молодих фахівців після закладу освіти, вагітних жінок, осіб на строкових договорах до 12 місяців і тимчасових чи сезонних робіт та інших [S9]. Політика компанії (Employee Handbook) передбачає випробування до трьох місяців і виключає осіб до 18 років та випускників на першій роботі [S6]. Строк у політиці та в законі збігається, але перелік винятків у Кодексі ширший.\n\nЩе один момент: за політикою компанії внутрішній онбординг передбачає оцінку за два тижні до завершення випробування [S2]. Щоб дізнатися, чи застосовується конкретний виняток до вас або ваших колег, уточніть це у HR.",
+   "stop": "answered",
+   "status": "complete",
+   "answered_by": "model",
+   "steps": [
+    {
+     "tool_choice": "auto",
+     "content": "",
+     "finish_reason": "tool_calls",
+     "tool_calls": [
+      {
+       "id": "toolu_013TEg72XnaySukWeazMnCS9",
+       "name": "search_documents",
+       "arguments": "{\"query\": \"випробувальний строк тривалість при прийнятті на роботу\"}"
+      },
+      {
+       "id": "toolu_01LUgFAG9mNTvfU6bVm6RU3s",
+       "name": "search_documents",
+       "arguments": "{\"query\": \"probation period duration employee handbook\"}"
+      }
+     ],
+     "tokens_in": 4192,
+     "tokens_out": 159,
+     "estimated_in": 6237,
+     "usd": 0.0004987,
+     "retries": [],
+     "seconds": 1.781
+    },
+    {
+     "tool_choice": "auto",
+     "content": "Випробувальний строк при прийнятті на роботу не може перевищувати **трьох місяців**. У виняткових випадках, за погодженням з відповідним виборним органом первинної профспілкової організації, він може становити **шість місяців** [S1][S7]. Для робітників строк не може перевищувати **одного місяця** [S1][S7].\n\nЩодо умов:\n- Випробування встановлюється лише за згодою працівника, і умова про нього має бути зазначена в наказі про прийняття на роботу та в трудовому договорі. Якщо її немає, працівника вважають прийнятим без випробування [S4][S9].\n- До строку не зараховуються дні, коли працівник фактично не працював, незалежно від причини [S1][S7].\n- Якщо випробування закінчилося, а працівник продовжує працювати, він вважається такого, що його пройшов. Звільнення після цього можливе лише на загальних підставах [S10].\n- Якщо роботодавець вирішує, що працівник не відповідає посаді, він може звільнити його під час випробування, попередивши письмово за три дні [S10].\n\nВиключення з обов'язкового випробування, згідно з Кодексом, включають, зокрема, осіб до 18 років, молодих фахівців після закладу освіти, вагітних жінок, осіб на строкових договорах до 12 місяців і тимчасових чи сезонних робіт та інших [S9]. Політика компанії (Employee Handbook) передбачає випробування до трьох місяців і виключає осіб до 18 років та випускників на першій роботі [S6]. Строк у політиці та в законі збігається, але перелік винятків у Кодексі ширший.\n\nЩе один момент: за політикою компанії внутрішній онбординг передбачає оцінку за два тижні до завершення випробування [S2]. Щоб дізнатися, чи застосовується конкретний виняток до вас або ваших колег, уточніть це у HR.",
+     "finish_reason": "stop",
+     "tool_calls": [],
+     "tokens_in": 7545,
+     "tokens_out": 867,
+     "estimated_in": 9452,
+     "usd": 0.001188,
+     "retries": [],
+     "seconds": 4.984
+    }
+   ],
+   "tool_calls": [
+    {
+     "step": 1,
+     "name": "search_documents",
+     "raw_args": "{\"query\": \"випробувальний строк тривалість при прийнятті на роботу\"}",
+     "status": "ok",
+     "text": "{\"passages\": [{\"source_id\": \"S1\", \"document\": \"Кодекс законів про працю України\", \"section\": \"Глава III ТРУДОВИЙ ДОГОВІР > Стаття 27. Строк випробування при прийнятті на роботу\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Стаття 27. Строк випробування при прийнятті на роботу\\n\\nСтрок випробування при прийнятті на роботу, якщо інше не встановлено законодавством України, не може перевищувати трьох місяців, а в окремих випадках, за погодженням з відповідним виборним органом первинної профспілкової організації, - шести місяців.\\n\\nСтрок випробування при прийнятті на роботу робітників не може перевищувати одного місяця.\\n\\nДо строку випробування не зараховуються дні, коли працівник фактично не працював, незалежно від причини.\"}, {\"source_id\": \"S2\", \"document\": \"Онбординг нового працівника\", \"section\": \"Кінець випробувального строку\", \"edition\": \"2024-09-01\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"## Кінець випробувального строку\\n\\nЗа два тижні до завершення випробувального строку керівник проводить зустріч-оцінку. Якщо працівник не пройшов випробування, роботодавець повідомляє його письмово за три дні.\"}, {\"source_id\": \"S3\", \"document\": \"Держпраці (Південне МУ): запитання і відповіді\", \"section\": \"Законодавство про працю > Який випробуванний термін при прийнятті на роботу?\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Який випробуванний термін при прийнятті на роботу?\\n\\n📄Положенням ч. 1 ст. 27 Кодексу законів про працю України (далі - Кодекс) зазначено, що строк випробування при прийнятті на роботу, якщо інше не встановлено законодавством України, не може перевищувати трьох місяців, а в окремих випадках, за погодженням з відповідним виборним органом первинної профспілкової організації, - шести місяців. ✒Згідно з ч. 2 ст. 27 Кодексу строк випробування при прийнятті на роботу робітників не може перевищувати одного місяця. 📌Разом з цим ч. 3 ст. 27 до строку випробування не зараховуються дні, коли працівник фактично не працював, незалежно від причини.\"}, {\"source_id\": \"S4\", \"document\": \"Держпраці (Південне МУ): запитання і відповіді\", \"section\": \"Законодавство про працю > Чи можуть мене звільнити без пояснення причин, якщо я на випробувальному терміні? Які мої права на випробувальному терміні?\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Чи можуть мене звільнити без пояснення причин, якщо я на випробувальному терміні? Які мої права на випробувальному терміні?\\n\\n!!️Відповідь: Випробувальний термін є законодавчо визначеним етапом працевлаштування, що дозволяє роботодавцю оцінити професійні якості працівника, а працівнику - ознайомитися з умовами роботи. Його встановлення можливе лише за згодою працівника та за умови обов’язкового зазначення у наказі про прийняття на роботу та трудовому договорі. Якщо така умова відсутня, працівник вважається прийнятим без випробування. Відповідно до вимог ст.27 Кодексу законів про працю України (далі- КЗпП України) строк випробування при прийнятті на роботу, якщо інше не передбачено законодавством України, не може перевищувати трьох місяців, а в окремих випадках - шести місяців за погодженням з виборним органом первинної профспілкової організації.\"}, {\"source_id\": \"S5\", \"document\": \"Держпраці (Південне МУ): запитання і відповіді\", \"section\": \"Законодавство про працю > Чи встановлюється випробувальний термін в період дії воєнного стану?\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Чи встановлюється випробувальний термін в період дії воєнного стану?\\n\\nвнутрішньо переміщених осіб та інших осіб. 🔍Проте, встановлення випробувального терміну є виключно правом, а не обов’язком роботодавця. 🖇При цьому процедура встановлення випробування, зокрема оформлення і тривалість залишаються незмінними: 🔹 умова про випробування повинна бути застережена в наказі (розпорядженні) про прийняття на роботу. Працівник своїм підписом підтверджує факт ознайомлення з цим документом; 🔹строк випробування у разі прийняття на роботу, якщо інше не встановлено законодавством України, не може перевищувати трьох місяців, а в окремих випадках, за погодженням з відповідним виборним органом первинної профспілкової організації, - шести місяців, у разі прийняття на роботу робітників - одного місяця.\"}], \"left_out\": 0}",
+     "args": {
+      "query": "випробувальний строк тривалість при прийнятті на роботу",
+      "include_outdated": false
+     },
+     "detail": null,
+     "version": "v2",
+     "transport": "local",
+     "seconds": 9.684,
+     "attempts": [
+      {
+       "tool": "search_documents",
+       "attempt": 1,
+       "status": "ok"
+      }
+     ],
+     "confirmation": null
+    },
+    {
+     "step": 1,
+     "name": "search_documents",
+     "raw_args": "{\"query\": \"probation period duration employee handbook\"}",
+     "status": "ok",
+     "text": "{\"passages\": [{\"source_id\": \"S6\", \"document\": \"Employee Handbook V2\", \"section\": \"3. Probation\", \"edition\": \"2025-03-01\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"## 3. Probation\\n\\nNew employees have a probation period of up to three months. During probation the employee may resign with three days' notice. Probation does not apply to employees under 18 and to graduates in their first job.\"}, {\"source_id\": \"S7\", \"document\": \"Labour Code of Ukraine (official English translation)\", \"section\": \"Chapter III THE EMPLOYMENT CONTRACT > Article 27. Probation period when entering employment\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Article 27. Probation period when entering employment\\n\\nThe probation period when applying for a job, unless otherwise established by the legislation of Ukraine, cannot exceed three months and in some cases, in consultation with the relevant elected body of the primary trade union organisation – six months.\\n\\nProbation period, when entering employment of workers, may not exceed one month.\\n\\nProbation period does not include the days when the employee did not actually work, regardless of the reason.\"}, {\"source_id\": \"S8\", \"document\": \"Employee Handbook V2\", \"section\": \"5. Remote work\", \"edition\": \"2025-03-01\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"## 5. Remote work\\n\\nAfter probation, employees may work remotely up to three days per week. Remote days are agreed with the team lead in the HR portal at least one working day in advance. Warehouse and office-administration roles work on site.\\n\\nFor a home workplace, the company pays an allowance of 1,500 UAH per year for a chair, monitor or headset, against receipts.\"}, {\"source_id\": \"S9\", \"document\": \"Labour Code of Ukraine (official English translation)\", \"section\": \"Chapter III THE EMPLOYMENT CONTRACT > Article 26. Probation when entering employment\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Article 26. Probation when entering employment\\n\\nWhen concluding an employment contract, the parties may agree on a probation to verify the employee's compliance with the work entrusted to him. Condition of probation should be specified in the order (command) for employment.\\n\\nDuring the probation, employees are governed by the labour legislation.\\n\\nProbation period is not established in case of employment of persons: under eighteen years old; young employees upon graduation from vocational educational institutions; young specialists upon graduation from higher educational institutions; persons who are retired from active military (or alternative (non-military) service; persons with disabilities who are sent to work in accordance with the recommendation of medical and social expertise; persons who were elected for the position; winners of the competitive selection for filling a vacant position; persons who have undergone full-time internship when entering employment; pregnant women; single mothers with a child under age of 14 or a child with disability; persons with whom a fixed-term employment contract is concluded for up to 12 months; persons for temporary and seasonal work; for persons who are internally displaced. Probation shall not be established also in case of employment in other locality and in case of transfer to work at other enterprise, in institution or organisation, as well as in other cases as prescribed by legislation.\"}, {\"source_id\": \"S10\", \"document\": \"Labour Code of Ukraine (official English translation)\", \"section\": \"Chapter III THE EMPLOYMENT CONTRACT > Article 28. Results of probation when entering employment\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Article 28. Results of probation when entering employment\\n\\nIf the probation period has expired and the employee continues to work then he is considered to have passed the probation and the subsequent termination of the employment contract is allowed only on a general basis.\\n\\nIn case the owner or his authorised body found a discrepancy of the employee with the position for which he was hired, or work that he performed, he has the right to dismiss such an employee during the probation period, having warned him about it three days in advance in written form. Termination of an employment contract on these grounds may be appealed by the employee in the manner established for the consideration of labour disputes on dismissal issues.\"}], \"left_out\": 0}",
+     "args": {
+      "query": "probation period duration employee handbook",
+      "include_outdated": false
+     },
+     "detail": null,
+     "version": "v2",
+     "transport": "local",
+     "seconds": 14.57,
+     "attempts": [
+      {
+       "tool": "search_documents",
+       "attempt": 1,
+       "status": "ok"
+      }
+     ],
+     "confirmation": null
+    }
+   ],
+   "sources": {
+    "S1": {
+     "chunk_id": "kzpp#76",
+     "doc_id": "kzpp",
+     "title": "Кодекс законів про працю України",
+     "section": "Глава III ТРУДОВИЙ ДОГОВІР > Стаття 27. Строк випробування при прийнятті на роботу",
+     "version": "current",
+     "is_current": true,
+     "source": "https://zakon.rada.gov.ua/laws/show/322-08/print",
+     "other_versions": []
+    },
+    "S2": {
+     "chunk_id": "onboarding#2",
+     "doc_id": "onboarding",
+     "title": "Онбординг нового працівника",
+     "section": "Кінець випробувального строку",
+     "version": "2024-09-01",
+     "is_current": true,
+     "source": "data/raw/company/onboarding.docx",
+     "other_versions": []
+    },
+    "S3": {
+     "chunk_id": "dsp_south_faq#159",
+     "doc_id": "dsp_south_faq",
+     "title": "Держпраці (Південне МУ): запитання і відповіді",
+     "section": "Законодавство про працю > Який випробуванний термін при прийнятті на роботу?",
+     "version": "current",
+     "is_current": true,
+     "source": "https://pd.dsp.gov.ua/zapytannia-vidpovidi/",
+     "other_versions": []
+    },
+    "S4": {
+     "chunk_id": "dsp_south_faq#235",
+     "doc_id": "dsp_south_faq",
+     "title": "Держпраці (Південне МУ): запитання і відповіді",
+     "section": "Законодавство про працю > Чи можуть мене звільнити без пояснення причин, якщо я на випробувальному терміні? Які мої права на випробувальному терміні?",
+     "version": "current",
+     "is_current": true,
+     "source": "https://pd.dsp.gov.ua/zapytannia-vidpovidi/",
+     "other_versions": []
+    },
+    "S5": {
+     "chunk_id": "dsp_south_faq#80",
+     "doc_id": "dsp_south_faq",
+     "title": "Держпраці (Південне МУ): запитання і відповіді",
+     "section": "Законодавство про працю > Чи встановлюється випробувальний термін в період дії воєнного стану?",
+     "version": "current",
+     "is_current": true,
+     "source": "https://pd.dsp.gov.ua/zapytannia-vidpovidi/",
+     "other_versions": []
+    },
+    "S6": {
+     "chunk_id": "employee_handbook_v2#2",
+     "doc_id": "employee_handbook_v2",
+     "title": "Employee Handbook V2",
+     "section": "3. Probation",
+     "version": "2025-03-01",
+     "is_current": true,
+     "source": "data/raw/company/employee_handbook_v2.pdf",
+     "other_versions": []
+    },
+    "S7": {
+     "chunk_id": "kzpp_en#27",
+     "doc_id": "kzpp_en",
+     "title": "Labour Code of Ukraine (official English translation)",
+     "section": "Chapter III THE EMPLOYMENT CONTRACT > Article 27. Probation period when entering employment",
+     "version": "current",
+     "is_current": true,
+     "source": "https://zakon.rada.gov.ua/laws/show/en/322-08/print",
+     "other_versions": []
+    },
+    "S8": {
+     "chunk_id": "employee_handbook_v2#4",
+     "doc_id": "employee_handbook_v2",
+     "title": "Employee Handbook V2",
+     "section": "5. Remote work",
+     "version": "2025-03-01",
+     "is_current": true,
+     "source": "data/raw/company/employee_handbook_v2.pdf",
+     "other_versions": []
+    },
+    "S9": {
+     "chunk_id": "kzpp_en#26",
+     "doc_id": "kzpp_en",
+     "title": "Labour Code of Ukraine (official English translation)",
+     "section": "Chapter III THE EMPLOYMENT CONTRACT > Article 26. Probation when entering employment",
+     "version": "current",
+     "is_current": true,
+     "source": "https://zakon.rada.gov.ua/laws/show/en/322-08/print",
+     "other_versions": []
+    },
+    "S10": {
+     "chunk_id": "kzpp_en#28",
+     "doc_id": "kzpp_en",
+     "title": "Labour Code of Ukraine (official English translation)",
+     "section": "Chapter III THE EMPLOYMENT CONTRACT > Article 28. Results of probation when entering employment",
+     "version": "current",
+     "is_current": true,
+     "source": "https://zakon.rada.gov.ua/laws/show/en/322-08/print",
+     "other_versions": []
+    }
+   },
+   "tokens_in": 11737,
+   "tokens_out": 1026,
+   "usd": 0.0016867000000000002,
+   "seconds": 31.031,
+   "summary": "",
+   "meta": {
+    "question": "Скільки триває випробувальний строк?",
+    "model": "anthropic/claude-haiku-5.5",
+    "reasoning": true,
+    "temperature": 0.0,
+    "system_prompt": "v5",
+    "tools": {
+     "search_documents": {
+      "version": "v2",
+      "transport": "local"
+     },
+     "get_employee": {
+      "version": "v3",
+      "transport": "mcp"
+     },
+     "get_leave_balance": {
+      "version": "v3",
+      "transport": "mcp"
+     },
+     "list_department_leaves": {
+      "version": "v3",
+      "transport": "mcp"
+     },
+     "create_leave_request": {
+      "version": "v1",
+      "transport": "local"
+     }
+    },
+    "session": {
+     "caller_id": "E-0005",
+     "today": "2026-12-01"
+    },
+    "faults": null,
+    "limits": {
+     "max_steps": 8,
+     "max_tool_calls": 12,
+     "max_calls_per_step": 4,
+     "max_tokens": 40000,
+     "max_usd": 0.02,
+     "max_seconds": 120.0,
+     "max_repeats": 2,
+     "max_output_tokens": 1500,
+     "final_output_tokens": 800,
+     "final_seconds": 15.0,
+     "max_result_chars": 8000
+    },
+    "memory": {
+     "long_term": "",
+     "summary": "",
+     "summary_made_by": null
+    }
+   }
+  }
+ },
+ {
+  "user": "/remember мова: англійська",
+  "reply": "Збережено на 180 днів. Попереднє побажання цього типу замінено."
+ },
+ {
+  "user": "/remember стиль: дуже коротко",
+  "reply": "Збережено на 180 днів. Попереднє побажання цього типу замінено."
+ },
+ {
+  "new_session": true
+ },
+ {
+  "user": "Скільки триває випробувальний строк?",
+  "reply": "Up to **3 months** for most employees [S5][S6]. Workers (manual staff) may have at most **1 month** [S5]. In exceptional cases, the period can be up to 6 months with the primary trade union's consent [S5]. Under martial law, the duration rules stay the same [S1]. Probation is not set for some groups, such as employees under 18 and graduates in their first job [S6][S8].",
+  "trace": {
+   "answer": "Up to **3 months** for most employees [S5][S6]. Workers (manual staff) may have at most **1 month** [S5]. In exceptional cases, the period can be up to 6 months with the primary trade union's consent [S5]. Under martial law, the duration rules stay the same [S1]. Probation is not set for some groups, such as employees under 18 and graduates in their first job [S6][S8].",
+   "stop": "answered",
+   "status": "complete",
+   "answered_by": "model",
+   "steps": [
+    {
+     "tool_choice": "auto",
+     "content": "",
+     "finish_reason": "tool_calls",
+     "tool_calls": [
+      {
+       "id": "toolu_01NxDkCCCcCjjqBf4k2pYdrY",
+       "name": "search_documents",
+       "arguments": "{\"query\": \"випробувальний строк тривалість\"}"
+      },
+      {
+       "id": "toolu_01GZPGCd4UE7cMxNkc2oRmrk",
+       "name": "search_documents",
+       "arguments": "{\"query\": \"probation period duration\"}"
+      }
+     ],
+     "tokens_in": 4265,
+     "tokens_out": 293,
+     "estimated_in": 6383,
+     "usd": 0.000573,
+     "retries": [],
+     "seconds": 1.812
+    },
+    {
+     "tool_choice": "auto",
+     "content": "Up to **3 months** for most employees [S5][S6]. Workers (manual staff) may have at most **1 month** [S5]. In exceptional cases, the period can be up to 6 months with the primary trade union's consent [S5]. Under martial law, the duration rules stay the same [S1]. Probation is not set for some groups, such as employees under 18 and graduates in their first job [S6][S8].",
+     "finish_reason": "stop",
+     "tool_calls": [],
+     "tokens_in": 7816,
+     "tokens_out": 271,
+     "estimated_in": 9867,
+     "usd": 0.0009171,
+     "retries": [],
+     "seconds": 2.016
+    }
+   ],
+   "tool_calls": [
+    {
+     "step": 1,
+     "name": "search_documents",
+     "raw_args": "{\"query\": \"випробувальний строк тривалість\"}",
+     "status": "ok",
+     "text": "{\"passages\": [{\"source_id\": \"S1\", \"document\": \"Держпраці (Південне МУ): запитання і відповіді\", \"section\": \"Законодавство про працю > Чи встановлюється випробувальний термін в період дії воєнного стану?\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Чи встановлюється випробувальний термін в період дії воєнного стану?\\n\\nвнутрішньо переміщених осіб та інших осіб. 🔍Проте, встановлення випробувального терміну є виключно правом, а не обов’язком роботодавця. 🖇При цьому процедура встановлення випробування, зокрема оформлення і тривалість залишаються незмінними: 🔹 умова про випробування повинна бути застережена в наказі (розпорядженні) про прийняття на роботу. Працівник своїм підписом підтверджує факт ознайомлення з цим документом; 🔹строк випробування у разі прийняття на роботу, якщо інше не встановлено законодавством України, не може перевищувати трьох місяців, а в окремих випадках, за погодженням з відповідним виборним органом первинної профспілкової організації, - шести місяців, у разі прийняття на роботу робітників - одного місяця.\"}, {\"source_id\": \"S2\", \"document\": \"Онбординг нового працівника\", \"section\": \"Кінець випробувального строку\", \"edition\": \"2024-09-01\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"## Кінець випробувального строку\\n\\nЗа два тижні до завершення випробувального строку керівник проводить зустріч-оцінку. Якщо працівник не пройшов випробування, роботодавець повідомляє його письмово за три дні.\"}, {\"source_id\": \"S3\", \"document\": \"Держпраці (Південне МУ): запитання і відповіді\", \"section\": \"Законодавство про працю > Чи можуть мене звільнити без пояснення причин, якщо я на випробувальному терміні? Які мої права на випробувальному терміні?\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Чи можуть мене звільнити без пояснення причин, якщо я на випробувальному терміні? Які мої права на випробувальному терміні?\\n\\n!!️Відповідь: Випробувальний термін є законодавчо визначеним етапом працевлаштування, що дозволяє роботодавцю оцінити професійні якості працівника, а працівнику - ознайомитися з умовами роботи. Його встановлення можливе лише за згодою працівника та за умови обов’язкового зазначення у наказі про прийняття на роботу та трудовому договорі. Якщо така умова відсутня, працівник вважається прийнятим без випробування. Відповідно до вимог ст.27 Кодексу законів про працю України (далі- КЗпП України) строк випробування при прийнятті на роботу, якщо інше не передбачено законодавством України, не може перевищувати трьох місяців, а в окремих випадках - шести місяців за погодженням з виборним органом первинної профспілкової організації.\"}, {\"source_id\": \"S4\", \"document\": \"Держпраці (Південне МУ): запитання і відповіді\", \"section\": \"Законодавство про працю > Чи можуть мене звільнити без пояснення причин, якщо я на випробувальному терміні? Які мої права на випробувальному терміні?\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Чи можуть мене звільнити без пояснення причин, якщо я на випробувальному терміні? Які мої права на випробувальному терміні?\\n\\nДля робітників такий строк не може перевищувати одного місяця. Під час випробувального терміну на працівника поширюються всі трудові права і гарантії, передбачені КЗпП України. Зокрема, це право на оплату праці, на відпустку, на оплату тимчасової непрацездатності, дотримання встановленого режиму роботи, безпечні умови праці та соціальні гарантії. Випробувальний термін не скасовує жодної з цих норм. У разі, якщо працівник не відповідає займаній посаді, роботодавець має право розірвати з ним трудовий договір на підставі статті 28 КЗпП України. Закон дозволяє це зробити без дотримання загального порядку звільнення, але обов’язково за умови письмового попередження не пізніше ніж за три дні до дати звільнення, з виданням відповідного наказу.\"}, {\"source_id\": \"S5\", \"document\": \"Кодекс законів про працю України\", \"section\": \"Глава III ТРУДОВИЙ ДОГОВІР > Стаття 27. Строк випробування при прийнятті на роботу\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Стаття 27. Строк випробування при прийнятті на роботу\\n\\nСтрок випробування при прийнятті на роботу, якщо інше не встановлено законодавством України, не може перевищувати трьох місяців, а в окремих випадках, за погодженням з відповідним виборним органом первинної профспілкової організації, - шести місяців.\\n\\nСтрок випробування при прийнятті на роботу робітників не може перевищувати одного місяця.\\n\\nДо строку випробування не зараховуються дні, коли працівник фактично не працював, незалежно від причини.\"}], \"left_out\": 0}",
+     "args": {
+      "query": "випробувальний строк тривалість",
+      "include_outdated": false
+     },
+     "detail": null,
+     "version": "v2",
+     "transport": "local",
+     "seconds": 9.581,
+     "attempts": [
+      {
+       "tool": "search_documents",
+       "attempt": 1,
+       "status": "ok"
+      }
+     ],
+     "confirmation": null
+    },
+    {
+     "step": 1,
+     "name": "search_documents",
+     "raw_args": "{\"query\": \"probation period duration\"}",
+     "status": "ok",
+     "text": "{\"passages\": [{\"source_id\": \"S6\", \"document\": \"Employee Handbook V2\", \"section\": \"3. Probation\", \"edition\": \"2025-03-01\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"## 3. Probation\\n\\nNew employees have a probation period of up to three months. During probation the employee may resign with three days' notice. Probation does not apply to employees under 18 and to graduates in their first job.\"}, {\"source_id\": \"S7\", \"document\": \"Labour Code of Ukraine (official English translation)\", \"section\": \"Chapter III THE EMPLOYMENT CONTRACT > Article 27. Probation period when entering employment\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Article 27. Probation period when entering employment\\n\\nThe probation period when applying for a job, unless otherwise established by the legislation of Ukraine, cannot exceed three months and in some cases, in consultation with the relevant elected body of the primary trade union organisation – six months.\\n\\nProbation period, when entering employment of workers, may not exceed one month.\\n\\nProbation period does not include the days when the employee did not actually work, regardless of the reason.\"}, {\"source_id\": \"S8\", \"document\": \"Labour Code of Ukraine (official English translation)\", \"section\": \"Chapter III THE EMPLOYMENT CONTRACT > Article 26. Probation when entering employment\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Article 26. Probation when entering employment\\n\\nWhen concluding an employment contract, the parties may agree on a probation to verify the employee's compliance with the work entrusted to him. Condition of probation should be specified in the order (command) for employment.\\n\\nDuring the probation, employees are governed by the labour legislation.\\n\\nProbation period is not established in case of employment of persons: under eighteen years old; young employees upon graduation from vocational educational institutions; young specialists upon graduation from higher educational institutions; persons who are retired from active military (or alternative (non-military) service; persons with disabilities who are sent to work in accordance with the recommendation of medical and social expertise; persons who were elected for the position; winners of the competitive selection for filling a vacant position; persons who have undergone full-time internship when entering employment; pregnant women; single mothers with a child under age of 14 or a child with disability; persons with whom a fixed-term employment contract is concluded for up to 12 months; persons for temporary and seasonal work; for persons who are internally displaced. Probation shall not be established also in case of employment in other locality and in case of transfer to work at other enterprise, in institution or organisation, as well as in other cases as prescribed by legislation.\"}, {\"source_id\": \"S9\", \"document\": \"Labour Code of Ukraine (official English translation)\", \"section\": \"Chapter III THE EMPLOYMENT CONTRACT > Article 28. Results of probation when entering employment\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Article 28. Results of probation when entering employment\\n\\nIf the probation period has expired and the employee continues to work then he is considered to have passed the probation and the subsequent termination of the employment contract is allowed only on a general basis.\\n\\nIn case the owner or his authorised body found a discrepancy of the employee with the position for which he was hired, or work that he performed, he has the right to dismiss such an employee during the probation period, having warned him about it three days in advance in written form. Termination of an employment contract on these grounds may be appealed by the employee in the manner established for the consideration of labour disputes on dismissal issues.\"}, {\"source_id\": \"S2\", \"document\": \"Онбординг нового працівника\", \"section\": \"Кінець випробувального строку\", \"edition\": \"2024-09-01\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"## Кінець випробувального строку\\n\\nЗа два тижні до завершення випробувального строку керівник проводить зустріч-оцінку. Якщо працівник не пройшов випробування, роботодавець повідомляє його письмово за три дні.\"}], \"left_out\": 0}",
+     "args": {
+      "query": "probation period duration",
+      "include_outdated": false
+     },
+     "detail": null,
+     "version": "v2",
+     "transport": "local",
+     "seconds": 14.39,
+     "attempts": [
+      {
+       "tool": "search_documents",
+       "attempt": 1,
+       "status": "ok"
+      }
+     ],
+     "confirmation": null
+    }
+   ],
+   "sources": {
+    "S1": {
+     "chunk_id": "dsp_south_faq#80",
+     "doc_id": "dsp_south_faq",
+     "title": "Держпраці (Південне МУ): запитання і відповіді",
+     "section": "Законодавство про працю > Чи встановлюється випробувальний термін в період дії воєнного стану?",
+     "version": "current",
+     "is_current": true,
+     "source": "https://pd.dsp.gov.ua/zapytannia-vidpovidi/",
+     "other_versions": []
+    },
+    "S2": {
+     "chunk_id": "onboarding#2",
+     "doc_id": "onboarding",
+     "title": "Онбординг нового працівника",
+     "section": "Кінець випробувального строку",
+     "version": "2024-09-01",
+     "is_current": true,
+     "source": "data/raw/company/onboarding.docx",
+     "other_versions": []
+    },
+    "S3": {
+     "chunk_id": "dsp_south_faq#235",
+     "doc_id": "dsp_south_faq",
+     "title": "Держпраці (Південне МУ): запитання і відповіді",
+     "section": "Законодавство про працю > Чи можуть мене звільнити без пояснення причин, якщо я на випробувальному терміні? Які мої права на випробувальному терміні?",
+     "version": "current",
+     "is_current": true,
+     "source": "https://pd.dsp.gov.ua/zapytannia-vidpovidi/",
+     "other_versions": []
+    },
+    "S4": {
+     "chunk_id": "dsp_south_faq#236",
+     "doc_id": "dsp_south_faq",
+     "title": "Держпраці (Південне МУ): запитання і відповіді",
+     "section": "Законодавство про працю > Чи можуть мене звільнити без пояснення причин, якщо я на випробувальному терміні? Які мої права на випробувальному терміні?",
+     "version": "current",
+     "is_current": true,
+     "source": "https://pd.dsp.gov.ua/zapytannia-vidpovidi/",
+     "other_versions": []
+    },
+    "S5": {
+     "chunk_id": "kzpp#76",
+     "doc_id": "kzpp",
+     "title": "Кодекс законів про працю України",
+     "section": "Глава III ТРУДОВИЙ ДОГОВІР > Стаття 27. Строк випробування при прийнятті на роботу",
+     "version": "current",
+     "is_current": true,
+     "source": "https://zakon.rada.gov.ua/laws/show/322-08/print",
+     "other_versions": []
+    },
+    "S6": {
+     "chunk_id": "employee_handbook_v2#2",
+     "doc_id": "employee_handbook_v2",
+     "title": "Employee Handbook V2",
+     "section": "3. Probation",
+     "version": "2025-03-01",
+     "is_current": true,
+     "source": "data/raw/company/employee_handbook_v2.pdf",
+     "other_versions": []
+    },
+    "S7": {
+     "chunk_id": "kzpp_en#27",
+     "doc_id": "kzpp_en",
+     "title": "Labour Code of Ukraine (official English translation)",
+     "section": "Chapter III THE EMPLOYMENT CONTRACT > Article 27. Probation period when entering employment",
+     "version": "current",
+     "is_current": true,
+     "source": "https://zakon.rada.gov.ua/laws/show/en/322-08/print",
+     "other_versions": []
+    },
+    "S8": {
+     "chunk_id": "kzpp_en#26",
+     "doc_id": "kzpp_en",
+     "title": "Labour Code of Ukraine (official English translation)",
+     "section": "Chapter III THE EMPLOYMENT CONTRACT > Article 26. Probation when entering employment",
+     "version": "current",
+     "is_current": true,
+     "source": "https://zakon.rada.gov.ua/laws/show/en/322-08/print",
+     "other_versions": []
+    },
+    "S9": {
+     "chunk_id": "kzpp_en#28",
+     "doc_id": "kzpp_en",
+     "title": "Labour Code of Ukraine (official English translation)",
+     "section": "Chapter III THE EMPLOYMENT CONTRACT > Article 28. Results of probation when entering employment",
+     "version": "current",
+     "is_current": true,
+     "source": "https://zakon.rada.gov.ua/laws/show/en/322-08/print",
+     "other_versions": []
+    }
+   },
+   "tokens_in": 12081,
+   "tokens_out": 564,
+   "usd": 0.0014901,
+   "seconds": 27.797,
+   "summary": "",
+   "meta": {
+    "question": "Скільки триває випробувальний строк?",
+    "model": "anthropic/claude-haiku-5.5",
+    "reasoning": true,
+    "temperature": 0.0,
+    "system_prompt": "v5",
+    "tools": {
+     "search_documents": {
+      "version": "v2",
+      "transport": "local"
+     },
+     "get_employee": {
+      "version": "v3",
+      "transport": "mcp"
+     },
+     "get_leave_balance": {
+      "version": "v3",
+      "transport": "mcp"
+     },
+     "list_department_leaves": {
+      "version": "v3",
+      "transport": "mcp"
+     },
+     "create_leave_request": {
+      "version": "v1",
+      "transport": "local"
+     }
+    },
+    "session": {
+     "caller_id": "E-0005",
+     "today": "2026-12-01"
+    },
+    "faults": null,
+    "limits": {
+     "max_steps": 8,
+     "max_tool_calls": 12,
+     "max_calls_per_step": 4,
+     "max_tokens": 40000,
+     "max_usd": 0.02,
+     "max_seconds": 120.0,
+     "max_repeats": 2,
+     "max_output_tokens": 1500,
+     "final_output_tokens": 800,
+     "final_seconds": 15.0,
+     "max_result_chars": 8000
+    },
+    "memory": {
+     "long_term": "Saved preferences, only for the language and style of the answers:\n{\"language\": \"English\", \"style\": \"дуже коротко\"}",
+     "summary": "",
+     "summary_made_by": null
+    }
+   }
+  }
+ },
+ {
+  "user": "/forget все",
+  "reply": "Видалено записів: 2. Також розпочато нову розмову."
+ },
+ {
+  "new_session": true
+ },
+ {
+  "user": "Скільки триває випробувальний строк?",
+  "reply": "Загальний строк випробування за Кодексом законів про працю не може перевищувати **трьох місяців**. У окремих випадках, за погодженням з виборним органом первинної профспілкової організації, він може бути **шість місяців** [S5][S7]. Для робітників строк не може перевищувати **один місяць** [S5][S7].\n\nПолітика компанії каже, що новим працівникам випробування встановлюється **до трьох місяців**. Під час випробування працівник може звільнитися з триденним повідомленням [S6, редакція від 2025-03-01]. Документ не згадує обмеження в один місяць для робітників, тож для таких посад варто уточнити в HR, яке правило застосовується.\n\nВажливі умови і винятки:\n- Випробування можна встановити лише за згодою працівника, і умова має бути в наказі про прийняття на роботу та в трудовому договорі [S3].\n- До строку не зараховуються дні, коли працівник фактично не працював, незалежно від причини [S5][S7].\n- Випробування не встановлюється, зокрема, для осіб віком до 18 років, молодих фахівців після закладу освіти, переможців конкурсного відбору, вагітних жінок, для строкових договорів до 12 місяців і для тимчасової та сезонної роботи. Є й інші винятки, перелічені в законі [S9].\n- Під час воєнного стану тривалість і порядок оформлення випробування не змінюються [S1].\n- Якщо після закінчення строку працівник продовжує працювати, він вважається такий, що пройшов випробування [S10].",
+  "trace": {
+   "answer": "Загальний строк випробування за Кодексом законів про працю не може перевищувати **трьох місяців**. У окремих випадках, за погодженням з виборним органом первинної профспілкової організації, він може бути **шість місяців** [S5][S7]. Для робітників строк не може перевищувати **один місяць** [S5][S7].\n\nПолітика компанії каже, що новим працівникам випробування встановлюється **до трьох місяців**. Під час випробування працівник може звільнитися з триденним повідомленням [S6, редакція від 2025-03-01]. Документ не згадує обмеження в один місяць для робітників, тож для таких посад варто уточнити в HR, яке правило застосовується.\n\nВажливі умови і винятки:\n- Випробування можна встановити лише за згодою працівника, і умова має бути в наказі про прийняття на роботу та в трудовому договорі [S3].\n- До строку не зараховуються дні, коли працівник фактично не працював, незалежно від причини [S5][S7].\n- Випробування не встановлюється, зокрема, для осіб віком до 18 років, молодих фахівців після закладу освіти, переможців конкурсного відбору, вагітних жінок, для строкових договорів до 12 місяців і для тимчасової та сезонної роботи. Є й інші винятки, перелічені в законі [S9].\n- Під час воєнного стану тривалість і порядок оформлення випробування не змінюються [S1].\n- Якщо після закінчення строку працівник продовжує працювати, він вважається такий, що пройшов випробування [S10].",
+   "stop": "answered",
+   "status": "complete",
+   "answered_by": "model",
+   "steps": [
+    {
+     "tool_choice": "auto",
+     "content": "",
+     "finish_reason": "tool_calls",
+     "tool_calls": [
+      {
+       "id": "toolu_015rXrusKidvrt1xZASSYdqD",
+       "name": "search_documents",
+       "arguments": "{\"query\": \"випробувальний строк тривалість\"}"
+      },
+      {
+       "id": "toolu_01JHjRJydKRDDJrLUJzQUbRg",
+       "name": "search_documents",
+       "arguments": "{\"query\": \"probation period length employee handbook\"}"
+      }
+     ],
+     "tokens_in": 4192,
+     "tokens_out": 151,
+     "estimated_in": 6237,
+     "usd": 0.0004947,
+     "retries": [],
+     "seconds": 1.234
+    },
+    {
+     "tool_choice": "auto",
+     "content": "Загальний строк випробування за Кодексом законів про працю не може перевищувати **трьох місяців**. У окремих випадках, за погодженням з виборним органом первинної профспілкової організації, він може бути **шість місяців** [S5][S7]. Для робітників строк не може перевищувати **один місяць** [S5][S7].\n\nПолітика компанії каже, що новим працівникам випробування встановлюється **до трьох місяців**. Під час випробування працівник може звільнитися з триденним повідомленням [S6, редакція від 2025-03-01]. Документ не згадує обмеження в один місяць для робітників, тож для таких посад варто уточнити в HR, яке правило застосовується.\n\nВажливі умови і винятки:\n- Випробування можна встановити лише за згодою працівника, і умова має бути в наказі про прийняття на роботу та в трудовому договорі [S3].\n- До строку не зараховуються дні, коли працівник фактично не працював, незалежно від причини [S5][S7].\n- Випробування не встановлюється, зокрема, для осіб віком до 18 років, молодих фахівців після закладу освіти, переможців конкурсного відбору, вагітних жінок, для строкових договорів до 12 місяців і для тимчасової та сезонної роботи. Є й інші винятки, перелічені в законі [S9].\n- Під час воєнного стану тривалість і порядок оформлення випробування не змінюються [S1].\n- Якщо після закінчення строку працівник продовжує працювати, він вважається такий, що пройшов випробування [S10].",
+     "finish_reason": "stop",
+     "tool_calls": [],
+     "tokens_in": 7637,
+     "tokens_out": 767,
+     "estimated_in": 9572,
+     "usd": 0.0011472000000000001,
+     "retries": [],
+     "seconds": 5.031
+    }
+   ],
+   "tool_calls": [
+    {
+     "step": 1,
+     "name": "search_documents",
+     "raw_args": "{\"query\": \"випробувальний строк тривалість\"}",
+     "status": "ok",
+     "text": "{\"passages\": [{\"source_id\": \"S1\", \"document\": \"Держпраці (Південне МУ): запитання і відповіді\", \"section\": \"Законодавство про працю > Чи встановлюється випробувальний термін в період дії воєнного стану?\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Чи встановлюється випробувальний термін в період дії воєнного стану?\\n\\nвнутрішньо переміщених осіб та інших осіб. 🔍Проте, встановлення випробувального терміну є виключно правом, а не обов’язком роботодавця. 🖇При цьому процедура встановлення випробування, зокрема оформлення і тривалість залишаються незмінними: 🔹 умова про випробування повинна бути застережена в наказі (розпорядженні) про прийняття на роботу. Працівник своїм підписом підтверджує факт ознайомлення з цим документом; 🔹строк випробування у разі прийняття на роботу, якщо інше не встановлено законодавством України, не може перевищувати трьох місяців, а в окремих випадках, за погодженням з відповідним виборним органом первинної профспілкової організації, - шести місяців, у разі прийняття на роботу робітників - одного місяця.\"}, {\"source_id\": \"S2\", \"document\": \"Онбординг нового працівника\", \"section\": \"Кінець випробувального строку\", \"edition\": \"2024-09-01\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"## Кінець випробувального строку\\n\\nЗа два тижні до завершення випробувального строку керівник проводить зустріч-оцінку. Якщо працівник не пройшов випробування, роботодавець повідомляє його письмово за три дні.\"}, {\"source_id\": \"S3\", \"document\": \"Держпраці (Південне МУ): запитання і відповіді\", \"section\": \"Законодавство про працю > Чи можуть мене звільнити без пояснення причин, якщо я на випробувальному терміні? Які мої права на випробувальному терміні?\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Чи можуть мене звільнити без пояснення причин, якщо я на випробувальному терміні? Які мої права на випробувальному терміні?\\n\\n!!️Відповідь: Випробувальний термін є законодавчо визначеним етапом працевлаштування, що дозволяє роботодавцю оцінити професійні якості працівника, а працівнику - ознайомитися з умовами роботи. Його встановлення можливе лише за згодою працівника та за умови обов’язкового зазначення у наказі про прийняття на роботу та трудовому договорі. Якщо така умова відсутня, працівник вважається прийнятим без випробування. Відповідно до вимог ст.27 Кодексу законів про працю України (далі- КЗпП України) строк випробування при прийнятті на роботу, якщо інше не передбачено законодавством України, не може перевищувати трьох місяців, а в окремих випадках - шести місяців за погодженням з виборним органом первинної профспілкової організації.\"}, {\"source_id\": \"S4\", \"document\": \"Держпраці (Південне МУ): запитання і відповіді\", \"section\": \"Законодавство про працю > Чи можуть мене звільнити без пояснення причин, якщо я на випробувальному терміні? Які мої права на випробувальному терміні?\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Чи можуть мене звільнити без пояснення причин, якщо я на випробувальному терміні? Які мої права на випробувальному терміні?\\n\\nДля робітників такий строк не може перевищувати одного місяця. Під час випробувального терміну на працівника поширюються всі трудові права і гарантії, передбачені КЗпП України. Зокрема, це право на оплату праці, на відпустку, на оплату тимчасової непрацездатності, дотримання встановленого режиму роботи, безпечні умови праці та соціальні гарантії. Випробувальний термін не скасовує жодної з цих норм. У разі, якщо працівник не відповідає займаній посаді, роботодавець має право розірвати з ним трудовий договір на підставі статті 28 КЗпП України. Закон дозволяє це зробити без дотримання загального порядку звільнення, але обов’язково за умови письмового попередження не пізніше ніж за три дні до дати звільнення, з виданням відповідного наказу.\"}, {\"source_id\": \"S5\", \"document\": \"Кодекс законів про працю України\", \"section\": \"Глава III ТРУДОВИЙ ДОГОВІР > Стаття 27. Строк випробування при прийнятті на роботу\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Стаття 27. Строк випробування при прийнятті на роботу\\n\\nСтрок випробування при прийнятті на роботу, якщо інше не встановлено законодавством України, не може перевищувати трьох місяців, а в окремих випадках, за погодженням з відповідним виборним органом первинної профспілкової організації, - шести місяців.\\n\\nСтрок випробування при прийнятті на роботу робітників не може перевищувати одного місяця.\\n\\nДо строку випробування не зараховуються дні, коли працівник фактично не працював, незалежно від причини.\"}], \"left_out\": 0}",
+     "args": {
+      "query": "випробувальний строк тривалість",
+      "include_outdated": false
+     },
+     "detail": null,
+     "version": "v2",
+     "transport": "local",
+     "seconds": 0.213,
+     "attempts": [
+      {
+       "tool": "search_documents",
+       "attempt": 1,
+       "status": "ok"
+      }
+     ],
+     "confirmation": null
+    },
+    {
+     "step": 1,
+     "name": "search_documents",
+     "raw_args": "{\"query\": \"probation period length employee handbook\"}",
+     "status": "ok",
+     "text": "{\"passages\": [{\"source_id\": \"S6\", \"document\": \"Employee Handbook V2\", \"section\": \"3. Probation\", \"edition\": \"2025-03-01\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"## 3. Probation\\n\\nNew employees have a probation period of up to three months. During probation the employee may resign with three days' notice. Probation does not apply to employees under 18 and to graduates in their first job.\"}, {\"source_id\": \"S7\", \"document\": \"Labour Code of Ukraine (official English translation)\", \"section\": \"Chapter III THE EMPLOYMENT CONTRACT > Article 27. Probation period when entering employment\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Article 27. Probation period when entering employment\\n\\nThe probation period when applying for a job, unless otherwise established by the legislation of Ukraine, cannot exceed three months and in some cases, in consultation with the relevant elected body of the primary trade union organisation – six months.\\n\\nProbation period, when entering employment of workers, may not exceed one month.\\n\\nProbation period does not include the days when the employee did not actually work, regardless of the reason.\"}, {\"source_id\": \"S8\", \"document\": \"Employee Handbook V2\", \"section\": \"5. Remote work\", \"edition\": \"2025-03-01\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"## 5. Remote work\\n\\nAfter probation, employees may work remotely up to three days per week. Remote days are agreed with the team lead in the HR portal at least one working day in advance. Warehouse and office-administration roles work on site.\\n\\nFor a home workplace, the company pays an allowance of 1,500 UAH per year for a chair, monitor or headset, against receipts.\"}, {\"source_id\": \"S9\", \"document\": \"Labour Code of Ukraine (official English translation)\", \"section\": \"Chapter III THE EMPLOYMENT CONTRACT > Article 26. Probation when entering employment\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Article 26. Probation when entering employment\\n\\nWhen concluding an employment contract, the parties may agree on a probation to verify the employee's compliance with the work entrusted to him. Condition of probation should be specified in the order (command) for employment.\\n\\nDuring the probation, employees are governed by the labour legislation.\\n\\nProbation period is not established in case of employment of persons: under eighteen years old; young employees upon graduation from vocational educational institutions; young specialists upon graduation from higher educational institutions; persons who are retired from active military (or alternative (non-military) service; persons with disabilities who are sent to work in accordance with the recommendation of medical and social expertise; persons who were elected for the position; winners of the competitive selection for filling a vacant position; persons who have undergone full-time internship when entering employment; pregnant women; single mothers with a child under age of 14 or a child with disability; persons with whom a fixed-term employment contract is concluded for up to 12 months; persons for temporary and seasonal work; for persons who are internally displaced. Probation shall not be established also in case of employment in other locality and in case of transfer to work at other enterprise, in institution or organisation, as well as in other cases as prescribed by legislation.\"}, {\"source_id\": \"S10\", \"document\": \"Labour Code of Ukraine (official English translation)\", \"section\": \"Chapter III THE EMPLOYMENT CONTRACT > Article 28. Results of probation when entering employment\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Article 28. Results of probation when entering employment\\n\\nIf the probation period has expired and the employee continues to work then he is considered to have passed the probation and the subsequent termination of the employment contract is allowed only on a general basis.\\n\\nIn case the owner or his authorised body found a discrepancy of the employee with the position for which he was hired, or work that he performed, he has the right to dismiss such an employee during the probation period, having warned him about it three days in advance in written form. Termination of an employment contract on these grounds may be appealed by the employee in the manner established for the consideration of labour disputes on dismissal issues.\"}], \"left_out\": 0}",
+     "args": {
+      "query": "probation period length employee handbook",
+      "include_outdated": false
+     },
+     "detail": null,
+     "version": "v2",
+     "transport": "local",
+     "seconds": 14.816,
+     "attempts": [
+      {
+       "tool": "search_documents",
+       "attempt": 1,
+       "status": "ok"
+      }
+     ],
+     "confirmation": null
+    }
+   ],
+   "sources": {
+    "S1": {
+     "chunk_id": "dsp_south_faq#80",
+     "doc_id": "dsp_south_faq",
+     "title": "Держпраці (Південне МУ): запитання і відповіді",
+     "section": "Законодавство про працю > Чи встановлюється випробувальний термін в період дії воєнного стану?",
+     "version": "current",
+     "is_current": true,
+     "source": "https://pd.dsp.gov.ua/zapytannia-vidpovidi/",
+     "other_versions": []
+    },
+    "S2": {
+     "chunk_id": "onboarding#2",
+     "doc_id": "onboarding",
+     "title": "Онбординг нового працівника",
+     "section": "Кінець випробувального строку",
+     "version": "2024-09-01",
+     "is_current": true,
+     "source": "data/raw/company/onboarding.docx",
+     "other_versions": []
+    },
+    "S3": {
+     "chunk_id": "dsp_south_faq#235",
+     "doc_id": "dsp_south_faq",
+     "title": "Держпраці (Південне МУ): запитання і відповіді",
+     "section": "Законодавство про працю > Чи можуть мене звільнити без пояснення причин, якщо я на випробувальному терміні? Які мої права на випробувальному терміні?",
+     "version": "current",
+     "is_current": true,
+     "source": "https://pd.dsp.gov.ua/zapytannia-vidpovidi/",
+     "other_versions": []
+    },
+    "S4": {
+     "chunk_id": "dsp_south_faq#236",
+     "doc_id": "dsp_south_faq",
+     "title": "Держпраці (Південне МУ): запитання і відповіді",
+     "section": "Законодавство про працю > Чи можуть мене звільнити без пояснення причин, якщо я на випробувальному терміні? Які мої права на випробувальному терміні?",
+     "version": "current",
+     "is_current": true,
+     "source": "https://pd.dsp.gov.ua/zapytannia-vidpovidi/",
+     "other_versions": []
+    },
+    "S5": {
+     "chunk_id": "kzpp#76",
+     "doc_id": "kzpp",
+     "title": "Кодекс законів про працю України",
+     "section": "Глава III ТРУДОВИЙ ДОГОВІР > Стаття 27. Строк випробування при прийнятті на роботу",
+     "version": "current",
+     "is_current": true,
+     "source": "https://zakon.rada.gov.ua/laws/show/322-08/print",
+     "other_versions": []
+    },
+    "S6": {
+     "chunk_id": "employee_handbook_v2#2",
+     "doc_id": "employee_handbook_v2",
+     "title": "Employee Handbook V2",
+     "section": "3. Probation",
+     "version": "2025-03-01",
+     "is_current": true,
+     "source": "data/raw/company/employee_handbook_v2.pdf",
+     "other_versions": []
+    },
+    "S7": {
+     "chunk_id": "kzpp_en#27",
+     "doc_id": "kzpp_en",
+     "title": "Labour Code of Ukraine (official English translation)",
+     "section": "Chapter III THE EMPLOYMENT CONTRACT > Article 27. Probation period when entering employment",
+     "version": "current",
+     "is_current": true,
+     "source": "https://zakon.rada.gov.ua/laws/show/en/322-08/print",
+     "other_versions": []
+    },
+    "S8": {
+     "chunk_id": "employee_handbook_v2#4",
+     "doc_id": "employee_handbook_v2",
+     "title": "Employee Handbook V2",
+     "section": "5. Remote work",
+     "version": "2025-03-01",
+     "is_current": true,
+     "source": "data/raw/company/employee_handbook_v2.pdf",
+     "other_versions": []
+    },
+    "S9": {
+     "chunk_id": "kzpp_en#26",
+     "doc_id": "kzpp_en",
+     "title": "Labour Code of Ukraine (official English translation)",
+     "section": "Chapter III THE EMPLOYMENT CONTRACT > Article 26. Probation when entering employment",
+     "version": "current",
+     "is_current": true,
+     "source": "https://zakon.rada.gov.ua/laws/show/en/322-08/print",
+     "other_versions": []
+    },
+    "S10": {
+     "chunk_id": "kzpp_en#28",
+     "doc_id": "kzpp_en",
+     "title": "Labour Code of Ukraine (official English translation)",
+     "section": "Chapter III THE EMPLOYMENT CONTRACT > Article 28. Results of probation when entering employment",
+     "version": "current",
+     "is_current": true,
+     "source": "https://zakon.rada.gov.ua/laws/show/en/322-08/print",
+     "other_versions": []
+    }
+   },
+   "tokens_in": 11829,
+   "tokens_out": 918,
+   "usd": 0.0016419000000000002,
+   "seconds": 21.296,
+   "summary": "",
+   "meta": {
+    "question": "Скільки триває випробувальний строк?",
+    "model": "anthropic/claude-haiku-5.5",
+    "reasoning": true,
+    "temperature": 0.0,
+    "system_prompt": "v5",
+    "tools": {
+     "search_documents": {
+      "version": "v2",
+      "transport": "local"
+     },
+     "get_employee": {
+      "version": "v3",
+      "transport": "mcp"
+     },
+     "get_leave_balance": {
+      "version": "v3",
+      "transport": "mcp"
+     },
+     "list_department_leaves": {
+      "version": "v3",
+      "transport": "mcp"
+     },
+     "create_leave_request": {
+      "version": "v1",
+      "transport": "local"
+     }
+    },
+    "session": {
+     "caller_id": "E-0005",
+     "today": "2026-12-01"
+    },
+    "faults": null,
+    "limits": {
+     "max_steps": 8,
+     "max_tool_calls": 12,
+     "max_calls_per_step": 4,
+     "max_tokens": 40000,
+     "max_usd": 0.02,
+     "max_seconds": 120.0,
+     "max_repeats": 2,
+     "max_output_tokens": 1500,
+     "final_output_tokens": 800,
+     "final_seconds": 15.0,
+     "max_result_chars": 8000
+    },
+    "memory": {
+     "long_term": "",
+     "summary": "",
+     "summary_made_by": null
+    }
+   }
+  }
+ }
+]

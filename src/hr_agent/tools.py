@@ -31,6 +31,7 @@ class RequestContext:
     caller_id: str | None = None                               # the signed-in user, set by the application
     today: date = field(default_factory=date.today)
     sources: dict[str, dict] = field(default_factory=dict)     # "S1" -> the chunk a search returned
+    first_source: int = 1                                      # ids are not reused within a conversation
     seen_ids: set[str] = field(default_factory=set)            # employee codes the HR system itself returned
     scratch: dict = field(default_factory=dict)                # from `prepare` to `run` of the same call
     attempts: list[dict] = field(default_factory=list)         # the trace of the current call

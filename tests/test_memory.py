@@ -7,7 +7,7 @@ import pytest
 from pydantic import BaseModel, ConfigDict
 from test_loop import BASE, Clock, Model, calls
 
-from hr_agent.conversation import Conversation, Turn, name_sources, tokens
+from hr_agent.conversation import Conversation, Turn, tokens
 from hr_agent.executor import Executor
 from hr_agent.llm import ModelError, Reply, ToolCall
 from hr_agent.loop import MEMORY_NOTE, Agent, Memory, whole_sentences
@@ -287,21 +287,31 @@ def test_forget_also_drops_the_conversation(world):
 
 # ---------------------------------------------------------------- short-term memory
 
-def test_old_answers_name_the_documents_in_words(world):
-    """S1 of an old answer would be another passage in the next request, and the citation check would accept it."""
-    chat = world.open(search(), Reply("Так, за заявою [S1][S1]."), Reply("ok"))
-    chat.handle("Чи можна перенести відпустку?")
-    chat.handle("А скільки?")
-    old = world.sent()[2]
-    assert old == {"role": "assistant",
-                   "content": "Так, за заявою [Політика, 3. Поділ, 2025-03-01][Політика, 3. Поділ, 2025-03-01]."}
-    assert name_sources("a [S9] (S1) S1", {}) == "a [невідоме джерело] (невідоме джерело) S1"
+def test_source_ids_are_never_reused_in_a_conversation(world):
+    """With S1 in both requests, a copied old citation would point to another passage and pass the check."""
+    chat = world.open(search(), Reply("Так [S1]."), search(), Reply("Так [S1]."), final="Так [S2].")
+    first = chat.handle("Чи можна перенести відпустку?").result
+    second = chat.handle("А скільки?").result
+    assert list(first.sources) == ["S1"] and list(second.sources) == ["S2"], "the same passage, another request"
+    assert second.meta["citations"]["problems"] == {"unknown": ["S1"]} and second.answer == "Так [S2]."
+    messages = world.model.calls[2]["messages"]
+    assert messages[3]["content"] == "Так [S1]."
+    assert messages[1]["content"].endswith("S1: Політика, 3. Поділ, 2025-03-01")
 
 
-def test_an_old_source_id_is_not_a_source_of_the_next_request(world):
-    chat = world.open(search(), Reply("Так [S1]."), Reply("Так [S1]."), final="Так.")
-    assert chat.handle("Питання?").result.stop == "answered"
-    assert chat.handle("А ще раз?").result.meta["citations"]["problems"] == {"unknown": ["S1"]}
+def test_a_new_conversation_starts_the_source_ids_again(world):
+    chat = world.open(search(), Reply("Так [S1]."), search(), Reply("Так [S1]."))
+    chat.handle("Питання?")
+    chat.handle("/new")
+    result = chat.handle("Питання?").result
+    assert list(result.sources) == ["S1"] and len(world.sent()) == 4, "no history and no memory message"
+
+
+def test_the_text_to_summarize_names_the_documents():
+    """The ids do not stay after a summary, so they would mean nothing."""
+    turn = Turn("Питання", "Так [S1][S9] (S1) S1.", {"S1": "Політика, 3. Поділ, 2025-03-01"})
+    assert turn.text() == ("User: Питання\nAssistant: Так [Політика, 3. Поділ, 2025-03-01][невідоме джерело] "
+                           "(Політика, 3. Поділ, 2025-03-01) S1.")
 
 
 def long_talk(chat, n=6, size=1500):

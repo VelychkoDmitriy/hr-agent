@@ -55,3 +55,11 @@ A released version is never edited. A change is a new file and an entry here.
   answers and the summary are not sources and give no values for tools. Code keeps memory out of the user's words.
 - A saved language preference replaces the language of the question.
 - summary v1: what the user said, asked and wants, and the documents; no employee codes or data of the HR system.
+
+## system v6, summary v2 (2026-12-01)
+- First live dialogues with v5: old answers named their documents in words, and the model copied that format. One answer
+  had no source_id at all, so the citation check saw nothing. Now the ids stay and are never reused in a conversation;
+  the prompt says that a name is not a citation, and code asks once for the missing citations.
+- Two answers were cut by the length limits, some had over 200 words: usually up to 150 words. The limits stay.
+- summary v1 repeated the answers and was cut at 800 tokens: summary v2 has at most 100 words, what the user said goes
+  first, and answers are left out because facts are checked again anyway.
