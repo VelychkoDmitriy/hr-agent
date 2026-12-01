@@ -1,0 +1,98 @@
+"""The chat model with tool calling, through OpenRouter. The loop needs only `chat`, so tests use a scripted model."""
+import os
+import random
+import time
+from dataclasses import dataclass, field
+from typing import Protocol
+
+from .config import ROOT, Settings
+
+BASE_URL = "https://openrouter.ai/api/v1"
+MAX_ATTEMPTS = 3
+PAUSES = (1.0, 2.0)            # seconds before attempts 2 and 3, plus up to 25% of jitter
+
+
+@dataclass
+class ToolCall:
+    id: str
+    name: str
+    arguments: str             # JSON text exactly as the model wrote it: it may be broken
+
+
+@dataclass
+class Reply:
+    content: str = ""
+    tool_calls: list[ToolCall] = field(default_factory=list)
+    tokens_in: int = 0
+    tokens_out: int = 0
+    usd: float = 0.0
+    finish_reason: str = "stop"
+    attempts: list[dict] = field(default_factory=list)       # failed attempts and the pauses after them
+
+
+class ModelError(Exception):
+    """The model could not be reached. `attempts` shows what was tried."""
+
+    def __init__(self, message: str, attempts: list[dict]):
+        super().__init__(message)
+        self.attempts = attempts
+
+
+class ChatModel(Protocol):
+    def chat(self, messages: list[dict], tools: list[dict], tool_choice: str, max_tokens: int,
+             timeout_s: float) -> Reply: ...
+
+
+class OpenRouterModel:
+    def __init__(self, settings: Settings, client=None, sleep=time.sleep, clock=time.monotonic):
+        self.settings, self.sleep, self.clock = settings, sleep, clock
+        self.client = client or self._client()
+
+    @staticmethod
+    def _client():
+        from dotenv import load_dotenv
+        from openai import OpenAI
+        load_dotenv(ROOT / ".env")
+        key = os.environ.get("OPENROUTER_API_KEY")
+        if not key:
+            raise SystemExit("OPENROUTER_API_KEY is not set: copy .env.example to .env and add the key")
+        return OpenAI(api_key=key, base_url=BASE_URL, max_retries=0)        # retries are ours, so the trace has them
+
+    def chat(self, messages, tools, tool_choice, max_tokens, timeout_s) -> Reply:
+        import openai
+        deadline, attempts = self.clock() + timeout_s, []
+        kwargs = dict(model=self.settings.model, messages=messages, temperature=self.settings.temperature,
+                      max_tokens=max_tokens,
+                      # without this the model may spend the whole max_tokens on hidden reasoning (seen in block 2)
+                      extra_body={"reasoning": {"enabled": False}, "usage": {"include": True}})
+        if tools:              # sent on the final call too: some providers refuse tool messages without the tool list
+            kwargs.update(tools=tools, tool_choice=tool_choice)
+        for n in range(1, MAX_ATTEMPTS + 1):
+            try:
+                response = self.client.chat.completions.create(**kwargs, timeout=max(deadline - self.clock(), 0.1))
+                return self._reply(response, attempts)
+            except (openai.APITimeoutError, openai.APIConnectionError, openai.RateLimitError,
+                    openai.InternalServerError) as e:
+                error = type(e).__name__
+            except openai.APIError as e:               # a bad request or a bad key: waiting does not help
+                attempts.append({"attempt": n, "error": type(e).__name__, "pause_s": 0})
+                raise ModelError(type(e).__name__, attempts) from e
+            pause = PAUSES[n - 1] * (1 + random.random() / 4) if n < MAX_ATTEMPTS else 0
+            if n == MAX_ATTEMPTS or self.clock() + pause >= deadline:
+                attempts.append({"attempt": n, "error": error, "pause_s": 0})
+                raise ModelError(error, attempts)
+            attempts.append({"attempt": n, "error": error, "pause_s": round(pause, 2)})
+            self.sleep(pause)
+        raise AssertionError("unreachable")
+
+    def _reply(self, response, attempts: list[dict]) -> Reply:
+        if not response.choices:
+            raise ModelError("empty response", attempts)
+        choice, usage = response.choices[0], response.usage
+        if usage is None:      # without usage the budget cannot be checked, so the request must not go on
+            raise ModelError("no usage in the response", attempts)
+        calls = [ToolCall(c.id, c.function.name, c.function.arguments or "") for c in (choice.message.tool_calls or [])]
+        ours = self.settings.price.usd(usage.prompt_tokens, usage.completion_tokens)
+        reported = getattr(usage, "cost", None)        # OpenRouter's own figure; the budget uses the larger one
+        return Reply(choice.message.content or "", calls, usage.prompt_tokens, usage.completion_tokens,
+                     max(ours, float(reported or 0)), choice.finish_reason or "", attempts)

@@ -1,0 +1,120 @@
+"""The OpenRouter client: backoff on real API errors, the deadline, the cost. The API is faked, nothing is sent."""
+from types import SimpleNamespace
+
+import httpx
+import openai
+import pytest
+
+from hr_agent.config import Settings, load_settings
+from hr_agent.llm import ModelError, OpenRouterModel
+
+SETTINGS = load_settings()
+REQUEST = httpx.Request("POST", "https://example.test")
+
+
+def status_error(cls, code: int):
+    return cls("error", response=httpx.Response(code, request=REQUEST), body=None)
+
+
+RATE_LIMIT = status_error(openai.RateLimitError, 429)
+UNAVAILABLE = status_error(openai.InternalServerError, 503)
+TIMEOUT = openai.APITimeoutError(request=REQUEST)
+LOST = openai.APIConnectionError(request=REQUEST)
+BAD_REQUEST = status_error(openai.BadRequestError, 400)
+BAD_KEY = status_error(openai.AuthenticationError, 401)
+
+
+def response(text="answer", cost=None, usage=True):
+    message = SimpleNamespace(content=text, tool_calls=None)
+    u = SimpleNamespace(prompt_tokens=1000, completion_tokens=100, cost=cost) if usage else None
+    return SimpleNamespace(choices=[SimpleNamespace(message=message, finish_reason="stop")], usage=u)
+
+
+class Api:
+    def __init__(self, *outcomes):
+        self.outcomes, self.requests, self.pauses, self.now = list(outcomes), [], [], 0.0
+        self.chat = SimpleNamespace(completions=self)
+
+    def create(self, **kwargs):
+        self.requests.append(kwargs)
+        outcome = self.outcomes.pop(0)
+        if isinstance(outcome, Exception):
+            raise outcome
+        return outcome
+
+    def sleep(self, seconds):
+        self.pauses.append(seconds)
+        self.now += seconds
+
+    def ask(self, timeout_s=60, tools=()):
+        model = OpenRouterModel(SETTINGS, client=self, sleep=self.sleep, clock=lambda: self.now)
+        return model.chat([{"role": "user", "content": "hi"}], list(tools), "none", 100, timeout_s)
+
+
+@pytest.mark.parametrize("error", [RATE_LIMIT, UNAVAILABLE, TIMEOUT, LOST])
+def test_transient_errors_are_retried_with_growing_pauses(error):
+    api = Api(error, error, response())
+    reply = api.ask()
+    assert reply.content == "answer" and len(api.requests) == 3
+    assert 1.0 <= api.pauses[0] <= 1.25 and 2.0 <= api.pauses[1] <= 2.5
+    assert [a["error"] for a in reply.attempts] == [type(error).__name__] * 2
+
+
+def test_gives_up_after_three_attempts():
+    api = Api(UNAVAILABLE, UNAVAILABLE, UNAVAILABLE)
+    with pytest.raises(ModelError) as e:
+        api.ask()
+    assert len(api.requests) == 3 and len(api.pauses) == 2 and len(e.value.attempts) == 3
+
+
+@pytest.mark.parametrize("error", [BAD_REQUEST, BAD_KEY])
+def test_our_own_mistakes_are_not_retried(error):
+    api = Api(error)
+    with pytest.raises(ModelError):
+        api.ask()
+    assert len(api.requests) == 1 and api.pauses == []
+
+
+def test_no_pause_past_the_deadline():
+    api = Api(UNAVAILABLE)
+    with pytest.raises(ModelError):
+        api.ask(timeout_s=0.5)
+    assert len(api.requests) == 1 and api.pauses == []
+
+
+def test_a_retry_gets_only_the_time_that_is_left():
+    api = Api(UNAVAILABLE, response())
+    api.ask(timeout_s=10)
+    assert api.requests[0]["timeout"] == 10 and api.requests[1]["timeout"] == pytest.approx(10 - api.pauses[0])
+
+
+def test_the_larger_cost_counts():
+    ours = SETTINGS.price.usd(1000, 100)
+    assert Api(response()).ask().usd == ours
+    assert Api(response(cost=ours * 3)).ask().usd == ours * 3
+    assert Api(response(cost=ours / 3)).ask().usd == ours
+
+
+def test_no_usage_means_no_answer():
+    with pytest.raises(ModelError):
+        Api(response(usage=False)).ask()
+
+
+def test_tools_are_sent_with_the_choice():
+    api = Api(response())
+    api.ask(tools=[{"type": "function"}])
+    assert api.requests[0]["tools"] and api.requests[0]["tool_choice"] == "none"
+
+
+def test_a_model_without_a_price_does_not_start(tmp_path):
+    path = tmp_path / "agent.yaml"
+    from hr_agent.config import ROOT
+    text = (ROOT / "config/agent.yaml").read_text(encoding="utf-8")
+    path.write_text(text.replace(f"model: {SETTINGS.model}", "model: unknown/model"), encoding="utf-8")
+    with pytest.raises(ValueError, match="no price"):
+        load_settings(path)
+
+
+def test_unknown_setting_is_refused():
+    with pytest.raises(ValueError):
+        Settings.model_validate({**SETTINGS.model_dump(), "max_step": 3})

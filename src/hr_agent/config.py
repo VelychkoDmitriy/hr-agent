@@ -1,0 +1,58 @@
+"""Settings from config/agent.yaml. Unknown or missing keys stop the start."""
+from pathlib import Path
+
+import yaml
+from pydantic import BaseModel, ConfigDict, Field
+
+ROOT = Path(__file__).resolve().parents[2]
+PROMPTS = ROOT / "prompts"
+
+
+class Strict(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+
+class Limits(Strict):
+    max_steps: int = Field(ge=1)
+    max_tool_calls: int = Field(ge=0)
+    max_calls_per_step: int = Field(ge=1)
+    max_tokens: int = Field(ge=1)
+    max_usd: float = Field(gt=0)
+    max_seconds: float = Field(gt=0)
+    max_repeats: int = Field(ge=1)
+    max_output_tokens: int = Field(ge=1)
+    final_output_tokens: int = Field(ge=1)
+    final_seconds: float = Field(ge=0)
+    max_result_chars: int = Field(ge=200)
+
+
+class Price(Strict):
+    input: float = Field(ge=0)
+    output: float = Field(ge=0)
+
+    def usd(self, tokens_in: int, tokens_out: int) -> float:
+        return (tokens_in * self.input + tokens_out * self.output) / 1_000_000
+
+
+class Settings(Strict):
+    model: str
+    temperature: float
+    system_prompt: str
+    search_tool: str
+    prices: dict[str, Price]
+    limits: Limits
+
+    @property
+    def price(self) -> Price:
+        return self.prices[self.model]      # a model without a price cannot run: its budget could not be checked
+
+
+def load_settings(path: Path = ROOT / "config" / "agent.yaml") -> Settings:
+    settings = Settings.model_validate(yaml.safe_load(path.read_text(encoding="utf-8")))
+    if settings.model not in settings.prices:
+        raise ValueError(f"config: no price for {settings.model}, the dollar budget cannot be checked")
+    return settings
+
+
+def load_system_prompt(version: str) -> str:
+    return (PROMPTS / "system" / f"{version}.md").read_text(encoding="utf-8").strip()

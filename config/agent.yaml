@@ -1,0 +1,23 @@
+# Agent settings. Every trace records them, so a saved run shows what it ran with.
+model: anthropic/claude-haiku-5.5
+temperature: 0
+system_prompt: v1
+search_tool: v1
+
+# USD per 1M tokens, openrouter.ai/api/v1/models on 2026-11-23: check them again before the final runs
+prices:
+  anthropic/claude-haiku-5.5: {input: 0.10, output: 0.50}
+  deepseek/deepseek-v4.1-flash: {input: 0.05, output: 0.199}
+
+limits:                        # per user request
+  max_steps: 8                 # model calls, the final answer included
+  max_tool_calls: 12
+  max_calls_per_step: 4        # the rest of a step's calls are not run
+  max_tokens: 40000            # input + output of all model calls
+  max_usd: 0.02
+  max_seconds: 120
+  max_repeats: 2               # runs of the same tool with the same arguments
+  max_output_tokens: 1500      # one model call
+  final_output_tokens: 800     # the last call after a limit: kept in reserve
+  final_seconds: 15            # time kept in reserve for that call
+  max_result_chars: 8000       # one tool result

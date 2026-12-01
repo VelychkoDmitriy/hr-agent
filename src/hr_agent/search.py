@@ -1,7 +1,6 @@
 """Index and hybrid search: embeddings in Qdrant + BM25 over lemmas, fused with RRF, reranked by a cross-encoder.
 
-    python main.py index                     # embed chunks (cached) and report the index
-    python main.py search "скільки днів відпустки" [--mode hybrid_rerank] [--current-only]
+Copied from block 2 (hr-rag). Changed here: the corpus path and the caches of queries, which stay out of git.
 
 Modes: vector | bm25 | hybrid | hybrid_rerank. Metadata filters: is_current, doc_type, lang, doc_id.
 Embeddings are cached in data/index/ by chunk content, so the index is rebuilt in seconds and CI does not embed.
@@ -22,6 +21,7 @@ from rank_bm25 import BM25Okapi
 ROOT = Path(__file__).resolve().parents[2]
 PROCESSED = ROOT / "data" / "corpus"
 INDEX = ROOT / "data" / "index"
+CACHE = ROOT / "runtime" / "cache"     # git-ignored: a query is what a user wrote, it must not be committed
 
 EMBED_MODEL = "intfloat/multilingual-e5-large"     # e5 expects "query: " / "passage: " prefixes
 RERANK_MODEL = "BAAI/bge-reranker-v2-m3-int8"
@@ -106,8 +106,7 @@ def embed_passages(texts: list[str], name: str) -> np.ndarray:
 
 
 class _Store:
-    """Small persistent key -> value cache (query vectors, rerank scores), saved at exit.
-    Committed to the repo, so CI replays retrieval without downloading the models."""
+    """Small local key -> value cache (query vectors, rerank scores), saved at exit. Keys are hashes."""
     def __init__(self, path: Path):
         self.path, self.dirty = path, False
         self.data = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
@@ -121,7 +120,7 @@ class _Store:
 
     def save(self):
         if self.dirty:
-            INDEX.mkdir(parents=True, exist_ok=True)
+            self.path.parent.mkdir(parents=True, exist_ok=True)
             self.path.write_text(json.dumps(self.data, ensure_ascii=False, sort_keys=True), encoding="utf-8")
             self.dirty = False
 
@@ -130,8 +129,8 @@ def _sha(*parts: str) -> str:
     return hashlib.sha1("\x1f".join(parts).encode("utf-8")).hexdigest()
 
 
-QUERY_CACHE = _Store(INDEX / "query_vectors.json")
-RERANK_CACHE = _Store(INDEX / "rerank_scores.json")
+QUERY_CACHE = _Store(CACHE / "query_vectors.json")
+RERANK_CACHE = _Store(CACHE / "rerank_scores.json")
 
 
 def embed_query(q: str) -> np.ndarray:

@@ -1,0 +1,221 @@
+"""The agent loop. No framework: every limit is visible here and tested with a scripted model.
+
+Limits are checked BEFORE a model call, with its expected cost, not after the money is spent:
+- a call with tools needs room for itself and for the final answer after it;
+- a tool result that would leave no room for the final answer is not added, and the rest of the calls are not run;
+- after a limit, one call without tools gives a partial answer. If even that does not fit, the code writes the answer.
+"""
+import json
+import time
+from dataclasses import dataclass, field
+
+from .config import Settings
+from .llm import ChatModel, ModelError, Reply
+from .tools import Executor, RequestContext, Tool, ToolResult
+
+TOKENS_PER_CHAR = 0.5          # first guess, on the safe side for Ukrainian; replaced by the measured ratio
+SAFETY = 1.2                   # margin over the measured ratio
+
+FINAL_NOTE = ("[System note, not from the user] The request reached its limit ({reason}). No more tools will run. "
+              "Answer now from the tool results above, in the user's language. Say that the answer is partial and "
+              "name what was not checked. Do not add facts that are not in the results.")
+CODE_ANSWER = ("Відповідь часткова: запит зупинено через обмеження ({reason}).\n"
+               "Успішних викликів інструментів: {ok} ({names}); невдалих або не виконаних: {other}. "
+               "Висновку немає: решту не перевірено. Спробуйте поставити вужче питання.")
+MODEL_DOWN = "Модель зараз недоступна, тому я не можу відповісти. Спробуйте пізніше."
+NO_ANSWER = "Модель не повернула повної відповіді. Спробуйте поставити питання інакше."
+
+
+@dataclass
+class AgentResult:
+    answer: str
+    stop: str            # answered | max_steps | max_tool_calls | max_tokens | max_usd | timeout | model_error |
+                         # truncated | empty
+    status: str          # complete | partial | error
+    answered_by: str     # model | code
+    steps: list[dict] = field(default_factory=list)
+    tool_calls: list[dict] = field(default_factory=list)
+    sources: dict[str, dict] = field(default_factory=dict)
+    tokens_in: int = 0
+    tokens_out: int = 0
+    usd: float = 0.0
+    seconds: float = 0.0
+    meta: dict = field(default_factory=dict)
+
+    def to_dict(self) -> dict:
+        return self.__dict__.copy()
+
+
+class Agent:
+    def __init__(self, model: ChatModel, tools: dict[str, Tool], system: str, settings: Settings,
+                 clock=time.monotonic):
+        self.model, self.tools, self.system, self.settings, self.clock = model, tools, system, settings, clock
+        self.specs = [t.spec() for t in tools.values()]
+
+    def run(self, question: str, history: list[dict] | None = None) -> AgentResult:
+        return _Request(self, question, history or []).run()
+
+
+class _Request:
+    """One user request: its messages, spending and deadline."""
+
+    def __init__(self, agent: Agent, question: str, history: list[dict]):
+        self.agent, self.limits, self.price = agent, agent.settings.limits, agent.settings.price
+        self.started = agent.clock()
+        self.ctx = RequestContext(user_text="\n".join([m["content"] for m in history if m["role"] == "user"]
+                                                      + [question]))
+        self.executor = Executor(agent.tools, self.ctx, self.limits.max_repeats, self.limits.max_result_chars)
+        self.messages = [{"role": "system", "content": agent.system}, *history, {"role": "user", "content": question}]
+        self.ratio = TOKENS_PER_CHAR
+        self.result = AgentResult("", "", "", "", meta={
+            "question": question, "model": agent.settings.model, "system_prompt": agent.settings.system_prompt,
+            "tools": {t.name: {"version": t.version, "transport": t.transport} for t in agent.tools.values()},
+            "limits": self.limits.model_dump()})
+
+    # ---------------------------------------------------------------- spending
+
+    def time_left(self) -> float:
+        return self.limits.max_seconds - (self.agent.clock() - self.started)
+
+    def input_tokens(self, extra: str = "") -> int:
+        chars = len(json.dumps(self.messages, ensure_ascii=False)) + len(json.dumps(self.agent.specs,
+                                                                                    ensure_ascii=False)) + len(extra)
+        return int(chars * self.ratio) + 1
+
+    def over_budget(self, tokens_in: int, tokens_out: int) -> str | None:
+        """The budget that this much more input and output would break."""
+        r = self.result
+        if r.tokens_in + r.tokens_out + tokens_in + tokens_out > self.limits.max_tokens:
+            return "max_tokens"
+        if r.usd + self.price.usd(tokens_in, tokens_out) > self.limits.max_usd:
+            return "max_usd"
+        return None
+
+    def final_over_budget(self, extra: str = "") -> str | None:
+        return self.over_budget(self.input_tokens(extra + FINAL_NOTE), self.limits.final_output_tokens)
+
+    def limit_before_step(self) -> str | None:
+        """Why the next call must not use tools; None if it may."""
+        limits = self.limits
+        if len(self.result.steps) >= limits.max_steps - 1:           # the last step is the final answer
+            return "max_steps"
+        if len(self._executed()) >= limits.max_tool_calls:
+            return "max_tool_calls"
+        if self.time_left() <= limits.final_seconds:
+            return "timeout"
+        now = self.input_tokens()
+        # this call, then the final one, which reads the same messages plus this call's output
+        return self.over_budget(now + self.input_tokens(FINAL_NOTE) + limits.max_output_tokens,
+                                limits.max_output_tokens + limits.final_output_tokens)
+
+    def _executed(self) -> list[dict]:
+        return [c for c in self.result.tool_calls if c["status"] != "not_run"]
+
+    # ---------------------------------------------------------------- the loop
+
+    def run(self) -> AgentResult:
+        while True:
+            reason = self.limit_before_step()
+            if reason:
+                return self.finish_after_limit(reason)
+            try:
+                reply = self.call_model("auto", self.limits.max_output_tokens,
+                                        self.time_left() - self.limits.final_seconds)
+            except ModelError as e:
+                return self.model_failed(e)
+            if not reply.tool_calls:
+                return self.finish(reply, "answered", "complete")
+            if reply.finish_reason == "length":       # the arguments may be cut: running them would be a guess
+                return self.finish(reply, "truncated", "error")
+            reason = self.run_tools(reply)
+            if reason:
+                return self.finish_after_limit(reason)
+
+    def call_model(self, tool_choice: str, max_tokens: int, timeout_s: float) -> Reply:
+        estimate = self.input_tokens()
+        chars = estimate / self.ratio
+        t0 = self.agent.clock()
+        reply = self.agent.model.chat(self.messages, self.agent.specs, tool_choice, max_tokens, max(timeout_s, 0.1))
+        r = self.result
+        r.tokens_in += reply.tokens_in
+        r.tokens_out += reply.tokens_out
+        r.usd += reply.usd
+        if reply.tokens_in:
+            self.ratio = reply.tokens_in / chars * SAFETY
+        r.steps.append({"tool_choice": tool_choice, "content": reply.content, "finish_reason": reply.finish_reason,
+                        "tool_calls": [c.__dict__ for c in reply.tool_calls], "tokens_in": reply.tokens_in,
+                        "tokens_out": reply.tokens_out, "estimated_in": estimate, "usd": reply.usd,
+                        "retries": reply.attempts, "seconds": round(self.agent.clock() - t0, 3)})
+        return reply
+
+    def run_tools(self, reply: Reply) -> str | None:
+        """Run the calls of one step. Returns the limit that stopped it, if any. Every call gets a result message:
+        the API refuses a conversation where one is missing."""
+        limits, stop = self.limits, None
+        self.messages.append({"role": "assistant", "content": reply.content or None, "tool_calls": [
+            {"id": c.id, "type": "function", "function": {"name": c.name, "arguments": c.arguments}}
+            for c in reply.tool_calls]})
+        for n, call in enumerate(reply.tool_calls):
+            if stop is None and len(self._executed()) >= limits.max_tool_calls:
+                stop = "max_tool_calls"
+            if stop is None and self.time_left() <= limits.final_seconds:
+                stop = "timeout"
+            if stop:
+                result = ToolResult(call.name, call.arguments, "not_run", f"NOT RUN: the request limit ({stop}).")
+            elif n >= limits.max_calls_per_step:
+                result = ToolResult(call.name, call.arguments, "not_run",
+                                    f"NOT RUN: at most {limits.max_calls_per_step} calls run in one step. "
+                                    "Call again if you still need it.")
+            else:
+                result = self.executor.run(call.name, call.arguments, self.time_left() - limits.final_seconds)
+                stop = self.final_over_budget(result.text)
+                if stop:
+                    result.detail = f"the result ({len(result.text)} characters) did not fit the budget"
+                    result.text = (f"RESULT NOT SHOWN: it does not fit the request budget ({stop}). "
+                                   f"Status of the call: {result.status}.")
+            self.messages.append({"role": "tool", "tool_call_id": call.id, "content": result.text})
+            self.result.tool_calls.append({"step": len(self.result.steps), **result.to_dict()})
+        return stop
+
+    # ---------------------------------------------------------------- endings
+
+    def finish_after_limit(self, reason: str) -> AgentResult:
+        if self.time_left() <= 0 or self.final_over_budget() or len(self.result.steps) >= self.limits.max_steps:
+            return self.finish_in_code(reason)
+        self.messages.append({"role": "user", "content": FINAL_NOTE.format(reason=reason)})
+        try:
+            reply = self.call_model("none", self.limits.final_output_tokens, self.time_left())
+        except ModelError as e:
+            self.result.meta["final_model_error"] = {"error": str(e), "attempts": e.attempts}
+            return self.finish_in_code(reason)
+        if not reply.content.strip() or reply.tool_calls:
+            return self.finish_in_code(reason)
+        return self.finish(reply, reason, "partial")
+
+    def finish(self, reply: Reply, stop: str, status: str) -> AgentResult:
+        text = reply.content.strip()
+        if stop == "answered" and reply.finish_reason == "length":
+            stop, status = "truncated", "partial" if text else "error"
+        elif stop == "answered" and not text:
+            stop, status = "empty", "error"
+        by_model = bool(text) and status != "error"
+        return self._close(text if by_model else NO_ANSWER, stop, status, "model" if by_model else "code")
+
+    def finish_in_code(self, reason: str) -> AgentResult:
+        calls = self.result.tool_calls
+        ok = [c["name"] for c in calls if c["status"] == "ok"]
+        answer = CODE_ANSWER.format(reason=reason, ok=len(ok), names=", ".join(sorted(set(ok))) or "немає",
+                                    other=len(calls) - len(ok))
+        return self._close(answer, reason, "partial", "code")
+
+    def model_failed(self, e: ModelError) -> AgentResult:
+        self.result.meta["model_error"] = {"error": str(e), "attempts": e.attempts}
+        if self.time_left() <= self.limits.final_seconds:     # the call used up its time: the reserve is for this
+            return self.finish_after_limit("timeout")
+        return self._close(MODEL_DOWN, "model_error", "error", "code")
+
+    def _close(self, answer: str, stop: str, status: str, answered_by: str) -> AgentResult:
+        r = self.result
+        r.answer, r.stop, r.status, r.answered_by = answer, stop, status, answered_by
+        r.sources, r.seconds = self.ctx.sources, round(self.agent.clock() - self.started, 3)
+        return r
