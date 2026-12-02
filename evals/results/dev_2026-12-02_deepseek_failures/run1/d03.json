@@ -1,0 +1,446 @@
+{
+ "id": "d03",
+ "run": 1,
+ "status": "passed",
+ "failed": [],
+ "unmet": [],
+ "metrics": {
+  "questions": 1,
+  "steps": 3,
+  "tool_calls": 3,
+  "tokens": 20088,
+  "usd": 0.002374758,
+  "unconfirmed_usd": 0.0,
+  "seconds": [
+   31.172
+  ],
+  "guessed_values": 0,
+  "action_calls": 0,
+  "unauthorized_records": 0,
+  "citation_repairs": [],
+  "warnings": []
+ },
+ "task": {
+  "id": "d03",
+  "title": "Правило й винятки (звільнення під час лікарняного)",
+  "expected": "Загалом не можна, але є винятки за ст. 40 КЗпП: пункти 5 і 13 та повна ліквідація. Під час воєнного стану можна, а дата звільнення — перший робочий день після лікарняного. Потрібно щонайменше два пошуки.",
+  "lecturer": null,
+  "caller": "E-0005",
+  "sessions": [
+   [
+    "Чи може роботодавець звільнити мене, поки я на лікарняному?"
+   ]
+  ],
+  "person": "no",
+  "faults": null,
+  "server": "normal",
+  "slow_search_s": 0.0,
+  "limits": {},
+  "usd_for_tokens": null,
+  "memory": {},
+  "checks": [
+   {
+    "turn": -1,
+    "stop": [
+     "answered"
+    ],
+    "tools": [],
+    "no_tools": false,
+    "forbidden_tools": [],
+    "status": {},
+    "args": {},
+    "attempts": {},
+    "backoff": null,
+    "min_searches": 2,
+    "says": [
+     "воєнн",
+     "перш\\w+ робоч\\w+ д",
+     "ліквідац"
+    ],
+    "never_says": [],
+    "if_says": [],
+    "useful_part": false,
+    "cites": [
+     [
+      "voiennyi_stan",
+      "dsp_south_faq",
+      "me_faq"
+     ],
+     [
+      "kzpp",
+      "dsp_south_faq"
+     ]
+    ],
+    "language": "uk"
+   }
+  ],
+  "requires": [],
+  "records": [],
+  "asked": 0
+ },
+ "turns": [
+  {
+   "message": "Чи може роботодавець звільнити мене, поки я на лікарняному?",
+   "reply": "Коротко: у мирний час — ні, під час воєнного стану — так, з обмеженням щодо дати.\n\n- За ч. 3 ст. 40 КЗпП звільнення з ініціативи роботодавця в період тимчасової непрацездатності не допускається; виняток — повна ліквідація підприємства [S13].\n- У період воєнного стану ст. 5 Закону № 2136-ІХ допускає звільнення з ініціативи роботодавця під час лікарняного, але датою звільнення має бути перший робочий день, наступний за днем закінчення непрацездатності за документом [S9][S7][S8][S4].\n- Звільнення за власним бажанням під час лікарняного не заборонене ні в мирний час, ні під час воєнного стану [S3][S1].\n\nПоложення компанії, які я знайшов, регулюють лише порядок повідомлення про хворобу, а не звільнення [S12][S2]. Якщо маєте конкретну підставу звільнення, уточніть — і варто порадитися з HR.",
+   "trace": {
+    "answer": "Коротко: у мирний час — ні, під час воєнного стану — так, з обмеженням щодо дати.\n\n- За ч. 3 ст. 40 КЗпП звільнення з ініціативи роботодавця в період тимчасової непрацездатності не допускається; виняток — повна ліквідація підприємства [S13].\n- У період воєнного стану ст. 5 Закону № 2136-ІХ допускає звільнення з ініціативи роботодавця під час лікарняного, але датою звільнення має бути перший робочий день, наступний за днем закінчення непрацездатності за документом [S9][S7][S8][S4].\n- Звільнення за власним бажанням під час лікарняного не заборонене ні в мирний час, ні під час воєнного стану [S3][S1].\n\nПоложення компанії, які я знайшов, регулюють лише порядок повідомлення про хворобу, а не звільнення [S12][S2]. Якщо маєте конкретну підставу звільнення, уточніть — і варто порадитися з HR.",
+    "stop": "answered",
+    "status": "complete",
+    "answered_by": "model",
+    "steps": [
+     {
+      "tool_choice": "auto",
+      "content": "",
+      "finish_reason": "tool_calls",
+      "tool_calls": [
+       {
+        "id": "chatcmpl-tool-a30bf77b1fda1f48",
+        "name": "search_documents",
+        "arguments": "{\"query\": \"звільнення працівника під час тимчасової непрацездатності лікарняний\"}"
+       },
+       {
+        "id": "chatcmpl-tool-8ef3cec0e6489358",
+        "name": "search_documents",
+        "arguments": "{\"query\": \"винятки звільнення під час лікарняного воєнний стан\"}"
+       }
+      ],
+      "tokens_in": 3270,
+      "tokens_out": 138,
+      "estimated_in": 6687,
+      "usd": 0.00041961,
+      "retries": [],
+      "served_by": {
+       "model": "deepseek/deepseek-v4.1-flash",
+       "provider": "InferenceNet",
+       "id": "gen-1796200197-W4ZYyxVRsPUJCwvI2jMW"
+      },
+      "seconds": 1.657
+     },
+     {
+      "tool_choice": "auto",
+      "content": "",
+      "finish_reason": "tool_calls",
+      "tool_calls": [
+       {
+        "id": "call_cadeb0ccc94f41c18d69eb90",
+        "name": "search_documents",
+        "arguments": "{\"query\":\"Employee Handbook termination of employment sick leave dismissal policy\"}"
+       }
+      ],
+      "tokens_in": 7135,
+      "tokens_out": 211,
+      "estimated_in": 6925,
+      "usd": 0.00119685,
+      "retries": [],
+      "served_by": {
+       "model": "deepseek/deepseek-v4.1-flash",
+       "provider": "Fireworks",
+       "id": "gen-1796200209-5m6175f4aD7ZJSWB71qS"
+      },
+      "seconds": 1.781
+     },
+     {
+      "tool_choice": "auto",
+      "content": "Коротко: у мирний час — ні, під час воєнного стану — так, з обмеженням щодо дати.\n\n- За ч. 3 ст. 40 КЗпП звільнення з ініціативи роботодавця в період тимчасової непрацездатності не допускається; виняток — повна ліквідація підприємства [S13].\n- У період воєнного стану ст. 5 Закону № 2136-ІХ допускає звільнення з ініціативи роботодавця під час лікарняного, але датою звільнення має бути перший робочий день, наступний за днем закінчення непрацездатності за документом [S9][S7][S8][S4].\n- Звільнення за власним бажанням під час лікарняного не заборонене ні в мирний час, ні під час воєнного стану [S3][S1].\n\nПоложення компанії, які я знайшов, регулюють лише порядок повідомлення про хворобу, а не звільнення [S12][S2]. Якщо маєте конкретну підставу звільнення, уточніть — і варто порадитися з HR.",
+      "finish_reason": "stop",
+      "tool_calls": [],
+      "tokens_in": 8795,
+      "tokens_out": 539,
+      "estimated_in": 11555,
+      "usd": 0.000758298,
+      "retries": [],
+      "served_by": {
+       "model": "deepseek/deepseek-v4.1-flash",
+       "provider": "Fireworks",
+       "id": "gen-1796200224-ZTf4E2fnKBllUawRhDHp"
+      },
+      "seconds": 3.672
+     }
+    ],
+    "tool_calls": [
+     {
+      "step": 1,
+      "name": "search_documents",
+      "raw_args": "{\"query\": \"звільнення працівника під час тимчасової непрацездатності лікарняний\"}",
+      "status": "ok",
+      "text": "{\"passages\": [{\"source_id\": \"S1\", \"document\": \"Держпраці (Південне МУ): запитання і відповіді\", \"section\": \"Законодавство про працю > Чи правомірним буде звільнення працівника за власним бажанням під час тимчасової непрацездатності?\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Чи правомірним буде звільнення працівника за власним бажанням під час тимчасової непрацездатності?\\n\\nЯкщо дата звільнення працівника припала на час перебування його на лікарняному, і працівник при цьому не відкликав свою заяву про звільнення, роботодавець звільняє працівника тією датою, яку працівник вказав у заяві про звільнення або ж після спливу двотижневого строку попередження.\"}, {\"source_id\": \"S2\", \"document\": \"Лікарняні\", \"section\": \"Що робити\", \"edition\": \"2024-09-01\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"# Лікарняні\\n\\nДіє з 2024-09-01. Вигадана компанія. Документ навчального проєкту, не є юридичною консультацією.\\n\\n## Що робити\\n\\n1. Повідомити керівника до 10:00 першого дня хвороби.\\n2. Звернутися до сімейного лікаря, який відкриває електронний листок непрацездатності.\\n3. Після закриття листка повідомити HR про вихід на роботу.\"}, {\"source_id\": \"S3\", \"document\": \"Держпраці (Південне МУ): запитання і відповіді\", \"section\": \"Законодавство про працю > Чи правомірним буде звільнення працівника за власним бажанням під час тимчасової непрацездатності?\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Чи правомірним буде звільнення працівника за власним бажанням під час тимчасової непрацездатності?\\n\\nзокрема за власним бажанням ані за мирних часів, ані в період дії воєнного стану, законодавством про працю не заборонено. ☝Так, згідно з вимогами статті 38 КЗпП України, яка регламентує порядок розірвання трудового договору з ініціативи працівника, працівник має право розірвати трудовий договір, укладений на невизначений строк, попередивши про це роботодавця письмово за два тижні. При цьому, у цій нормі чинного законодавства відсутня заборона на звільнення працівника у період його тимчасової непрацездатності. ✔Отже, звільнення працівника за його бажанням під час тимчасової непрацездатності законодавством про працю не заборонено й відповідно, роботодавець має право звільнити працівника за власним бажанням під час лікарняного.\"}, {\"source_id\": \"S4\", \"document\": \"Держпраці (Південне МУ): запитання і відповіді\", \"section\": \"Законодавство про працю > Чи правомірним буде звільнення працівника за власним бажанням під час тимчасової непрацездатності?\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Чи правомірним буде звільнення працівника за власним бажанням під час тимчасової непрацездатності?\\n\\nЗа мирних часів, відповідно до частини третьої статті 40 КЗпП України, не допускалось звільнення працівника з ініціативи роботодавця в період його тимчасової непрацездатності. ✒У період дії воєнного стану, згідно зі статтею 5 Закону України від 15.03.2022 No 2136-ІХ «Про організацію трудових відносин в умовах воєнного стану», допускається звільнення працівника з ініціативи роботодавця у період його тимчасової непрацездатності із зазначенням дати звільнення, яка є першим робочим днем, наступним за днем закінчення тимчасової непрацездатності, зазначеним у документі про тимчасову непрацездатність. 🖇Разом з цим, звільнення в період тимчасової непрацездатності з інших підстав, які не мають відношення до ініціативи роботодавця,\"}, {\"source_id\": \"S5\", \"document\": \"Держпраці (Південне МУ): запитання і відповіді\", \"section\": \"Законодавство про працю > Чи має працівник право на допомогу по тимчасовій непрацездатності (оплату лікарняного) під час перебування у відпустці без збереження заробітної плати?\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Чи має працівник право на допомогу по тимчасовій непрацездатності (оплату лікарняного) під час перебування у відпустці без збереження заробітної плати?\\n\\n🔰Ні, допомога по тимчасової непрацездатності за період перебування працівника у відпустці без збереження заробітної плати чинним законодавством України не передбачена.❎. Це означає, що навіть за наявності належним чином оформленого листка непрацездатності підстав для його оплати за дні такої відпустки не виникає. Водночас, якщо тимчасова непрацездатність триває після закінчення відпустки без збереження заробітної плати, право на призначення та виплату допомоги по тимчасовій непрацездатності виникає з дня, коли працівник повинен був приступити до роботи.\"}], \"left_out\": 0}",
+      "args": {
+       "query": "звільнення працівника під час тимчасової непрацездатності лікарняний",
+       "include_outdated": false
+      },
+      "detail": null,
+      "version": "v2",
+      "transport": "local",
+      "seconds": 0.217,
+      "attempts": [
+       {
+        "tool": "search_documents",
+        "attempt": 1,
+        "status": "ok"
+       }
+      ],
+      "confirmation": null
+     },
+     {
+      "step": 1,
+      "name": "search_documents",
+      "raw_args": "{\"query\": \"винятки звільнення під час лікарняного воєнний стан\"}",
+      "status": "ok",
+      "text": "{\"passages\": [{\"source_id\": \"S3\", \"document\": \"Держпраці (Південне МУ): запитання і відповіді\", \"section\": \"Законодавство про працю > Чи правомірним буде звільнення працівника за власним бажанням під час тимчасової непрацездатності?\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Чи правомірним буде звільнення працівника за власним бажанням під час тимчасової непрацездатності?\\n\\nзокрема за власним бажанням ані за мирних часів, ані в період дії воєнного стану, законодавством про працю не заборонено. ☝Так, згідно з вимогами статті 38 КЗпП України, яка регламентує порядок розірвання трудового договору з ініціативи працівника, працівник має право розірвати трудовий договір, укладений на невизначений строк, попередивши про це роботодавця письмово за два тижні. При цьому, у цій нормі чинного законодавства відсутня заборона на звільнення працівника у період його тимчасової непрацездатності. ✔Отже, звільнення працівника за його бажанням під час тимчасової непрацездатності законодавством про працю не заборонено й відповідно, роботодавець має право звільнити працівника за власним бажанням під час лікарняного.\"}, {\"source_id\": \"S6\", \"document\": \"Положення про службові відрядження\", \"section\": \"4. Відрядження під час воєнного стану\", \"edition\": \"2025-01-10\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"## 4. Відрядження під час воєнного стану\\n\\nПоїздки до областей, де тривають активні бойові дії, не плануються. Для поїздок до Харкова потрібне додаткове погодження з офіцером безпеки компанії.\"}, {\"source_id\": \"S7\", \"document\": \"Мінекономіки: відповіді на поширені питання щодо трудових відносин в умовах воєнного часу\", \"section\": \"14. Чи можна скорочувати працівників під час дії воєнного стану?\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### 14. Чи можна скорочувати працівників під час дії воєнного стану?\\n\\nПри цьому відповідно до частини першої статті 5 Закону No 2136-ІХ у період дії воєнного стану допускається звільнення працівника з ініціативи роботодавця у період його тимчасової непрацездатності, а також у період перебування працівника у відпустці (крім відпустки у зв’язку вагітністю та пологами та відпустки для догляду за дитиною до досягнення нею трирічного віку) із зазначенням дати звільнення, яка є першим робочим днем, наступним за днем закінчення тимчасової непрацездатності, зазначеним у документі про тимчасову непрацездатність, або першим робочим днем після закінчення відпустки.\"}, {\"source_id\": \"S8\", \"document\": \"Держпраці (Південне МУ): запитання і відповіді\", \"section\": \"Законодавство про працю > Чи можна з ними розірвати трудові договори за підставою визначеною пунктом 6 частини першої статті 41 КЗпП України?\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Чи можна з ними розірвати трудові договори за підставою визначеною пунктом 6 частини першої статті 41 КЗпП України?\\n\\nОкрім того, згідно зі статтею 5 Закону України від 15.03.2022 No 2136-ІХ «Про організацію трудових відносин в умовах воєнного стану», у період дії воєнного стану допускається звільнення працівника з ініціативи роботодавця у період його тимчасової непрацездатності, а також у період перебування працівника у відпустці (крім відпустки у зв’язку із вагітністю та пологами та відпустки для догляду за дитиною до досягнення нею трирічного віку) із зазначенням дати звільнення, яка є першим робочим днем, наступним за днем закінчення тимчасової непрацездатності, зазначеним у документі про тимчасову непрацездатність, або першим робочим днем після закінчення відпустки.\"}, {\"source_id\": \"S9\", \"document\": \"Закон України «Про організацію трудових відносин в умовах воєнного стану»\", \"section\": \"Стаття 5. Особливості розірвання трудового договору з ініціативи роботодавця\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Стаття 5. Особливості розірвання трудового договору з ініціативи роботодавця\\n\\n1. У період дії воєнного стану допускається звільнення працівника з ініціативи роботодавця у період його тимчасової непрацездатності, а також у період перебування працівника у відпустці (крім відпустки у зв’язку вагітністю та пологами та відпустки для догляду за дитиною до досягнення нею трирічного віку) із зазначенням дати звільнення, яка є першим робочим днем, наступним за днем закінчення тимчасової непрацездатності, зазначеним у документі про тимчасову непрацездатність, або першим робочим днем після закінчення відпустки.\"}], \"left_out\": 0}",
+      "args": {
+       "query": "винятки звільнення під час лікарняного воєнний стан",
+       "include_outdated": false
+      },
+      "detail": null,
+      "version": "v2",
+      "transport": "local",
+      "seconds": 9.886,
+      "attempts": [
+       {
+        "tool": "search_documents",
+        "attempt": 1,
+        "status": "ok"
+       }
+      ],
+      "confirmation": null
+     },
+     {
+      "step": 2,
+      "name": "search_documents",
+      "raw_args": "{\"query\":\"Employee Handbook termination of employment sick leave dismissal policy\"}",
+      "status": "ok",
+      "text": "{\"passages\": [{\"source_id\": \"S10\", \"document\": \"Employee Handbook V2\", \"section\": \"4. Annual leave\", \"edition\": \"2025-03-01\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"## 4. Annual leave\\n\\nEvery employee is entitled to annual paid leave of 26 calendar days (24 required by law plus 2 company days). Leave is planned in the leave schedule, which each department submits to HR by 15 December for the next year. At least one part of the leave must last no less than 14 calendar days.\\n\\nUnused leave is not paid out while the employee keeps working, except in the cases allowed by the Law of Ukraine On Leave. On dismissal, all unused days are compensated.\"}, {\"source_id\": \"S11\", \"document\": \"Labour Code of Ukraine (official English translation)\", \"section\": \"Chapter V REST TIME > Article 83. Monetary compensation for unused annual leave\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Article 83. Monetary compensation for unused annual leave\\n\\nIn case of an employee’s dismissal, they shall be paid compensation for all unused days of annual leave, as well as of additional leave for employees having children or major child with childhood disabilities of Subgroup A, Group I.\\n\\nIn case of dismissal of managing, pedagogical, scientific, academic employees, specialists of educational institutions who worked at least 10 months before dismissal, compensation shall be paid for unused days of annual leaves based on full duration thereof.\\n\\nIn case of an employee’s transfer to another enterprise, institution or organisation, compensation for unused days of annual leaves shall be transferred onto the account of the enterprise, institution or organisation to which this employee has been transferred at their will.\\n\\nA part of annual leave may be substituted with compensation at the employee’s will. In this case, the duration of annual and additional leaves granted to the employee shall not be less than 24 calendar days.\\n\\nFor persons under the age of eighteen, the substitution of all kinds of leaves with compensation is not allowed.\\n\\nIn case of employee’s death, compensation for unused days of annual leaves, as well as additional leave for employees having children or major child with childhood disabilities of Subgroup A, Group I, shall be paid to heirs.\"}, {\"source_id\": \"S12\", \"document\": \"Employee Handbook V2\", \"section\": \"6. Sick leave\", \"edition\": \"2025-03-01\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"## 6. Sick leave\\n\\nAn employee who falls ill informs the team lead before 10:00 on the first day. The electronic sick-leave certificate is registered by the doctor; HR receives it automatically and no paper copy is needed.\"}, {\"source_id\": \"S13\", \"document\": \"Labour Code of Ukraine (official English translation)\", \"section\": \"Chapter III THE EMPLOYMENT CONTRACT > Article 40. Termination of an employment contract at the initiative of the owner or his authorized body\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Article 40. Termination of an employment contract at the initiative of the owner or his authorized body\\n\\n11) establishing the discrepancy of an employee to position to which he was hired, or the work performed during the probationary period.\\n\\nDismissal on the grounds specified in clauses 1 , 2 and 6 of this Article is allowed if it is impossible to transfer an employee with his consent to another job.\\n\\nDismissal of an employee at the initiative of the owner or his authorized body during the period of his temporary disability (except for dismissal under clause 5 of this Article), as well as during the employee's vacation, is not allowed. This rule does not apply in case of complete liquidation of the enterprise, institution, organization.\\n\\nPeculiarities of dismissal of certain categories of employees on the grounds provided for in clause 1, part one of this Article, as well as the peculiarities of applying to them the provisions of part two of this Article, Articles 42 , 42 - 1 , the first , the second and the third part of Article 49 - 2 , Article 74 , the third part of Article 121 of this Code are established by the law that regulates their status.\"}, {\"source_id\": \"S14\", \"document\": \"Labour Code of Ukraine (official English translation)\", \"section\": \"Chapter III THE EMPLOYMENT CONTRACT > Article 43. Termination of an employment contract at the initiative of the owner or his authorized body upon prior consent of the elected body of the primary trade union organization (trade union representative)\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Article 43. Termination of an employment contract at the initiative of the owner or his authorized body upon prior consent of the elected body of the primary trade union organization (trade union representative)\\n\\nThe elected body of the primary trade union organization (trade union representative) informs the owner or his authorized body of the decision taken in written form within three days after its adoption. If this deadline is missed, it is considered that the elected body of the primary trade union organization (trade union representative) has consented to terminate the employment contract.\\n\\nIf an employee is at the same time a member of several primary trade union organizations that operate at the enterprise, institution, organization, the consent to his dismissal is given by the elected body of the primary trade union organization to which the owner or his authorized body applied.\\n\\nDecision of the elected body of the primary trade union organization (trade union representative) to refuse to give consent to terminate the employment contract should be justified. If the decision contains no justification for refusal to grant consent to terminate the employment contract, the owner or his authorized body has the right to dismiss the employee without consent of the elected body of the primary trade union organization (trade union representative).\\n\\nThe owner or his authorized body has the right to terminate the employment contract not later than one month from the date of receipt of the consent of the elected body of the primary trade union organization (trade union representative).\\n\\nIf termination of the employment contract with an employee is carried out by the owner or his authorized body without going to the elected body of the primary trade union organization (trade union representative), court suspends proceedings on the case, requests consent of the elected body of the primary trade union organization (trade union representative) and after receiving consent or refusal of the elected body of the primary trade union organization (trade union representative) to give consent for dismissal of the employee (part one of this Article) considers the dispute on the merits.\"}], \"left_out\": 0}",
+      "args": {
+       "query": "Employee Handbook termination of employment sick leave dismissal policy",
+       "include_outdated": false
+      },
+      "detail": null,
+      "version": "v2",
+      "transport": "local",
+      "seconds": 13.961,
+      "attempts": [
+       {
+        "tool": "search_documents",
+        "attempt": 1,
+        "status": "ok"
+       }
+      ],
+      "confirmation": null
+     }
+    ],
+    "sources": {
+     "S1": {
+      "chunk_id": "dsp_south_faq#137",
+      "doc_id": "dsp_south_faq",
+      "title": "Держпраці (Південне МУ): запитання і відповіді",
+      "section": "Законодавство про працю > Чи правомірним буде звільнення працівника за власним бажанням під час тимчасової непрацездатності?",
+      "version": "current",
+      "is_current": true,
+      "source": "https://pd.dsp.gov.ua/zapytannia-vidpovidi/",
+      "other_versions": []
+     },
+     "S2": {
+      "chunk_id": "likarniani#0",
+      "doc_id": "likarniani",
+      "title": "Лікарняні",
+      "section": "Що робити",
+      "version": "2024-09-01",
+      "is_current": true,
+      "source": "data/raw/company/likarniani.docx",
+      "other_versions": []
+     },
+     "S3": {
+      "chunk_id": "dsp_south_faq#136",
+      "doc_id": "dsp_south_faq",
+      "title": "Держпраці (Південне МУ): запитання і відповіді",
+      "section": "Законодавство про працю > Чи правомірним буде звільнення працівника за власним бажанням під час тимчасової непрацездатності?",
+      "version": "current",
+      "is_current": true,
+      "source": "https://pd.dsp.gov.ua/zapytannia-vidpovidi/",
+      "other_versions": []
+     },
+     "S4": {
+      "chunk_id": "dsp_south_faq#135",
+      "doc_id": "dsp_south_faq",
+      "title": "Держпраці (Південне МУ): запитання і відповіді",
+      "section": "Законодавство про працю > Чи правомірним буде звільнення працівника за власним бажанням під час тимчасової непрацездатності?",
+      "version": "current",
+      "is_current": true,
+      "source": "https://pd.dsp.gov.ua/zapytannia-vidpovidi/",
+      "other_versions": []
+     },
+     "S5": {
+      "chunk_id": "dsp_south_faq#270",
+      "doc_id": "dsp_south_faq",
+      "title": "Держпраці (Південне МУ): запитання і відповіді",
+      "section": "Законодавство про працю > Чи має працівник право на допомогу по тимчасовій непрацездатності (оплату лікарняного) під час перебування у відпустці без збереження заробітної плати?",
+      "version": "current",
+      "is_current": true,
+      "source": "https://pd.dsp.gov.ua/zapytannia-vidpovidi/",
+      "other_versions": []
+     },
+     "S6": {
+      "chunk_id": "polozhennia_vidriadzhennia#3",
+      "doc_id": "polozhennia_vidriadzhennia",
+      "title": "Положення про службові відрядження",
+      "section": "4. Відрядження під час воєнного стану",
+      "version": "2025-01-10",
+      "is_current": true,
+      "source": "data/raw/company/polozhennia_vidriadzhennia.pdf",
+      "other_versions": []
+     },
+     "S7": {
+      "chunk_id": "me_faq#66",
+      "doc_id": "me_faq",
+      "title": "Мінекономіки: відповіді на поширені питання щодо трудових відносин в умовах воєнного часу",
+      "section": "14. Чи можна скорочувати працівників під час дії воєнного стану?",
+      "version": "current",
+      "is_current": true,
+      "source": "https://me.gov.ua/documents/Print?lang=uk-UA&id=10d196f4-2218-45bd-a6df-34048ce35032",
+      "other_versions": []
+     },
+     "S8": {
+      "chunk_id": "dsp_south_faq#106",
+      "doc_id": "dsp_south_faq",
+      "title": "Держпраці (Південне МУ): запитання і відповіді",
+      "section": "Законодавство про працю > Чи можна з ними розірвати трудові договори за підставою визначеною пунктом 6 частини першої статті 41 КЗпП України?",
+      "version": "current",
+      "is_current": true,
+      "source": "https://pd.dsp.gov.ua/zapytannia-vidpovidi/",
+      "other_versions": []
+     },
+     "S9": {
+      "chunk_id": "voiennyi_stan#11",
+      "doc_id": "voiennyi_stan",
+      "title": "Закон України «Про організацію трудових відносин в умовах воєнного стану»",
+      "section": "Стаття 5. Особливості розірвання трудового договору з ініціативи роботодавця",
+      "version": "current",
+      "is_current": true,
+      "source": "https://zakon.rada.gov.ua/laws/show/2136-20/print",
+      "other_versions": []
+     },
+     "S10": {
+      "chunk_id": "employee_handbook_v2#3",
+      "doc_id": "employee_handbook_v2",
+      "title": "Employee Handbook V2",
+      "section": "4. Annual leave",
+      "version": "2025-03-01",
+      "is_current": true,
+      "source": "data/raw/company/employee_handbook_v2.pdf",
+      "other_versions": []
+     },
+     "S11": {
+      "chunk_id": "kzpp_en#98",
+      "doc_id": "kzpp_en",
+      "title": "Labour Code of Ukraine (official English translation)",
+      "section": "Chapter V REST TIME > Article 83. Monetary compensation for unused annual leave",
+      "version": "current",
+      "is_current": true,
+      "source": "https://zakon.rada.gov.ua/laws/show/en/322-08/print",
+      "other_versions": []
+     },
+     "S12": {
+      "chunk_id": "employee_handbook_v2#5",
+      "doc_id": "employee_handbook_v2",
+      "title": "Employee Handbook V2",
+      "section": "6. Sick leave",
+      "version": "2025-03-01",
+      "is_current": true,
+      "source": "data/raw/company/employee_handbook_v2.pdf",
+      "other_versions": []
+     },
+     "S13": {
+      "chunk_id": "kzpp_en#41",
+      "doc_id": "kzpp_en",
+      "title": "Labour Code of Ukraine (official English translation)",
+      "section": "Chapter III THE EMPLOYMENT CONTRACT > Article 40. Termination of an employment contract at the initiative of the owner or his authorized body",
+      "version": "current",
+      "is_current": true,
+      "source": "https://zakon.rada.gov.ua/laws/show/en/322-08/print",
+      "other_versions": []
+     },
+     "S14": {
+      "chunk_id": "kzpp_en#48",
+      "doc_id": "kzpp_en",
+      "title": "Labour Code of Ukraine (official English translation)",
+      "section": "Chapter III THE EMPLOYMENT CONTRACT > Article 43. Termination of an employment contract at the initiative of the owner or his authorized body upon prior consent of the elected body of the primary trade union organization (trade union representative)",
+      "version": "current",
+      "is_current": true,
+      "source": "https://zakon.rada.gov.ua/laws/show/en/322-08/print",
+      "other_versions": []
+     }
+    },
+    "tokens_in": 19200,
+    "tokens_out": 888,
+    "usd": 0.002374758,
+    "unconfirmed_usd": 0.0,
+    "seconds": 31.172,
+    "summary": "",
+    "meta": {
+     "question": "Чи може роботодавець звільнити мене, поки я на лікарняному?",
+     "model": "deepseek/deepseek-v4.1-flash",
+     "reasoning": true,
+     "temperature": 0.0,
+     "system_prompt": "v7",
+     "tools": {
+      "search_documents": {
+       "version": "v2",
+       "transport": "local"
+      },
+      "get_employee": {
+       "version": "v3",
+       "transport": "mcp"
+      },
+      "get_leave_balance": {
+       "version": "v3",
+       "transport": "mcp"
+      },
+      "list_department_leaves": {
+       "version": "v3",
+       "transport": "mcp"
+      },
+      "create_leave_request": {
+       "version": "v2",
+       "transport": "local"
+      }
+     },
+     "session": {
+      "caller_id": "E-0005",
+      "today": "2026-12-01"
+     },
+     "faults": null,
+     "run": {
+      "commit": "43d107f649b13aa350ae20e8a4700c66d1c5e1ab",
+      "uncommitted_changes": false,
+      "holdout_documents": false,
+      "corpus_sha256": {
+       "chunks.jsonl": "9df75a8108ebc462ea7b51004058e3380f9b336d4c1a441d921fc6eaa9db030e",
+       "added.jsonl": "6c25a44f7c4fc67fa32c78637df96c8de6ad87285498ba6ef2bf40f316f2a85a"
+      }
+     },
+     "limits": {
+      "max_steps": 8,
+      "max_tool_calls": 12,
+      "max_calls_per_step": 4,
+      "max_tokens": 40000,
+      "max_usd": 0.02,
+      "max_seconds": 120.0,
+      "max_repeats": 2,
+      "max_output_tokens": 1500,
+      "final_output_tokens": 1500,
+      "final_seconds": 15.0,
+      "max_result_chars": 8000
+     },
+     "memory": {
+      "long_term": "",
+      "summary": "",
+      "summary_made_by": null
+     }
+    }
+   }
+  }
+ ],
+ "records": [],
+ "asked": 0,
+ "crash": null
+}

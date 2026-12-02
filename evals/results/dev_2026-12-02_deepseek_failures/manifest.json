@@ -1,0 +1,75 @@
+{
+ "started": "2026-12-02T10:29:55+02:00",
+ "final": false,
+ "runs": 1,
+ "tasks": [
+  "d03",
+  "d05",
+  "d08",
+  "d10",
+  "d12",
+  "d25",
+  "d26",
+  "d27"
+ ],
+ "expected_results": 8,
+ "settings": {
+  "model": "deepseek/deepseek-v4.1-flash",
+  "temperature": 0.0,
+  "reasoning": true,
+  "system_prompt": "v7",
+  "search_tool": "v2",
+  "hr_data_tools": "v3",
+  "leave_tool": "v2",
+  "summary_prompt": "v2",
+  "today": "2026-12-01",
+  "prices": {
+   "anthropic/claude-haiku-5.5": {
+    "input": 0.1,
+    "output": 0.5
+   },
+   "deepseek/deepseek-v4.1-flash": {
+    "input": 0.051,
+    "output": 0.567
+   },
+   "anthropic/claude-sonnet-5.5": {
+    "input": 2.0,
+    "output": 10.0
+   }
+  },
+  "limits": {
+   "max_steps": 8,
+   "max_tool_calls": 12,
+   "max_calls_per_step": 4,
+   "max_tokens": 40000,
+   "max_usd": 0.02,
+   "max_seconds": 120.0,
+   "max_repeats": 2,
+   "max_output_tokens": 1500,
+   "final_output_tokens": 1500,
+   "final_seconds": 15.0,
+   "max_result_chars": 8000
+  },
+  "memory": {
+   "history_tokens": 3000,
+   "keep_tokens": 1500,
+   "summary_tokens": 600,
+   "long_term_tokens": 1500,
+   "preference_days": 180,
+   "feedback_days": 90,
+   "max_records": 20,
+   "max_chars": 300
+  }
+ },
+ "run": {
+  "commit": "43d107f649b13aa350ae20e8a4700c66d1c5e1ab",
+  "uncommitted_changes": false,
+  "holdout_documents": false,
+  "corpus_sha256": {
+   "chunks.jsonl": "9df75a8108ebc462ea7b51004058e3380f9b336d4c1a441d921fc6eaa9db030e",
+   "added.jsonl": "6c25a44f7c4fc67fa32c78637df96c8de6ad87285498ba6ef2bf40f316f2a85a"
+  }
+ },
+ "max_total_usd": 0.1,
+ "search_cache_at_start_bytes": 223713
+}
