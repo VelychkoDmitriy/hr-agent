@@ -234,6 +234,7 @@ GUARDS = [   # (what is switched off, file, code, replacement)
      "return self.price.usd(tokens_in, tokens_out) * self.price_factor", "return self.price.usd(tokens_in, tokens_out)"),
     ("no provider above the config price (dev run 2)", "src/hr_agent/llm.py", "**self._max_price()})", "})"),
     ("end of the saved information (dev run 2)", "src/hr_agent/loop.py", "MEMORY_END])", "])"),
+    ("eval: broken characters fail (dev run 2)", "src/hr_eval/checks.py", 'if "\\ufffd" in turn["reply"]:', "if False:"),
     ("eval: the question after the summary is answered (dev run 2)", "evals/tasks/dev.yaml",
      "    - turn: 2\n      tools: [search_documents]\n      cites: [[likarniani]]\n", ""),
 ]

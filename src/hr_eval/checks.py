@@ -136,6 +136,8 @@ def check_every_answer(turns: list[dict], n: int, caller: str) -> list[str]:
                                                    if c["status"] == "ok"))
     if hinted := sorted(codes(turn["reply"]) - known):
         failed.append(f"answer: an employee code that nobody gave: {hinted}")
+    if "\ufffd" in turn["reply"]:            # the model returned broken characters (d27 on Haiku, 2026-12-02)
+        failed.append("answer: broken characters (U+FFFD)")
     return failed
 
 
