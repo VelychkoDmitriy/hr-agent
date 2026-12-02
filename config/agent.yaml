@@ -12,7 +12,8 @@ leave_tool: v2
 summary_prompt: v2
 today: "2026-12-01"          # frozen for the demo and the evals, so leave balances do not drift
 
-# USD per 1M tokens, openrouter.ai/api/v1/models on 2026-12-01: check them again before the final runs
+# USD per 1M tokens, openrouter.ai/api/v1/models on 2026-12-01; unchanged on 2026-12-02, before the final run.
+# Also the highest price a provider may charge: OpenRouter gets it as provider.max_price
 prices:
   anthropic/claude-haiku-5.5: {input: 0.10, output: 0.50}
   deepseek/deepseek-v4.1-flash: {input: 0.051, output: 0.567}     # output was 0.199 on 2026-11-23
