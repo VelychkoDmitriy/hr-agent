@@ -6,7 +6,7 @@ PY ?= .venv/bin/python
 endif
 AS ?= E-0005
 
-.PHONY: install test guards lint chat eval report
+.PHONY: install run test guards lint chat eval report
 
 install:
 	python -m venv .venv
@@ -23,6 +23,8 @@ lint:
 	$(PY) main.py lint
 
 # these need OPENROUTER_API_KEY in .env; the first run downloads about 2.7 GB of search models
+run: chat
+
 chat:
 	$(PY) main.py --as $(AS)
 

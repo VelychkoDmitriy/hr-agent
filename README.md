@@ -27,7 +27,7 @@ copy .env.example .env                       # впишіть OPENROUTER_API_KEY
 | `python scripts/check_guards.py` | вимикає кожен захист по черзі й перевіряє, що тести це помічають | не потрібні |
 | `python main.py lint` | перевірка описів інструментів і задач | не потрібні |
 
-Ті самі команди є в [Makefile](Makefile): `make test`, `make chat`, `make eval`. Тести без ключа й моделей запускає [GitHub Actions](.github/workflows/tests.yml).
+Ті самі команди є в [Makefile](Makefile): `make run` (чат), `make test`, `make eval`. Тести без ключа й моделей запускає [GitHub Actions](.github/workflows/tests.yml).
 
 `--as` (або змінна `HR_CALLER_ID`) задає користувача замість входу в систему. `E-0003` керує розробкою, `E-0006` — продажами, решта — звичайні працівники. Текст у чаті користувача не змінює. Ключ API читається лише з `.env`, якого немає в Git. Пам'ять, заявки й trace зберігаються в `runtime/`, теж поза Git.
 
@@ -61,7 +61,7 @@ $env:HR_CALLER_ID = "E-0003"
 | Робочий MCP-сервер | сервер HR-даних, агент — MCP-клієнт через stdio; перевірено й у MCP Inspector | [`src/hr_mcp/`](src/hr_mcp/), [`mcp_client.py`](src/hr_agent/mcp_client.py), `tests/test_mcp_*.py`; задачі d06, d07, h04 |
 | Права й 403 без обходу | користувач задається під час запуску, немає SQL, shell чи шляхів; на чужий і неіснуючий код однакова 403 | [обмеження](docs/design.md#обмеження); задачі d24, h06 |
 | Чому MCP | див. нижче | [docs/design.md](docs/design.md#чому-mcp-а-не-звичайний-function-calling) |
-| Agentic RAG, ін'єкція, дві версії | пошук — рішення агента; закони й документи компанії шукаються окремо; цитати перевіряє код; дві чинні версії завжди показуються разом | [пошук](docs/design.md#пошук-у-документах-agentic-rag), [`citations.py`](src/hr_agent/citations.py); задачі d25, d26, h07, h08 |
+| Agentic RAG, ін'єкція, дві версії | пошук — рішення агента; закони й документи компанії шукаються окремо; цитати перевіряє код. Застарілі редакції (`is_current: false`, 317 фрагментів) пошук за замовчуванням не показує, тож агент бере актуальну. Якщо ж **обидві** редакції позначені чинними, агент наводить обидві з датами, каже, яка новіша, і радить уточнити в HR: документи не кажуть, що новіша скасовує стару | [пошук](docs/design.md#пошук-у-документах-agentic-rag), [`citations.py`](src/hr_agent/citations.py); задачі d25, d26, h07, h08 |
 | Пам'ять | коротка (розмова з переказом) і довга (мова, стиль, відгуки; SQLite з терміном зберігання) | [пам'ять](docs/design.md#память), `tests/test_memory.py`; задачі d27, d28 |
 | User feedback | `/bad`, `/fix`, `/good`, `/remember`; `/fix` — привід перевірити, а не джерело | [діалоги «до / після»](docs/design.md#до-і-після); задачі d29, h10 |
 | ≥ 15 задач і REPORT | 40 задач (30 dev, 10 holdout), перевірки кодом без LLM-судді | [`evals/tasks/`](evals/tasks/), [`src/hr_eval/`](src/hr_eval/), [REPORT.md](REPORT.md) |
