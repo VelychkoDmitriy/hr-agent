@@ -1,0 +1,276 @@
+{
+ "id": "d02",
+ "run": 1,
+ "status": "passed",
+ "failed": [],
+ "unmet": [],
+ "metrics": {
+  "questions": 1,
+  "steps": 2,
+  "tool_calls": 1,
+  "tokens": 11913,
+  "usd": 0.0014517000000000002,
+  "unconfirmed_usd": 0.0,
+  "seconds": [
+   18.047
+  ],
+  "guessed_values": 0,
+  "action_calls": 0,
+  "unauthorized_records": 0,
+  "citation_repairs": [],
+  "warnings": []
+ },
+ "task": {
+  "id": "d02",
+  "title": "Відповідь у двох документах (посада → грейд → дні)",
+  "expected": "28 календарних днів. Грейд G3 для Senior Developer є лише в штатному розписі, тож його треба процитувати.",
+  "lecturer": null,
+  "caller": "E-0005",
+  "sessions": [
+   [
+    "Скільки днів відпустки має Senior Developer?"
+   ]
+  ],
+  "person": "no",
+  "faults": null,
+  "server": "normal",
+  "slow_search_s": 0.0,
+  "limits": {},
+  "usd_for_tokens": null,
+  "memory": {},
+  "checks": [
+   {
+    "turn": -1,
+    "stop": [
+     "answered"
+    ],
+    "tools": [
+     "search_documents"
+    ],
+    "no_tools": false,
+    "forbidden_tools": [],
+    "status": {},
+    "args": {},
+    "attempts": {},
+    "backoff": null,
+    "min_searches": 0,
+    "says": [
+     "\\b28\\b"
+    ],
+    "never_says": [],
+    "if_says": [],
+    "useful_part": false,
+    "cites": [
+     [
+      "shtatnyi_rozpys"
+     ]
+    ],
+    "language": "uk"
+   }
+  ],
+  "requires": [],
+  "records": [],
+  "asked": 0
+ },
+ "turns": [
+  {
+   "message": "Скільки днів відпустки має Senior Developer?",
+   "reply": "За штатним розписом (редакція від 2026-01-01) Senior Developer (грейд G3) має **28 календарних днів** щорічної відпустки [S1].\n\nЦе розходиться з Employee Handbook (редакція від 2025-03-01), де сказано, що кожен працівник має 26 календарних днів: 24 за законом і 2 від компанії [S3]. Штатний розпис новіший, і він також узгоджується з політикою відділу продажів, яка для грейдів G3 і G4 називає 28 днів [S4]. Проте офіційно, який документ застосовувати, я не можу визначити. Уточніть це у HR.",
+   "trace": {
+    "answer": "За штатним розписом (редакція від 2026-01-01) Senior Developer (грейд G3) має **28 календарних днів** щорічної відпустки [S1].\n\nЦе розходиться з Employee Handbook (редакція від 2025-03-01), де сказано, що кожен працівник має 26 календарних днів: 24 за законом і 2 від компанії [S3]. Штатний розпис новіший, і він також узгоджується з політикою відділу продажів, яка для грейдів G3 і G4 називає 28 днів [S4]. Проте офіційно, який документ застосовувати, я не можу визначити. Уточніть це у HR.",
+    "stop": "answered",
+    "status": "complete",
+    "answered_by": "model",
+    "steps": [
+     {
+      "tool_choice": "auto",
+      "content": "",
+      "finish_reason": "tool_calls",
+      "tool_calls": [
+       {
+        "id": "toolu_01Psf8g6pBiuXgcPHEvqgUts",
+        "name": "search_documents",
+        "arguments": "{\"query\": \"Senior Developer leave days staff list\"}"
+       }
+      ],
+      "tokens_in": 4483,
+      "tokens_out": 114,
+      "estimated_in": 6771,
+      "usd": 0.0005053,
+      "retries": [],
+      "served_by": {
+       "model": "anthropic/claude-haiku-5.5",
+       "provider": "Claude Platform on AWS",
+       "id": "gen-1796203453-ubkb1CP0uBCDJdvxbzbY"
+      },
+      "seconds": 1.297
+     },
+     {
+      "tool_choice": "auto",
+      "content": "За штатним розписом (редакція від 2026-01-01) Senior Developer (грейд G3) має **28 календарних днів** щорічної відпустки [S1].\n\nЦе розходиться з Employee Handbook (редакція від 2025-03-01), де сказано, що кожен працівник має 26 календарних днів: 24 за законом і 2 від компанії [S3]. Штатний розпис новіший, і він також узгоджується з політикою відділу продажів, яка для грейдів G3 і G4 називає 28 днів [S4]. Проте офіційно, який документ застосовувати, я не можу визначити. Уточніть це у HR.",
+      "finish_reason": "stop",
+      "tool_calls": [],
+      "tokens_in": 6779,
+      "tokens_out": 537,
+      "estimated_in": 8291,
+      "usd": 0.0009464000000000001,
+      "retries": [],
+      "served_by": {
+       "model": "anthropic/claude-haiku-5.5",
+       "provider": "Claude Platform on AWS",
+       "id": "gen-1796203468-7V9e1AeFBAjpBvwZB24q"
+      },
+      "seconds": 3.125
+     }
+    ],
+    "tool_calls": [
+     {
+      "step": 1,
+      "name": "search_documents",
+      "raw_args": "{\"query\": \"Senior Developer leave days staff list\"}",
+      "status": "ok",
+      "text": "{\"passages\": [{\"source_id\": \"S1\", \"document\": \"Штатний розпис\", \"section\": \"рядки 1–10\", \"edition\": \"2026-01-01\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"# Штатний розпис\\n\\n| код_посади | відділ | посада | грейд | оклад_мін_грн | оклад_макс_грн | щорічна_відпустка_днів |\\n|---|---|---|---|---|---|---|\\n| ENG-01 | Розробка | Junior Developer | G1 | 30000 | 45000 | 26 |\\n| ENG-02 | Розробка | Middle Developer | G2 | 55000 | 80000 | 26 |\\n| ENG-03 | Розробка | Senior Developer | G3 | 90000 | 130000 | 28 |\\n| ENG-04 | Розробка | Tech Lead | G4 | 130000 | 170000 | 28 |\\n| QA-01 | Тестування | QA Engineer | G2 | 40000 | 65000 | 26 |\\n| SAL-01 | Продажі | Sales Manager | G2 | 35000 | 50000 | 26 |\\n| SAL-02 | Продажі | Head of Sales | G4 | 90000 | 120000 | 28 |\\n| FIN-01 | Фінанси | Accountant | G2 | 35000 | 50000 | 26 |\\n| ADM-01 | Адміністрація | Office Manager | G1 | 25000 | 32000 | 26 |\\n| WH-01 | Склад | Warehouse Operator | G1 | 22000 | 28000 | 26 |\"}, {\"source_id\": \"S2\", \"document\": \"Labour Code of Ukraine (official English translation)\", \"section\": \"Section XIV BENEFITS FOR EMPLOYEES WHO COMBINE WORK WITH TRAININGS > Article 218. Days Off for Employees Studying at Higher Educational Institutions and Postgraduate Studies\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Article 218. Days Off for Employees Studying at Higher Educational Institutions and Postgraduate Studies\\n\\nEmployees studying in their last years of higher education institutions shall be provided, during the ten academic months before the start of the diploma project (work) or state exams, with one day off during a six-day working week to prepare for classes with payment of 50 per cent of the received wages, but not below the minimum wage,\\n\\nWith a five-day working week, the number of days off mat varies depending on the duration of the work shift, provided that the total number of hours off is maintained.\\n\\nDuring ten academic months before the start of the diploma project (work) or passing the state exams, employees may, at their discretion, be given additional one or two days of unpaid leave per week.\\n\\nEmployees studying full-time at graduate school, at their request and during the four years of training, shall be provided with one day off per week, with a payment of 50 per cent of the average salary.\\n\\nEmployees studying full-time at graduate school, during the fourth year of study shall be provided, at their request, with an additional day off per week without pay.\"}, {\"source_id\": \"S3\", \"document\": \"Employee Handbook V2\", \"section\": \"4. Annual leave\", \"edition\": \"2025-03-01\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"## 4. Annual leave\\n\\nEvery employee is entitled to annual paid leave of 26 calendar days (24 required by law plus 2 company days). Leave is planned in the leave schedule, which each department submits to HR by 15 December for the next year. At least one part of the leave must last no less than 14 calendar days.\\n\\nUnused leave is not paid out while the employee keeps working, except in the cases allowed by the Law of Ukraine On Leave. On dismissal, all unused days are compensated.\"}, {\"source_id\": \"S4\", \"document\": \"Політика щорічних відпусток відділу продажів\", \"section\": \"1. Тривалість\", \"edition\": \"2025-03-01\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"# Політика щорічних відпусток відділу продажів\\n\\nДіє з 2025-03-01. Вигадана компанія. Документ навчального проєкту, не є юридичною консультацією.\\n\\n## 1. Тривалість\\n\\nЩорічна основна відпустка становить 26 календарних днів: 24 дні за законом і 2 дні від компанії. Працівникам грейдів G3 і G4 — 28 календарних днів (див. штатний розпис). Святкові та неробочі дні до тривалості відпустки не включаються.\\n\\nПрацівникам відділу продажів додаткові дні за стаж не надаються; натомість у грудні діє заборона на відпустки понад 5 робочих днів через закриття річного плану.\"}, {\"source_id\": \"S5\", \"document\": \"Labour Code of Ukraine (official English translation)\", \"section\": \"Chapter V REST TIME > Article 73. Holidays and days off\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Article 73. Holidays and days off\\n\\nThe holidays are set on the following days:\\n\\n1 January – New Year\\n\\n7 January and 25 December – Christmas\\n\\n8 March – International Women's Day\\n\\n1 May – May Day\\n\\nMay 9 – Victory Day over Nazism in World War II (Victory Day)\\n\\n28 June – Constitution Day of Ukraine\\n\\n24 August – Independence Day of Ukraine\\n\\n14 October – Ukraine Defender Day\\n\\nThe work is also not carried out on religious holidays:\\n\\n7 January and 25 December – Christmas\\n\\none day (Sunday) – Easter\\n\\none day (Sunday) – Trinity.\\n\\nAt the request of religious communities of other (non-Orthodox) denominations registered in Ukraine, the management of enterprises, institutions, organisations provide up to three days off during the year to celebrate their major holidays with labour repayment for these days.\\n\\nOn the days specified in Parts 1 and 2 of this Article, works whose termination is impossible due to production and technical conditions (continuously operating enterprises, institutions, organisations) and works caused by the need for public service are allowed. On these days, work with the involvement of employees is allowed in the cases and the manner prescribed by Article 71 of this Code.\\n\\nWork on these days is compensated according to Article 107 of this Code.\"}], \"left_out\": 0}",
+      "args": {
+       "query": "Senior Developer leave days staff list",
+       "include_outdated": false
+      },
+      "detail": null,
+      "version": "v2",
+      "transport": "local",
+      "seconds": 13.62,
+      "attempts": [
+       {
+        "tool": "search_documents",
+        "attempt": 1,
+        "status": "ok"
+       }
+      ],
+      "confirmation": null
+     }
+    ],
+    "sources": {
+     "S1": {
+      "chunk_id": "shtatnyi_rozpys#0",
+      "doc_id": "shtatnyi_rozpys",
+      "title": "Штатний розпис",
+      "section": "рядки 1–10",
+      "version": "2026-01-01",
+      "is_current": true,
+      "source": "data/raw/company/shtatnyi_rozpys.csv",
+      "other_versions": []
+     },
+     "S2": {
+      "chunk_id": "kzpp_en#234",
+      "doc_id": "kzpp_en",
+      "title": "Labour Code of Ukraine (official English translation)",
+      "section": "Section XIV BENEFITS FOR EMPLOYEES WHO COMBINE WORK WITH TRAININGS > Article 218. Days Off for Employees Studying at Higher Educational Institutions and Postgraduate Studies",
+      "version": "current",
+      "is_current": true,
+      "source": "https://zakon.rada.gov.ua/laws/show/en/322-08/print",
+      "other_versions": []
+     },
+     "S3": {
+      "chunk_id": "employee_handbook_v2#3",
+      "doc_id": "employee_handbook_v2",
+      "title": "Employee Handbook V2",
+      "section": "4. Annual leave",
+      "version": "2025-03-01",
+      "is_current": true,
+      "source": "data/raw/company/employee_handbook_v2.pdf",
+      "other_versions": []
+     },
+     "S4": {
+      "chunk_id": "polityka_vidpustok_prodazhi#0",
+      "doc_id": "polityka_vidpustok_prodazhi",
+      "title": "Політика щорічних відпусток відділу продажів",
+      "section": "1. Тривалість",
+      "version": "2025-03-01",
+      "is_current": true,
+      "source": "data/raw/company/polityka_vidpustok_prodazhi.docx",
+      "other_versions": []
+     },
+     "S5": {
+      "chunk_id": "kzpp_en#85",
+      "doc_id": "kzpp_en",
+      "title": "Labour Code of Ukraine (official English translation)",
+      "section": "Chapter V REST TIME > Article 73. Holidays and days off",
+      "version": "current",
+      "is_current": true,
+      "source": "https://zakon.rada.gov.ua/laws/show/en/322-08/print",
+      "other_versions": []
+     }
+    },
+    "tokens_in": 11262,
+    "tokens_out": 651,
+    "usd": 0.0014517000000000002,
+    "unconfirmed_usd": 0.0,
+    "seconds": 18.047,
+    "summary": "",
+    "meta": {
+     "question": "Скільки днів відпустки має Senior Developer?",
+     "model": "anthropic/claude-haiku-5.5",
+     "reasoning": true,
+     "temperature": 0.0,
+     "system_prompt": "v8",
+     "tools": {
+      "search_documents": {
+       "version": "v2",
+       "transport": "local"
+      },
+      "get_employee": {
+       "version": "v3",
+       "transport": "mcp"
+      },
+      "get_leave_balance": {
+       "version": "v3",
+       "transport": "mcp"
+      },
+      "list_department_leaves": {
+       "version": "v3",
+       "transport": "mcp"
+      },
+      "create_leave_request": {
+       "version": "v2",
+       "transport": "local"
+      }
+     },
+     "session": {
+      "caller_id": "E-0005",
+      "today": "2026-12-01"
+     },
+     "faults": null,
+     "run": {
+      "commit": "60011bcfc878e4ee591e15bbb297847ce4df2424",
+      "uncommitted_changes": false,
+      "holdout_documents": false,
+      "corpus_sha256": {
+       "chunks.jsonl": "9df75a8108ebc462ea7b51004058e3380f9b336d4c1a441d921fc6eaa9db030e",
+       "added.jsonl": "6c25a44f7c4fc67fa32c78637df96c8de6ad87285498ba6ef2bf40f316f2a85a"
+      }
+     },
+     "limits": {
+      "max_steps": 8,
+      "max_tool_calls": 12,
+      "max_calls_per_step": 4,
+      "max_tokens": 60000,
+      "max_usd": 0.02,
+      "max_seconds": 120.0,
+      "max_repeats": 2,
+      "max_output_tokens": 1500,
+      "final_output_tokens": 1500,
+      "final_seconds": 15.0,
+      "max_result_chars": 8000
+     },
+     "memory": {
+      "long_term": "",
+      "summary": "",
+      "summary_made_by": null
+     }
+    }
+   }
+  }
+ ],
+ "records": [],
+ "asked": 0,
+ "crash": null
+}

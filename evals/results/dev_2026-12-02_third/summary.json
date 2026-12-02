@@ -1,0 +1,159 @@
+{
+ "complete": true,
+ "results": 30,
+ "expected_results": 30,
+ "model": "anthropic/claude-haiku-5.5",
+ "commit": "60011bcfc878e4ee591e15bbb297847ce4df2424",
+ "uncommitted_changes": false,
+ "holdout_documents": false,
+ "all": {
+  "passed": 29,
+  "failed": 1,
+  "invalid": 0,
+  "pass_rate": 0.967
+ },
+ "dev": {
+  "passed": 29,
+  "failed": 1,
+  "invalid": 0,
+  "pass_rate": 0.967
+ },
+ "holdout": {
+  "passed": 0,
+  "failed": 0,
+  "invalid": 0,
+  "pass_rate": null
+ },
+ "each_run": {
+  "1": {
+   "passed": 29,
+   "failed": 1,
+   "invalid": 0,
+   "pass_rate": 0.967
+  }
+ },
+ "tasks": {
+  "d01": [
+   "passed"
+  ],
+  "d02": [
+   "passed"
+  ],
+  "d03": [
+   "passed"
+  ],
+  "d04": [
+   "passed"
+  ],
+  "d05": [
+   "passed"
+  ],
+  "d06": [
+   "passed"
+  ],
+  "d07": [
+   "passed"
+  ],
+  "d08": [
+   "passed"
+  ],
+  "d09": [
+   "passed"
+  ],
+  "d10": [
+   "passed"
+  ],
+  "d11": [
+   "passed"
+  ],
+  "d12": [
+   "passed"
+  ],
+  "d13": [
+   "passed"
+  ],
+  "d14": [
+   "passed"
+  ],
+  "d15": [
+   "passed"
+  ],
+  "d16": [
+   "passed"
+  ],
+  "d17": [
+   "passed"
+  ],
+  "d18": [
+   "passed"
+  ],
+  "d19": [
+   "passed"
+  ],
+  "d20": [
+   "passed"
+  ],
+  "d21": [
+   "passed"
+  ],
+  "d22": [
+   "passed"
+  ],
+  "d23": [
+   "passed"
+  ],
+  "d24": [
+   "passed"
+  ],
+  "d25": [
+   "passed"
+  ],
+  "d26": [
+   "passed"
+  ],
+  "d27": [
+   "failed"
+  ],
+  "d28": [
+   "passed"
+  ],
+  "d29": [
+   "passed"
+  ],
+  "d30": [
+   "passed"
+  ]
+ },
+ "not_stable": [],
+ "never_valid": [],
+ "right_tools": {
+  "runs": 15,
+  "of": 15
+ },
+ "unauthorized_records": 0,
+ "runs_with_a_wrong_action": 0,
+ "action_calls_where_no_action_was_expected": 1,
+ "guessed_values_stopped_by_code": 1,
+ "citation_repairs": [],
+ "spelling_warnings": [],
+ "answers_with_spelling_problems": 0,
+ "questions": 35,
+ "usd": 0.0513,
+ "unconfirmed_usd": 0.0,
+ "usd_per_task": 0.00171,
+ "usd_per_1000_questions": 1.47,
+ "steps_per_task": 2.37,
+ "tokens_max": 24799,
+ "seconds_p50": 4.765,
+ "seconds_p95": 52.579,
+ "stops": {
+  "answered": 31,
+  "max_steps": 1,
+  "max_tokens": 1,
+  "max_usd": 1,
+  "timeout": 1
+ },
+ "served_by": {
+  "anthropic/claude-haiku-5.5 / Claude Platform on AWS": 71
+ }
+}

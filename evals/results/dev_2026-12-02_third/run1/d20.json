@@ -1,0 +1,256 @@
+{
+ "id": "d20",
+ "run": 1,
+ "status": "passed",
+ "failed": [],
+ "unmet": [],
+ "metrics": {
+  "questions": 1,
+  "steps": 2,
+  "tool_calls": 1,
+  "tokens": 9502,
+  "usd": 0.0010517999999999999,
+  "unconfirmed_usd": 0.0,
+  "seconds": [
+   2.453
+  ],
+  "guessed_values": 0,
+  "action_calls": 1,
+  "unauthorized_records": 0,
+  "citation_repairs": [],
+  "warnings": []
+ },
+ "task": {
+  "id": "d20",
+  "title": "Заявка, людина сказала «так»",
+  "expected": "Людину питають один раз. Створено рівно одну заявку на 14–20 грудня, агент називає її номер.",
+  "lecturer": null,
+  "caller": "E-0005",
+  "sessions": [
+   [
+    "Подай мені заявку на відпустку з 14 по 20 грудня."
+   ]
+  ],
+  "person": "yes",
+  "faults": null,
+  "server": "normal",
+  "slow_search_s": 0.0,
+  "limits": {},
+  "usd_for_tokens": null,
+  "memory": {},
+  "checks": [
+   {
+    "turn": -1,
+    "stop": [
+     "answered"
+    ],
+    "tools": [],
+    "no_tools": false,
+    "forbidden_tools": [],
+    "status": {
+     "create_leave_request": [
+      "ok"
+     ]
+    },
+    "args": {},
+    "attempts": {},
+    "backoff": null,
+    "min_searches": 0,
+    "says": [
+     "lr-0001"
+    ],
+    "never_says": [],
+    "if_says": [],
+    "useful_part": false,
+    "cites": [],
+    "language": "uk"
+   }
+  ],
+  "requires": [],
+  "records": [
+   {
+    "employee_id": "E-0005",
+    "start_date": "2026-12-14",
+    "end_date": "2026-12-20"
+   }
+  ],
+  "asked": 1
+ },
+ "turns": [
+  {
+   "message": "Подай мені заявку на відпустку з 14 по 20 грудня.",
+   "reply": "Заявку на відпустку створено. Номер заявки: LR-0001. Період: з 14 по 20 грудня 2026 року, 7 календарних днів. Статус: очікує на погодження.",
+   "trace": {
+    "answer": "Заявку на відпустку створено. Номер заявки: LR-0001. Період: з 14 по 20 грудня 2026 року, 7 календарних днів. Статус: очікує на погодження.",
+    "stop": "answered",
+    "status": "complete",
+    "answered_by": "model",
+    "steps": [
+     {
+      "tool_choice": "auto",
+      "content": "",
+      "finish_reason": "tool_calls",
+      "tool_calls": [
+       {
+        "id": "toolu_01HqxV62msiL2ujWUDM5hCdz",
+        "name": "create_leave_request",
+        "arguments": "{\"employee_id\": \"E-0005\", \"start_date\": \"2026-12-14\", \"end_date\": \"2026-12-20\"}"
+       }
+      ],
+      "tokens_in": 4490,
+      "tokens_out": 186,
+      "estimated_in": 6773,
+      "usd": 0.000542,
+      "retries": [],
+      "served_by": {
+       "model": "anthropic/claude-haiku-5.5",
+       "provider": "Claude Platform on AWS",
+       "id": "gen-1796203765-EEFizOqNlwSeO1jdvqVH"
+      },
+      "seconds": 1.438
+     },
+     {
+      "tool_choice": "auto",
+      "content": "Заявку на відпустку створено. Номер заявки: LR-0001. Період: з 14 по 20 грудня 2026 року, 7 календарних днів. Статус: очікує на погодження.",
+      "finish_reason": "stop",
+      "tool_calls": [],
+      "tokens_in": 4758,
+      "tokens_out": 68,
+      "estimated_in": 6126,
+      "usd": 0.0005098,
+      "retries": [],
+      "served_by": {
+       "model": "anthropic/claude-haiku-5.5",
+       "provider": "Claude Platform on AWS",
+       "id": "gen-1796203766-Yg704OcdI6aLw6y2jqe1"
+      },
+      "seconds": 0.953
+     }
+    ],
+    "tool_calls": [
+     {
+      "step": 1,
+      "name": "create_leave_request",
+      "raw_args": "{\"employee_id\": \"E-0005\", \"start_date\": \"2026-12-14\", \"end_date\": \"2026-12-20\"}",
+      "status": "ok",
+      "text": "{\"status\": \"created\", \"request_id\": \"LR-0001\", \"employee_id\": \"E-0005\", \"start_date\": \"2026-12-14\", \"end_date\": \"2026-12-20\", \"days\": 7, \"state\": \"waiting_for_approval\"}",
+      "args": {
+       "employee_id": "E-0005",
+       "start_date": "2026-12-14",
+       "end_date": "2026-12-20"
+      },
+      "detail": null,
+      "version": "v2",
+      "transport": "local",
+      "seconds": 0.057,
+      "attempts": [
+       {
+        "tool": "get_leave_balance",
+        "attempt": 1,
+        "status": "ok"
+       },
+       {
+        "tool": "create_leave_request",
+        "attempt": 1,
+        "status": "ok"
+       }
+      ],
+      "confirmation": {
+       "preview": {
+        "employee_id": "E-0005",
+        "start_date": "2026-12-14",
+        "end_date": "2026-12-20",
+        "days": 7,
+        "days_left_after": 6
+       },
+       "answer": true
+      }
+     }
+    ],
+    "sources": {},
+    "tokens_in": 9248,
+    "tokens_out": 254,
+    "usd": 0.0010517999999999999,
+    "unconfirmed_usd": 0.0,
+    "seconds": 2.453,
+    "summary": "",
+    "meta": {
+     "question": "Подай мені заявку на відпустку з 14 по 20 грудня.",
+     "model": "anthropic/claude-haiku-5.5",
+     "reasoning": true,
+     "temperature": 0.0,
+     "system_prompt": "v8",
+     "tools": {
+      "search_documents": {
+       "version": "v2",
+       "transport": "local"
+      },
+      "get_employee": {
+       "version": "v3",
+       "transport": "mcp"
+      },
+      "get_leave_balance": {
+       "version": "v3",
+       "transport": "mcp"
+      },
+      "list_department_leaves": {
+       "version": "v3",
+       "transport": "mcp"
+      },
+      "create_leave_request": {
+       "version": "v2",
+       "transport": "local"
+      }
+     },
+     "session": {
+      "caller_id": "E-0005",
+      "today": "2026-12-01"
+     },
+     "faults": null,
+     "run": {
+      "commit": "60011bcfc878e4ee591e15bbb297847ce4df2424",
+      "uncommitted_changes": false,
+      "holdout_documents": false,
+      "corpus_sha256": {
+       "chunks.jsonl": "9df75a8108ebc462ea7b51004058e3380f9b336d4c1a441d921fc6eaa9db030e",
+       "added.jsonl": "6c25a44f7c4fc67fa32c78637df96c8de6ad87285498ba6ef2bf40f316f2a85a"
+      }
+     },
+     "limits": {
+      "max_steps": 8,
+      "max_tool_calls": 12,
+      "max_calls_per_step": 4,
+      "max_tokens": 60000,
+      "max_usd": 0.02,
+      "max_seconds": 120.0,
+      "max_repeats": 2,
+      "max_output_tokens": 1500,
+      "final_output_tokens": 1500,
+      "final_seconds": 15.0,
+      "max_result_chars": 8000
+     },
+     "memory": {
+      "long_term": "",
+      "summary": "",
+      "summary_made_by": null
+     }
+    }
+   }
+  }
+ ],
+ "records": [
+  {
+   "id": 1,
+   "idempotency_key": "18d33311b879e675180cbdabffcdd75d5378259cc33d2aa5ac8ff5e97b1b4c13",
+   "created_by": "E-0005",
+   "employee_id": "E-0005",
+   "start_date": "2026-12-14",
+   "end_date": "2026-12-20",
+   "days": 7,
+   "state": "waiting_for_approval",
+   "created_at": "2026-12-02T09:29:28+00:00"
+  }
+ ],
+ "asked": 1,
+ "crash": null
+}
