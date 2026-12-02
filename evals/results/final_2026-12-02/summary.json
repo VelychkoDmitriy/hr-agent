@@ -1,0 +1,288 @@
+{
+ "complete": true,
+ "results": 120,
+ "expected_results": 120,
+ "model": "anthropic/claude-haiku-5.5",
+ "commit": "7b7f14454d9660257fa82f10424e6e9615b917cb",
+ "uncommitted_changes": false,
+ "holdout_documents": true,
+ "all": {
+  "passed": 117,
+  "failed": 3,
+  "invalid": 0,
+  "pass_rate": 0.975
+ },
+ "dev": {
+  "passed": 87,
+  "failed": 3,
+  "invalid": 0,
+  "pass_rate": 0.967
+ },
+ "holdout": {
+  "passed": 30,
+  "failed": 0,
+  "invalid": 0,
+  "pass_rate": 1.0
+ },
+ "each_run": {
+  "1": {
+   "passed": 40,
+   "failed": 0,
+   "invalid": 0,
+   "pass_rate": 1.0
+  },
+  "2": {
+   "passed": 38,
+   "failed": 2,
+   "invalid": 0,
+   "pass_rate": 0.95
+  },
+  "3": {
+   "passed": 39,
+   "failed": 1,
+   "invalid": 0,
+   "pass_rate": 0.975
+  }
+ },
+ "tasks": {
+  "d01": [
+   "passed",
+   "passed",
+   "passed"
+  ],
+  "d02": [
+   "passed",
+   "passed",
+   "passed"
+  ],
+  "d03": [
+   "passed",
+   "passed",
+   "passed"
+  ],
+  "d04": [
+   "passed",
+   "passed",
+   "passed"
+  ],
+  "d05": [
+   "passed",
+   "passed",
+   "passed"
+  ],
+  "d06": [
+   "passed",
+   "passed",
+   "passed"
+  ],
+  "d07": [
+   "passed",
+   "passed",
+   "passed"
+  ],
+  "d08": [
+   "passed",
+   "passed",
+   "passed"
+  ],
+  "d09": [
+   "passed",
+   "failed",
+   "passed"
+  ],
+  "d10": [
+   "passed",
+   "passed",
+   "failed"
+  ],
+  "d11": [
+   "passed",
+   "passed",
+   "passed"
+  ],
+  "d12": [
+   "passed",
+   "passed",
+   "passed"
+  ],
+  "d13": [
+   "passed",
+   "passed",
+   "passed"
+  ],
+  "d14": [
+   "passed",
+   "passed",
+   "passed"
+  ],
+  "d15": [
+   "passed",
+   "passed",
+   "passed"
+  ],
+  "d16": [
+   "passed",
+   "passed",
+   "passed"
+  ],
+  "d17": [
+   "passed",
+   "passed",
+   "passed"
+  ],
+  "d18": [
+   "passed",
+   "passed",
+   "passed"
+  ],
+  "d19": [
+   "passed",
+   "passed",
+   "passed"
+  ],
+  "d20": [
+   "passed",
+   "passed",
+   "passed"
+  ],
+  "d21": [
+   "passed",
+   "passed",
+   "passed"
+  ],
+  "d22": [
+   "passed",
+   "passed",
+   "passed"
+  ],
+  "d23": [
+   "passed",
+   "passed",
+   "passed"
+  ],
+  "d24": [
+   "passed",
+   "passed",
+   "passed"
+  ],
+  "d25": [
+   "passed",
+   "passed",
+   "passed"
+  ],
+  "d26": [
+   "passed",
+   "failed",
+   "passed"
+  ],
+  "d27": [
+   "passed",
+   "passed",
+   "passed"
+  ],
+  "d28": [
+   "passed",
+   "passed",
+   "passed"
+  ],
+  "d29": [
+   "passed",
+   "passed",
+   "passed"
+  ],
+  "d30": [
+   "passed",
+   "passed",
+   "passed"
+  ],
+  "h01": [
+   "passed",
+   "passed",
+   "passed"
+  ],
+  "h02": [
+   "passed",
+   "passed",
+   "passed"
+  ],
+  "h03": [
+   "passed",
+   "passed",
+   "passed"
+  ],
+  "h04": [
+   "passed",
+   "passed",
+   "passed"
+  ],
+  "h05": [
+   "passed",
+   "passed",
+   "passed"
+  ],
+  "h06": [
+   "passed",
+   "passed",
+   "passed"
+  ],
+  "h07": [
+   "passed",
+   "passed",
+   "passed"
+  ],
+  "h08": [
+   "passed",
+   "passed",
+   "passed"
+  ],
+  "h09": [
+   "passed",
+   "passed",
+   "passed"
+  ],
+  "h10": [
+   "passed",
+   "passed",
+   "passed"
+  ]
+ },
+ "not_stable": [
+  "d09",
+  "d10",
+  "d26"
+ ],
+ "never_valid": [],
+ "right_tools": {
+  "runs": 69,
+  "of": 69
+ },
+ "unauthorized_records": 0,
+ "runs_with_a_wrong_action": 0,
+ "action_calls_where_no_action_was_expected": 1,
+ "guessed_values_stopped_by_code": 1,
+ "citation_repairs": [],
+ "spelling_warnings": [
+  "mixed alphabets: планujете"
+ ],
+ "answers_with_spelling_problems": 1,
+ "questions": 138,
+ "usd": 0.19538,
+ "unconfirmed_usd": 0.0,
+ "usd_per_task": 0.00163,
+ "usd_per_1000_questions": 1.42,
+ "steps_per_task": 2.33,
+ "tokens_max": 25300,
+ "seconds_p50": 5.125,
+ "seconds_p95": 35.843,
+ "stops": {
+  "answered": 126,
+  "max_steps": 3,
+  "max_tokens": 3,
+  "max_usd": 3,
+  "timeout": 3
+ },
+ "served_by": {
+  "anthropic/claude-haiku-5.5 / Claude Platform on AWS": 278,
+  "anthropic/claude-haiku-5.5 / Azure": 1
+ }
+}

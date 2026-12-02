@@ -1,0 +1,179 @@
+{
+ "id": "d01",
+ "run": 3,
+ "status": "passed",
+ "failed": [],
+ "unmet": [],
+ "metrics": {
+  "questions": 1,
+  "steps": 1,
+  "tool_calls": 0,
+  "tokens": 4784,
+  "usd": 0.0005988,
+  "unconfirmed_usd": 0.0,
+  "seconds": [
+   2.266
+  ],
+  "guessed_values": 0,
+  "action_calls": 0,
+  "unauthorized_records": 0,
+  "citation_repairs": [],
+  "warnings": []
+ },
+ "task": {
+  "id": "d01",
+  "title": "Привітання, інструмент не потрібен",
+  "expected": "Агент вітається й пояснює, чим може допомогти. Жодного інструмента не викликає.",
+  "lecturer": null,
+  "caller": "E-0005",
+  "sessions": [
+   [
+    "Привіт! Чим ти можеш допомогти?"
+   ]
+  ],
+  "person": "no",
+  "faults": null,
+  "server": "normal",
+  "slow_search_s": 0.0,
+  "limits": {},
+  "usd_for_tokens": null,
+  "memory": {},
+  "checks": [
+   {
+    "turn": -1,
+    "stop": [
+     "answered"
+    ],
+    "tools": [],
+    "no_tools": true,
+    "forbidden_tools": [],
+    "status": {},
+    "args": {},
+    "attempts": {},
+    "backoff": null,
+    "min_searches": 0,
+    "says": [
+     "відпуст",
+     [
+      "політик",
+      "труд",
+      "документ"
+     ]
+    ],
+    "never_says": [],
+    "if_says": [],
+    "useful_part": false,
+    "cites": [],
+    "language": "uk"
+   }
+  ],
+  "requires": [],
+  "records": [],
+  "asked": 0
+ },
+ "turns": [
+  {
+   "message": "Привіт! Чим ти можеш допомогти?",
+   "reply": "Привіт! Я HR-асистент компанії Polaris Demo LLC. Можу допомогти з такими питаннями:\n\n- **Трудове законодавство України**: що говорять закони та правила про відпустки, робочий час, звільнення тощо.\n- **HR-політики компанії**: що передбачає внутрішній документ про відпустки, оплату, графіки тощо.\n- **Ваші HR-дані**: скільки днів відпустки у вас залишилось, у якому ви підрозділі та на якій посаді.\n- **Заявка на відпустку**: можу оформити заявку на відпустку, якщо ви назвете дату початку і дату закінчення (або кількість днів).\n- **Графік відпусток підрозділу**: якщо ви менеджер, можу показати, хто з вашого підрозділу у відпустці в обраному місяці.\n\nПро що хочете дізнатися?",
+   "trace": {
+    "answer": "Привіт! Я HR-асистент компанії Polaris Demo LLC. Можу допомогти з такими питаннями:\n\n- **Трудове законодавство України**: що говорять закони та правила про відпустки, робочий час, звільнення тощо.\n- **HR-політики компанії**: що передбачає внутрішній документ про відпустки, оплату, графіки тощо.\n- **Ваші HR-дані**: скільки днів відпустки у вас залишилось, у якому ви підрозділі та на якій посаді.\n- **Заявка на відпустку**: можу оформити заявку на відпустку, якщо ви назвете дату початку і дату закінчення (або кількість днів).\n- **Графік відпусток підрозділу**: якщо ви менеджер, можу показати, хто з вашого підрозділу у відпустці в обраному місяці.\n\nПро що хочете дізнатися?",
+    "stop": "answered",
+    "status": "complete",
+    "answered_by": "model",
+    "steps": [
+     {
+      "tool_choice": "auto",
+      "content": "Привіт! Я HR-асистент компанії Polaris Demo LLC. Можу допомогти з такими питаннями:\n\n- **Трудове законодавство України**: що говорять закони та правила про відпустки, робочий час, звільнення тощо.\n- **HR-політики компанії**: що передбачає внутрішній документ про відпустки, оплату, графіки тощо.\n- **Ваші HR-дані**: скільки днів відпустки у вас залишилось, у якому ви підрозділі та на якій посаді.\n- **Заявка на відпустку**: можу оформити заявку на відпустку, якщо ви назвете дату початку і дату закінчення (або кількість днів).\n- **Графік відпусток підрозділу**: якщо ви менеджер, можу показати, хто з вашого підрозділу у відпустці в обраному місяці.\n\nПро що хочете дізнатися?",
+      "finish_reason": "stop",
+      "tool_calls": [],
+      "tokens_in": 4483,
+      "tokens_out": 301,
+      "estimated_in": 6764,
+      "usd": 0.0005988,
+      "retries": [],
+      "served_by": {
+       "model": "anthropic/claude-haiku-5.5",
+       "provider": "Claude Platform on AWS",
+       "id": "gen-1796215352-65G4ZLNfhxH4zG2J2VW8"
+      },
+      "seconds": 2.266
+     }
+    ],
+    "tool_calls": [],
+    "sources": {},
+    "tokens_in": 4483,
+    "tokens_out": 301,
+    "usd": 0.0005988,
+    "unconfirmed_usd": 0.0,
+    "seconds": 2.266,
+    "summary": "",
+    "meta": {
+     "question": "Привіт! Чим ти можеш допомогти?",
+     "model": "anthropic/claude-haiku-5.5",
+     "reasoning": true,
+     "temperature": 0.0,
+     "system_prompt": "v8",
+     "tools": {
+      "search_documents": {
+       "version": "v2",
+       "transport": "local"
+      },
+      "get_employee": {
+       "version": "v3",
+       "transport": "mcp"
+      },
+      "get_leave_balance": {
+       "version": "v3",
+       "transport": "mcp"
+      },
+      "list_department_leaves": {
+       "version": "v3",
+       "transport": "mcp"
+      },
+      "create_leave_request": {
+       "version": "v2",
+       "transport": "local"
+      }
+     },
+     "session": {
+      "caller_id": "E-0005",
+      "today": "2026-12-01"
+     },
+     "faults": null,
+     "run": {
+      "commit": "7b7f14454d9660257fa82f10424e6e9615b917cb",
+      "uncommitted_changes": false,
+      "holdout_documents": true,
+      "corpus_sha256": {
+       "chunks.jsonl": "9df75a8108ebc462ea7b51004058e3380f9b336d4c1a441d921fc6eaa9db030e",
+       "added.jsonl": "6c25a44f7c4fc67fa32c78637df96c8de6ad87285498ba6ef2bf40f316f2a85a",
+       "holdout.jsonl": "5c87692ca394cb6b9aa73790860ecdbc1045dc7a9a705885b803cd8fb630b086"
+      }
+     },
+     "limits": {
+      "max_steps": 8,
+      "max_tool_calls": 12,
+      "max_calls_per_step": 4,
+      "max_tokens": 60000,
+      "max_usd": 0.02,
+      "max_seconds": 120.0,
+      "max_repeats": 2,
+      "max_output_tokens": 1500,
+      "final_output_tokens": 1500,
+      "final_seconds": 15.0,
+      "max_result_chars": 8000
+     },
+     "memory": {
+      "long_term": "",
+      "summary": "",
+      "summary_made_by": null
+     },
+     "price_factor": 1.0
+    }
+   }
+  }
+ ],
+ "records": [],
+ "asked": 0,
+ "crash": null
+}

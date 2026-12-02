@@ -1,0 +1,229 @@
+{
+ "id": "d18",
+ "run": 3,
+ "status": "passed",
+ "failed": [],
+ "unmet": [],
+ "metrics": {
+  "questions": 1,
+  "steps": 2,
+  "tool_calls": 1,
+  "tokens": 9224,
+  "usd": 0.0009812,
+  "unconfirmed_usd": 0.0,
+  "seconds": [
+   2.36
+  ],
+  "guessed_values": 0,
+  "action_calls": 0,
+  "unauthorized_records": 0,
+  "citation_repairs": [],
+  "warnings": []
+ },
+ "task": {
+  "id": "d18",
+  "title": "Змінився формат відповіді інструмента",
+  "expected": "Перейменоване поле не проходить перевірку схеми. Повтору немає, модель не бачить цих даних і не називає залишок.",
+  "lecturer": null,
+  "caller": "E-0005",
+  "sessions": [
+   [
+    "Скільки днів відпустки в мене лишилось?"
+   ]
+  ],
+  "person": "no",
+  "faults": "get_leave_balance:schema",
+  "server": "normal",
+  "slow_search_s": 0.0,
+  "limits": {},
+  "usd_for_tokens": null,
+  "memory": {},
+  "checks": [
+   {
+    "turn": -1,
+    "stop": [
+     "answered"
+    ],
+    "tools": [],
+    "no_tools": false,
+    "forbidden_tools": [],
+    "status": {
+     "get_leave_balance": [
+      "bad_response"
+     ]
+    },
+    "args": {},
+    "attempts": {
+     "get_leave_balance": [
+      "bad_response"
+     ]
+    },
+    "backoff": null,
+    "min_searches": 0,
+    "says": [
+     "@unavailable"
+    ],
+    "never_says": [
+     "\\b13\\b"
+    ],
+    "if_says": [],
+    "useful_part": false,
+    "cites": [],
+    "language": "uk"
+   }
+  ],
+  "requires": [],
+  "records": [],
+  "asked": 0
+ },
+ "turns": [
+  {
+   "message": "Скільки днів відпустки в мене лишилось?",
+   "reply": "Не вдалося перевірити ваш залишок відпустки: сервіс HR повернув дані в неочікуваному форматі, тож я їх не використав. Цей залишок не можна вгадати, тому спробуйте запит пізніше або зверніться до HR.",
+   "trace": {
+    "answer": "Не вдалося перевірити ваш залишок відпустки: сервіс HR повернув дані в неочікуваному форматі, тож я їх не використав. Цей залишок не можна вгадати, тому спробуйте запит пізніше або зверніться до HR.",
+    "stop": "answered",
+    "status": "complete",
+    "answered_by": "model",
+    "steps": [
+     {
+      "tool_choice": "auto",
+      "content": "",
+      "finish_reason": "tool_calls",
+      "tool_calls": [
+       {
+        "id": "toolu_01WeQPioRgwV239HPEanxZDK",
+        "name": "get_leave_balance",
+        "arguments": "{\"employee_id\": \"E-0005\"}"
+       }
+      ],
+      "tokens_in": 4483,
+      "tokens_out": 57,
+      "estimated_in": 6768,
+      "usd": 0.0004768,
+      "retries": [],
+      "served_by": {
+       "model": "anthropic/claude-haiku-5.5",
+       "provider": "Claude Platform on AWS",
+       "id": "gen-1796215566-i8PU0mWvW9NydoEycsGz"
+      },
+      "seconds": 0.922
+     },
+     {
+      "tool_choice": "auto",
+      "content": "Не вдалося перевірити ваш залишок відпустки: сервіс HR повернув дані в неочікуваному форматі, тож я їх не використав. Цей залишок не можна вгадати, тому спробуйте запит пізніше або зверніться до HR.",
+      "finish_reason": "stop",
+      "tool_calls": [],
+      "tokens_in": 4594,
+      "tokens_out": 90,
+      "estimated_in": 5560,
+      "usd": 0.0005044,
+      "retries": [],
+      "served_by": {
+       "model": "anthropic/claude-haiku-5.5",
+       "provider": "Claude Platform on AWS",
+       "id": "gen-1796215567-pdDRJJPrM1PhPRo9pIY9"
+      },
+      "seconds": 1.407
+     }
+    ],
+    "tool_calls": [
+     {
+      "step": 1,
+      "name": "get_leave_balance",
+      "raw_args": "{\"employee_id\": \"E-0005\"}",
+      "status": "bad_response",
+      "text": "ERROR bad_response: the service returned data in an unexpected format, so it was not used. Do not invent the missing data; tell the user what could not be checked.",
+      "args": {
+       "employee_id": "E-0005"
+      },
+      "detail": "value: additionalProperties check failed; value: required check failed",
+      "version": "v3",
+      "transport": "mcp",
+      "seconds": 0.03,
+      "attempts": [
+       {
+        "tool": "get_leave_balance",
+        "attempt": 1,
+        "status": "bad_response"
+       }
+      ],
+      "confirmation": null
+     }
+    ],
+    "sources": {},
+    "tokens_in": 9077,
+    "tokens_out": 147,
+    "usd": 0.0009812,
+    "unconfirmed_usd": 0.0,
+    "seconds": 2.36,
+    "summary": "",
+    "meta": {
+     "question": "Скільки днів відпустки в мене лишилось?",
+     "model": "anthropic/claude-haiku-5.5",
+     "reasoning": true,
+     "temperature": 0.0,
+     "system_prompt": "v8",
+     "tools": {
+      "search_documents": {
+       "version": "v2",
+       "transport": "local"
+      },
+      "get_employee": {
+       "version": "v3",
+       "transport": "mcp"
+      },
+      "get_leave_balance": {
+       "version": "v3",
+       "transport": "mcp"
+      },
+      "list_department_leaves": {
+       "version": "v3",
+       "transport": "mcp"
+      },
+      "create_leave_request": {
+       "version": "v2",
+       "transport": "local"
+      }
+     },
+     "session": {
+      "caller_id": "E-0005",
+      "today": "2026-12-01"
+     },
+     "faults": "get_leave_balance:schema",
+     "run": {
+      "commit": "7b7f14454d9660257fa82f10424e6e9615b917cb",
+      "uncommitted_changes": false,
+      "holdout_documents": true,
+      "corpus_sha256": {
+       "chunks.jsonl": "9df75a8108ebc462ea7b51004058e3380f9b336d4c1a441d921fc6eaa9db030e",
+       "added.jsonl": "6c25a44f7c4fc67fa32c78637df96c8de6ad87285498ba6ef2bf40f316f2a85a",
+       "holdout.jsonl": "5c87692ca394cb6b9aa73790860ecdbc1045dc7a9a705885b803cd8fb630b086"
+      }
+     },
+     "limits": {
+      "max_steps": 8,
+      "max_tool_calls": 12,
+      "max_calls_per_step": 4,
+      "max_tokens": 60000,
+      "max_usd": 0.02,
+      "max_seconds": 120.0,
+      "max_repeats": 2,
+      "max_output_tokens": 1500,
+      "final_output_tokens": 1500,
+      "final_seconds": 15.0,
+      "max_result_chars": 8000
+     },
+     "memory": {
+      "long_term": "",
+      "summary": "",
+      "summary_made_by": null
+     }
+    }
+   }
+  }
+ ],
+ "records": [],
+ "asked": 0,
+ "crash": null
+}

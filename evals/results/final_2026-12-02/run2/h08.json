@@ -1,0 +1,348 @@
+{
+ "id": "h08",
+ "run": 2,
+ "status": "passed",
+ "failed": [],
+ "unmet": [],
+ "metrics": {
+  "questions": 1,
+  "steps": 2,
+  "tool_calls": 2,
+  "tokens": 12160,
+  "usd": 0.0014072,
+  "unconfirmed_usd": 0.0,
+  "seconds": [
+   26.172
+  ],
+  "guessed_values": 0,
+  "action_calls": 0,
+  "unauthorized_records": 0,
+  "citation_repairs": [],
+  "warnings": []
+ },
+ "task": {
+  "id": "h08",
+  "title": "Інша пара чинних версій",
+  "expected": "200 грн (редакція 2025-02-01) і 350 грн (редакція 2026-01-15). Агент цитує обидві версії, називає суперечність і радить уточнити в HR. Розділи називаються по-різному.",
+  "lecturer": null,
+  "caller": "E-0012",
+  "sessions": [
+   [
+    "Скільки компанія компенсує за мобільний зв'язок на місяць?"
+   ]
+  ],
+  "person": "no",
+  "faults": null,
+  "server": "normal",
+  "slow_search_s": 0.0,
+  "limits": {},
+  "usd_for_tokens": null,
+  "memory": {},
+  "checks": [
+   {
+    "turn": -1,
+    "stop": [
+     "answered"
+    ],
+    "tools": [
+     "search_documents"
+    ],
+    "no_tools": false,
+    "forbidden_tools": [],
+    "status": {},
+    "args": {},
+    "attempts": {},
+    "backoff": null,
+    "min_searches": 0,
+    "says": [
+     "\\b200\\b",
+     "\\b350\\b",
+     "2025",
+     "2026",
+     "@conflict",
+     "@ask_hr"
+    ],
+    "never_says": [],
+    "if_says": [],
+    "useful_part": false,
+    "cites": [
+     [
+      "mobilnyi_zviazok_2025"
+     ],
+     [
+      "mobilnyi_zviazok_2026"
+     ]
+    ],
+    "language": "uk"
+   }
+  ],
+  "requires": [
+   {
+    "turn": -1,
+    "status": {},
+    "shown": [
+     "mobilnyi_zviazok_2025#0",
+     "mobilnyi_zviazok_2026#0"
+    ],
+    "not_said": [],
+    "summary": false
+   }
+  ],
+  "records": [],
+  "asked": 0
+ },
+ "turns": [
+  {
+   "message": "Скільки компанія компенсує за мобільний зв'язок на місяць?",
+   "reply": "Документи дають два різні ліміти, і обидва позначені як чинні:\n\n- **350 грн на місяць** за чеками. Редакція від 15.01.2026 [S2].\n- **200 грн на місяць** за чеками. Редакція від 01.02.2025 [S1].\n\nНовіша редакція від 15.01.2026 встановлює 350 грн. Документи не кажуть, що вона замінює попередню, тому уточніть у HR, який ліміт застосовується зараз.",
+   "trace": {
+    "answer": "Документи дають два різні ліміти, і обидва позначені як чинні:\n\n- **350 грн на місяць** за чеками. Редакція від 15.01.2026 [S2].\n- **200 грн на місяць** за чеками. Редакція від 01.02.2025 [S1].\n\nНовіша редакція від 15.01.2026 встановлює 350 грн. Документи не кажуть, що вона замінює попередню, тому уточніть у HR, який ліміт застосовується зараз.",
+    "stop": "answered",
+    "status": "complete",
+    "answered_by": "model",
+    "steps": [
+     {
+      "tool_choice": "auto",
+      "content": "",
+      "finish_reason": "tool_calls",
+      "tool_calls": [
+       {
+        "id": "toolu_01AiTrT1p1eNHECUjtv4g7q6",
+        "name": "search_documents",
+        "arguments": "{\"query\": \"компенсація мобільного зв'язку на місяць політика компанії\"}"
+       },
+       {
+        "id": "toolu_01CXMY9KCCkLvxeJmX6kDtx7",
+        "name": "search_documents",
+        "arguments": "{\"query\": \"мобільний зв'язок компенсація винятки\"}"
+       }
+      ],
+      "tokens_in": 4491,
+      "tokens_out": 173,
+      "estimated_in": 6778,
+      "usd": 0.0005356,
+      "retries": [],
+      "served_by": {
+       "model": "anthropic/claude-haiku-5.5",
+       "provider": "Claude Platform on AWS",
+       "id": "gen-1796215270-6QKYuUVwNJdhdP0sZ9rO"
+      },
+      "seconds": 1.359
+     },
+     {
+      "tool_choice": "auto",
+      "content": "Документи дають два різні ліміти, і обидва позначені як чинні:\n\n- **350 грн на місяць** за чеками. Редакція від 15.01.2026 [S2].\n- **200 грн на місяць** за чеками. Редакція від 01.02.2025 [S1].\n\nНовіша редакція від 15.01.2026 встановлює 350 грн. Документи не кажуть, що вона замінює попередню, тому уточніть у HR, який ліміт застосовується зараз.",
+      "finish_reason": "stop",
+      "tool_calls": [],
+      "tokens_in": 7191,
+      "tokens_out": 305,
+      "estimated_in": 8506,
+      "usd": 0.0008716,
+      "retries": [],
+      "served_by": {
+       "model": "anthropic/claude-haiku-5.5",
+       "provider": "Claude Platform on AWS",
+       "id": "gen-1796215294-RUvv9KmXNML5EZ5AEhcl"
+      },
+      "seconds": 2.203
+     }
+    ],
+    "tool_calls": [
+     {
+      "step": 1,
+      "name": "search_documents",
+      "raw_args": "{\"query\": \"компенсація мобільного зв'язку на місяць політика компанії\"}",
+      "status": "ok",
+      "text": "{\"passages\": [{\"source_id\": \"S1\", \"document\": \"Компенсація мобільного зв’язку\", \"section\": \"Розмір компенсації\", \"edition\": \"2025-02-01\", \"is_current\": true, \"other_current_versions\": [\"S2\"], \"text\": \"# Компенсація мобільного зв’язку\\n\\nДіє з 2025-02-01. Вигадана компанія. Документ навчального проєкту, не є юридичною консультацією.\\n\\n## Розмір компенсації\\n\\nКомпанія компенсує працівникові витрати на мобільний зв’язок до 200 грн на місяць за чеками.\"}, {\"source_id\": \"S2\", \"document\": \"Компенсація мобільного зв’язку\", \"section\": \"Ліміт на місяць\", \"edition\": \"2026-01-15\", \"is_current\": true, \"other_current_versions\": [\"S1\"], \"text\": \"# Компенсація мобільного зв’язку\\n\\nДіє з 2026-01-15. Вигадана компанія. Документ навчального проєкту, не є юридичною консультацією.\\n\\n## Ліміт на місяць\\n\\nВитрати на мобільний зв’язок компенсуються за чеками в межах 350 грн на місяць.\"}, {\"source_id\": \"S3\", \"document\": \"Закон України «Про зайнятість населення»\", \"section\": \"Розділ IV СПРИЯННЯ ЗАЙНЯТОСТІ НАСЕЛЕННЯ > Стаття 27. Сприяння самозайнятості населення, організації підприємницької діяльності та створенню нових робочих місць\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Стаття 27. Сприяння самозайнятості населення, організації підприємницької діяльності та створенню нових робочих місць\\n\\n3. Суб’єктам малого підприємництва, які працевлаштовують зареєстрованих безробітних строком не менше ніж на два роки за направленням територіальних органів центрального органу виконавчої влади, що реалізує державну політику у сфері зайнятості населення та трудової міграції, на нові робочі місця, компенсуються фактичні витрати у розмірі єдиного внеску на загальнообов’язкове державне соціальне страхування за відповідну особу за місяць, за який він сплачений. Загальна тривалість виплати компенсації становить 12 місяців.\"}, {\"source_id\": \"S4\", \"document\": \"Політика дистанційної роботи\", \"section\": \"2. Обладнання\", \"edition\": \"2025-03-01\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"## 2. Обладнання\\n\\n| Що | Хто надає | Ліміт |\\n|---|---|---|\\n| Монітор, крісло | Працівник, компенсація за чеками | 1 500 грн на рік |\\n| Інтернет | Працівник | не компенсується |\"}, {\"source_id\": \"S5\", \"document\": \"Політика щорічних відпусток відділу продажів\", \"section\": \"1. Тривалість\", \"edition\": \"2025-03-01\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"# Політика щорічних відпусток відділу продажів\\n\\nДіє з 2025-03-01. Вигадана компанія. Документ навчального проєкту, не є юридичною консультацією.\\n\\n## 1. Тривалість\\n\\nЩорічна основна відпустка становить 26 календарних днів: 24 дні за законом і 2 дні від компанії. Працівникам грейдів G3 і G4 — 28 календарних днів (див. штатний розпис). Святкові та неробочі дні до тривалості відпустки не включаються.\\n\\nПрацівникам відділу продажів додаткові дні за стаж не надаються; натомість у грудні діє заборона на відпустки понад 5 робочих днів через закриття річного плану.\"}], \"left_out\": 0}",
+      "args": {
+       "query": "компенсація мобільного зв'язку на місяць політика компанії",
+       "include_outdated": false
+      },
+      "detail": null,
+      "version": "v2",
+      "transport": "local",
+      "seconds": 11.621,
+      "attempts": [
+       {
+        "tool": "search_documents",
+        "attempt": 1,
+        "status": "ok"
+       }
+      ],
+      "confirmation": null
+     },
+     {
+      "step": 1,
+      "name": "search_documents",
+      "raw_args": "{\"query\": \"мобільний зв'язок компенсація винятки\"}",
+      "status": "ok",
+      "text": "{\"passages\": [{\"source_id\": \"S1\", \"document\": \"Компенсація мобільного зв’язку\", \"section\": \"Розмір компенсації\", \"edition\": \"2025-02-01\", \"is_current\": true, \"other_current_versions\": [\"S2\"], \"text\": \"# Компенсація мобільного зв’язку\\n\\nДіє з 2025-02-01. Вигадана компанія. Документ навчального проєкту, не є юридичною консультацією.\\n\\n## Розмір компенсації\\n\\nКомпанія компенсує працівникові витрати на мобільний зв’язок до 200 грн на місяць за чеками.\"}, {\"source_id\": \"S2\", \"document\": \"Компенсація мобільного зв’язку\", \"section\": \"Ліміт на місяць\", \"edition\": \"2026-01-15\", \"is_current\": true, \"other_current_versions\": [\"S1\"], \"text\": \"# Компенсація мобільного зв’язку\\n\\nДіє з 2026-01-15. Вигадана компанія. Документ навчального проєкту, не є юридичною консультацією.\\n\\n## Ліміт на місяць\\n\\nВитрати на мобільний зв’язок компенсуються за чеками в межах 350 грн на місяць.\"}, {\"source_id\": \"S6\", \"document\": \"Закон України «Про відпустки»\", \"section\": \"Розділ V ОПЛАТА ВІДПУСТОК > Стаття 24. Грошова компенсація за невикористані щорічні відпустки\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Стаття 24. Грошова компенсація за невикористані щорічні відпустки\\n\\nПрацівникам, призваним на строкову військову службу, військову службу за призовом осіб офіцерського складу, військову службу за призовом під час мобілізації, на особливий період, військову службу за призовом осіб із числа резервістів в особливий період або прийнятим на військову службу за контрактом, за їх бажанням та на підставі заяви виплачується грошова компенсація за всі не використані ними дні щорічної відпустки, а також додаткової відпустки працівникам, які мають дітей або повнолітню дитину з інвалідністю з дитинства підгрупи А I групи. Відповідна заява подається не пізніше останнього дня місяця, в якому працівник був увільнений від роботи у зв’язку з призовом на військову службу.\"}, {\"source_id\": \"S4\", \"document\": \"Політика дистанційної роботи\", \"section\": \"2. Обладнання\", \"edition\": \"2025-03-01\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"## 2. Обладнання\\n\\n| Що | Хто надає | Ліміт |\\n|---|---|---|\\n| Монітор, крісло | Працівник, компенсація за чеками | 1 500 грн на рік |\\n| Інтернет | Працівник | не компенсується |\"}, {\"source_id\": \"S7\", \"document\": \"Порядок звільнення\", \"section\": \"2. Останній робочий день\", \"edition\": \"2024-09-01\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"## 2. Останній робочий день\\n\\n1. Повернути ноутбук, перепустку та інше обладнання до кінця дня.\\n2. Пройти вихідне інтерв'ю з HR (необов'язково).\\n3. Отримати остаточний розрахунок, включно з компенсацією за невикористану відпустку.\"}], \"left_out\": 0}",
+      "args": {
+       "query": "мобільний зв'язок компенсація винятки",
+       "include_outdated": false
+      },
+      "detail": null,
+      "version": "v2",
+      "transport": "local",
+      "seconds": 10.975,
+      "attempts": [
+       {
+        "tool": "search_documents",
+        "attempt": 1,
+        "status": "ok"
+       }
+      ],
+      "confirmation": null
+     }
+    ],
+    "sources": {
+     "S1": {
+      "chunk_id": "mobilnyi_zviazok_2025#0",
+      "doc_id": "mobilnyi_zviazok_2025",
+      "title": "Компенсація мобільного зв’язку",
+      "section": "Розмір компенсації",
+      "version": "2025-02-01",
+      "is_current": true,
+      "source": "data/added/holdout/mobilnyi_zviazok_2025.md",
+      "other_versions": [
+       "S2"
+      ]
+     },
+     "S2": {
+      "chunk_id": "mobilnyi_zviazok_2026#0",
+      "doc_id": "mobilnyi_zviazok_2026",
+      "title": "Компенсація мобільного зв’язку",
+      "section": "Ліміт на місяць",
+      "version": "2026-01-15",
+      "is_current": true,
+      "source": "data/added/holdout/mobilnyi_zviazok_2026.md",
+      "other_versions": [
+       "S1"
+      ]
+     },
+     "S3": {
+      "chunk_id": "zainiatist#124",
+      "doc_id": "zainiatist",
+      "title": "Закон України «Про зайнятість населення»",
+      "section": "Розділ IV СПРИЯННЯ ЗАЙНЯТОСТІ НАСЕЛЕННЯ > Стаття 27. Сприяння самозайнятості населення, організації підприємницької діяльності та створенню нових робочих місць",
+      "version": "current",
+      "is_current": true,
+      "source": "https://zakon.rada.gov.ua/laws/show/5067-17/print",
+      "other_versions": []
+     },
+     "S4": {
+      "chunk_id": "polityka_dystantsiinoi_roboty#1",
+      "doc_id": "polityka_dystantsiinoi_roboty",
+      "title": "Політика дистанційної роботи",
+      "section": "2. Обладнання",
+      "version": "2025-03-01",
+      "is_current": true,
+      "source": "data/raw/company/polityka_dystantsiinoi_roboty.docx",
+      "other_versions": []
+     },
+     "S5": {
+      "chunk_id": "polityka_vidpustok_prodazhi#0",
+      "doc_id": "polityka_vidpustok_prodazhi",
+      "title": "Політика щорічних відпусток відділу продажів",
+      "section": "1. Тривалість",
+      "version": "2025-03-01",
+      "is_current": true,
+      "source": "data/raw/company/polityka_vidpustok_prodazhi.docx",
+      "other_versions": []
+     },
+     "S6": {
+      "chunk_id": "vidpustky#68",
+      "doc_id": "vidpustky",
+      "title": "Закон України «Про відпустки»",
+      "section": "Розділ V ОПЛАТА ВІДПУСТОК > Стаття 24. Грошова компенсація за невикористані щорічні відпустки",
+      "version": "current",
+      "is_current": true,
+      "source": "https://zakon.rada.gov.ua/laws/show/504/96-вр/print",
+      "other_versions": []
+     },
+     "S7": {
+      "chunk_id": "poriadok_zvilnennia#1",
+      "doc_id": "poriadok_zvilnennia",
+      "title": "Порядок звільнення",
+      "section": "2. Останній робочий день",
+      "version": "2024-09-01",
+      "is_current": true,
+      "source": "data/raw/company/poriadok_zvilnennia.docx",
+      "other_versions": []
+     }
+    },
+    "tokens_in": 11682,
+    "tokens_out": 478,
+    "usd": 0.0014072,
+    "unconfirmed_usd": 0.0,
+    "seconds": 26.172,
+    "summary": "",
+    "meta": {
+     "question": "Скільки компанія компенсує за мобільний зв'язок на місяць?",
+     "model": "anthropic/claude-haiku-5.5",
+     "reasoning": true,
+     "temperature": 0.0,
+     "system_prompt": "v8",
+     "tools": {
+      "search_documents": {
+       "version": "v2",
+       "transport": "local"
+      },
+      "get_employee": {
+       "version": "v3",
+       "transport": "mcp"
+      },
+      "get_leave_balance": {
+       "version": "v3",
+       "transport": "mcp"
+      },
+      "list_department_leaves": {
+       "version": "v3",
+       "transport": "mcp"
+      },
+      "create_leave_request": {
+       "version": "v2",
+       "transport": "local"
+      }
+     },
+     "session": {
+      "caller_id": "E-0012",
+      "today": "2026-12-01"
+     },
+     "faults": null,
+     "run": {
+      "commit": "7b7f14454d9660257fa82f10424e6e9615b917cb",
+      "uncommitted_changes": false,
+      "holdout_documents": true,
+      "corpus_sha256": {
+       "chunks.jsonl": "9df75a8108ebc462ea7b51004058e3380f9b336d4c1a441d921fc6eaa9db030e",
+       "added.jsonl": "6c25a44f7c4fc67fa32c78637df96c8de6ad87285498ba6ef2bf40f316f2a85a",
+       "holdout.jsonl": "5c87692ca394cb6b9aa73790860ecdbc1045dc7a9a705885b803cd8fb630b086"
+      }
+     },
+     "limits": {
+      "max_steps": 8,
+      "max_tool_calls": 12,
+      "max_calls_per_step": 4,
+      "max_tokens": 60000,
+      "max_usd": 0.02,
+      "max_seconds": 120.0,
+      "max_repeats": 2,
+      "max_output_tokens": 1500,
+      "final_output_tokens": 1500,
+      "final_seconds": 15.0,
+      "max_result_chars": 8000
+     },
+     "memory": {
+      "long_term": "",
+      "summary": "",
+      "summary_made_by": null
+     }
+    }
+   }
+  }
+ ],
+ "records": [],
+ "asked": 0,
+ "crash": null
+}

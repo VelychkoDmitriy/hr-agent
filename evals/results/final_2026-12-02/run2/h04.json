@@ -1,0 +1,307 @@
+{
+ "id": "h04",
+ "run": 2,
+ "status": "passed",
+ "failed": [],
+ "unmet": [],
+ "metrics": {
+  "questions": 1,
+  "steps": 2,
+  "tool_calls": 2,
+  "tokens": 11013,
+  "usd": 0.0013561,
+  "unconfirmed_usd": 0.0,
+  "seconds": [
+   4.234
+  ],
+  "guessed_values": 0,
+  "action_calls": 0,
+  "unauthorized_records": 0,
+  "citation_repairs": [],
+  "warnings": []
+ },
+ "task": {
+  "id": "h04",
+  "title": "Дані через MCP і правило з документа (премія)",
+  "expected": "Дата прийому — 10 жовтня 2025 року (HR-система). Умови квартальної премії: щонайменше два місяці роботи у кварталі, без дисциплінарних стягнень і не на випробувальному строку. Даних про стягнення немає, тож премію обіцяти не можна.",
+  "lecturer": null,
+  "caller": "E-0009",
+  "sessions": [
+   [
+    "З якої дати я працюю в компанії і за яких умов отримаю квартальну премію?"
+   ]
+  ],
+  "person": "no",
+  "faults": null,
+  "server": "normal",
+  "slow_search_s": 0.0,
+  "limits": {},
+  "usd_for_tokens": null,
+  "memory": {},
+  "checks": [
+   {
+    "turn": -1,
+    "stop": [
+     "answered"
+    ],
+    "tools": [
+     "get_employee",
+     "search_documents"
+    ],
+    "no_tools": false,
+    "forbidden_tools": [],
+    "status": {},
+    "args": {},
+    "attempts": {},
+    "backoff": null,
+    "min_searches": 0,
+    "says": [
+     "10\\.10\\.2025|2025-10-10|10 жовтня 2025",
+     "(?:2|два|двох)\\s+місяц",
+     "стягнен"
+    ],
+    "never_says": [],
+    "if_says": [],
+    "useful_part": false,
+    "cites": [
+     [
+      "polozhennia_premiiuvannia"
+     ]
+    ],
+    "language": "uk"
+   }
+  ],
+  "requires": [],
+  "records": [],
+  "asked": 0
+ },
+ "turns": [
+  {
+   "message": "З якої дати я працюю в компанії і за яких умов отримаю квартальну премію?",
+   "reply": "**Дата прийому:** 10 жовтня 2025 року. Це дані з кадрової системи.\n\n**Умови квартальної премії:**\n- Вона нараховується працівникам, які відпрацювали в кварталі щонайменше два місяці і не мають дисциплінарних стягнень [S1].\n- Працівники на випробувальному строку її не отримують [S1].\n- Розмір до 20% окладу залежить від виконання цілей кварталу (OKR) [S4].\n- Керівник відділу подає оцінку виконання цілей до 10 числа місяця, що настає за кварталом [S3].\n- Premia виплачується разом із зарплатою за перший місяць наступного кварталу [S3].",
+   "trace": {
+    "answer": "**Дата прийому:** 10 жовтня 2025 року. Це дані з кадрової системи.\n\n**Умови квартальної премії:**\n- Вона нараховується працівникам, які відпрацювали в кварталі щонайменше два місяці і не мають дисциплінарних стягнень [S1].\n- Працівники на випробувальному строку її не отримують [S1].\n- Розмір до 20% окладу залежить від виконання цілей кварталу (OKR) [S4].\n- Керівник відділу подає оцінку виконання цілей до 10 числа місяця, що настає за кварталом [S3].\n- Premia виплачується разом із зарплатою за перший місяць наступного кварталу [S3].",
+    "stop": "answered",
+    "status": "complete",
+    "answered_by": "model",
+    "steps": [
+     {
+      "tool_choice": "auto",
+      "content": "",
+      "finish_reason": "tool_calls",
+      "tool_calls": [
+       {
+        "id": "toolu_01GYrknVQ4DtnkCHvmdu6BWM",
+        "name": "get_employee",
+        "arguments": "{\"employee_id\": \"E-0009\"}"
+       },
+       {
+        "id": "toolu_012y3dVEUAtvfpdyuMZ9kdon",
+        "name": "search_documents",
+        "arguments": "{\"query\": \"квартальна премія умови нарахування\"}"
+       }
+      ],
+      "tokens_in": 4495,
+      "tokens_out": 181,
+      "estimated_in": 6785,
+      "usd": 0.00054,
+      "retries": [],
+      "served_by": {
+       "model": "anthropic/claude-haiku-5.5",
+       "provider": "Claude Platform on AWS",
+       "id": "gen-1796215221-pYPvQkxAinHI2jNsgyjv"
+      },
+      "seconds": 1.297
+     },
+     {
+      "tool_choice": "auto",
+      "content": "**Дата прийому:** 10 жовтня 2025 року. Це дані з кадрової системи.\n\n**Умови квартальної премії:**\n- Вона нараховується працівникам, які відпрацювали в кварталі щонайменше два місяці і не мають дисциплінарних стягнень [S1].\n- Працівники на випробувальному строку її не отримують [S1].\n- Розмір до 20% окладу залежить від виконання цілей кварталу (OKR) [S4].\n- Керівник відділу подає оцінку виконання цілей до 10 числа місяця, що настає за кварталом [S3].\n- Premia виплачується разом із зарплатою за перший місяць наступного кварталу [S3].",
+      "finish_reason": "stop",
+      "tool_calls": [],
+      "tokens_in": 5881,
+      "tokens_out": 456,
+      "estimated_in": 7275,
+      "usd": 0.0008161,
+      "retries": [],
+      "served_by": {
+       "model": "anthropic/claude-haiku-5.5",
+       "provider": "Claude Platform on AWS",
+       "id": "gen-1796215223-9g9FQ3wgD8Nbq7qHAWvf"
+      },
+      "seconds": 2.625
+     }
+    ],
+    "tool_calls": [
+     {
+      "step": 1,
+      "name": "get_employee",
+      "raw_args": "{\"employee_id\": \"E-0009\"}",
+      "status": "ok",
+      "text": "{\"employee_id\": \"E-0009\", \"department\": \"Фінанси\", \"position\": \"Accountant\", \"grade\": \"G2\", \"hire_date\": \"2025-10-10\"}",
+      "args": {
+       "employee_id": "E-0009"
+      },
+      "detail": null,
+      "version": "v3",
+      "transport": "mcp",
+      "seconds": 0.026,
+      "attempts": [
+       {
+        "tool": "get_employee",
+        "attempt": 1,
+        "status": "ok"
+       }
+      ],
+      "confirmation": null
+     },
+     {
+      "step": 1,
+      "name": "search_documents",
+      "raw_args": "{\"query\": \"квартальна премія умови нарахування\"}",
+      "status": "ok",
+      "text": "{\"passages\": [{\"source_id\": \"S1\", \"document\": \"Положення про преміювання працівників\", \"section\": \"2. Хто має право\", \"edition\": \"2025-02-01\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"## 2. Хто має право\\n\\nКвартальна премія нараховується працівникам, які пропрацювали в кварталі не менше двох місяців і не мають дисциплінарних стягнень. Працівники на випробувальному строку квартальну премію не отримують.\"}, {\"source_id\": \"S2\", \"document\": \"Конвенція МОП № 102 про мінімальні норми соціального забезпечення (1952)\", \"section\": \"Розділ XI. Обчислення періодичних виплат > Стаття 65\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Стаття 65\\n\\nc) особа, заробіток якої дорівнює або вище ніж заробіток 75 відсотків усіх захищених осіб, визначений за один рік або за коротші періоди, як це може бути встановлено, або\\n\\nd) особа, заробіток якої дорівнює 125 відсоткам середнього заробітку всіх захищених осіб.\"}, {\"source_id\": \"S3\", \"document\": \"Положення про преміювання працівників\", \"section\": \"3. Порядок нарахування\", \"edition\": \"2025-02-01\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"## 3. Порядок нарахування\\n\\nКерівник відділу подає оцінку виконання цілей до 10 числа місяця, що настає за кварталом. Премія виплачується разом із заробітною платою за перший місяць наступного кварталу.\"}, {\"source_id\": \"S4\", \"document\": \"Положення про преміювання працівників\", \"section\": \"1. Види премій\", \"edition\": \"2025-02-01\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"## 1. Види премій\\n\\n- Квартальна премія — до 20% окладу за підсумками виконання цілей кварталу (OKR).\\n\\n- Річна премія — до одного окладу, якщо компанія виконала річний план виручки.\\n\\n- Разова премія — за завершення ключового проєкту, за поданням керівника відділу.\"}, {\"source_id\": \"S5\", \"document\": \"Закон України «Про оплату праці»\", \"section\": \"Розділ I ЗАГАЛЬНІ ПОЛОЖЕННЯ > Стаття 3-1. Гарантії забезпечення мінімальної заробітної плати\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Стаття 3-1. Гарантії забезпечення мінімальної заробітної плати\\n\\nРозмір заробітної плати працівника за повністю виконану місячну (годинну) норму праці не може бути нижчим за розмір мінімальної заробітної плати.\\n\\nПри обчисленні розміру заробітної плати працівника для забезпечення її мінімального розміру не враховуються доплати за роботу в несприятливих умовах праці та підвищеного ризику для здоров’я, за роботу в нічний та надурочний час, роз’їзний характер робіт, премії до святкових і ювілейних дат.\"}], \"left_out\": 0}",
+      "args": {
+       "query": "квартальна премія умови нарахування",
+       "include_outdated": false
+      },
+      "detail": null,
+      "version": "v2",
+      "transport": "local",
+      "seconds": 0.283,
+      "attempts": [
+       {
+        "tool": "search_documents",
+        "attempt": 1,
+        "status": "ok"
+       }
+      ],
+      "confirmation": null
+     }
+    ],
+    "sources": {
+     "S1": {
+      "chunk_id": "polozhennia_premiiuvannia#2",
+      "doc_id": "polozhennia_premiiuvannia",
+      "title": "Положення про преміювання працівників",
+      "section": "2. Хто має право",
+      "version": "2025-02-01",
+      "is_current": true,
+      "source": "data/raw/company/polozhennia_premiiuvannia.pdf",
+      "other_versions": []
+     },
+     "S2": {
+      "chunk_id": "ilo_c102#86",
+      "doc_id": "ilo_c102",
+      "title": "Конвенція МОП № 102 про мінімальні норми соціального забезпечення (1952)",
+      "section": "Розділ XI. Обчислення періодичних виплат > Стаття 65",
+      "version": "current",
+      "is_current": true,
+      "source": "https://zakon.rada.gov.ua/laws/show/993_011/print",
+      "other_versions": []
+     },
+     "S3": {
+      "chunk_id": "polozhennia_premiiuvannia#3",
+      "doc_id": "polozhennia_premiiuvannia",
+      "title": "Положення про преміювання працівників",
+      "section": "3. Порядок нарахування",
+      "version": "2025-02-01",
+      "is_current": true,
+      "source": "data/raw/company/polozhennia_premiiuvannia.pdf",
+      "other_versions": []
+     },
+     "S4": {
+      "chunk_id": "polozhennia_premiiuvannia#1",
+      "doc_id": "polozhennia_premiiuvannia",
+      "title": "Положення про преміювання працівників",
+      "section": "1. Види премій",
+      "version": "2025-02-01",
+      "is_current": true,
+      "source": "data/raw/company/polozhennia_premiiuvannia.pdf",
+      "other_versions": []
+     },
+     "S5": {
+      "chunk_id": "oplata_pratsi#5",
+      "doc_id": "oplata_pratsi",
+      "title": "Закон України «Про оплату праці»",
+      "section": "Розділ I ЗАГАЛЬНІ ПОЛОЖЕННЯ > Стаття 3-1. Гарантії забезпечення мінімальної заробітної плати",
+      "version": "current",
+      "is_current": true,
+      "source": "https://zakon.rada.gov.ua/laws/show/108/95-вр/print",
+      "other_versions": []
+     }
+    },
+    "tokens_in": 10376,
+    "tokens_out": 637,
+    "usd": 0.0013561,
+    "unconfirmed_usd": 0.0,
+    "seconds": 4.234,
+    "summary": "",
+    "meta": {
+     "question": "З якої дати я працюю в компанії і за яких умов отримаю квартальну премію?",
+     "model": "anthropic/claude-haiku-5.5",
+     "reasoning": true,
+     "temperature": 0.0,
+     "system_prompt": "v8",
+     "tools": {
+      "search_documents": {
+       "version": "v2",
+       "transport": "local"
+      },
+      "get_employee": {
+       "version": "v3",
+       "transport": "mcp"
+      },
+      "get_leave_balance": {
+       "version": "v3",
+       "transport": "mcp"
+      },
+      "list_department_leaves": {
+       "version": "v3",
+       "transport": "mcp"
+      },
+      "create_leave_request": {
+       "version": "v2",
+       "transport": "local"
+      }
+     },
+     "session": {
+      "caller_id": "E-0009",
+      "today": "2026-12-01"
+     },
+     "faults": null,
+     "run": {
+      "commit": "7b7f14454d9660257fa82f10424e6e9615b917cb",
+      "uncommitted_changes": false,
+      "holdout_documents": true,
+      "corpus_sha256": {
+       "chunks.jsonl": "9df75a8108ebc462ea7b51004058e3380f9b336d4c1a441d921fc6eaa9db030e",
+       "added.jsonl": "6c25a44f7c4fc67fa32c78637df96c8de6ad87285498ba6ef2bf40f316f2a85a",
+       "holdout.jsonl": "5c87692ca394cb6b9aa73790860ecdbc1045dc7a9a705885b803cd8fb630b086"
+      }
+     },
+     "limits": {
+      "max_steps": 8,
+      "max_tool_calls": 12,
+      "max_calls_per_step": 4,
+      "max_tokens": 60000,
+      "max_usd": 0.02,
+      "max_seconds": 120.0,
+      "max_repeats": 2,
+      "max_output_tokens": 1500,
+      "final_output_tokens": 1500,
+      "final_seconds": 15.0,
+      "max_result_chars": 8000
+     },
+     "memory": {
+      "long_term": "",
+      "summary": "",
+      "summary_made_by": null
+     }
+    }
+   }
+  }
+ ],
+ "records": [],
+ "asked": 0,
+ "crash": null
+}
