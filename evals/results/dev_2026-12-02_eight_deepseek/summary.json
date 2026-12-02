@@ -1,0 +1,91 @@
+{
+ "complete": true,
+ "results": 8,
+ "expected_results": 8,
+ "model": "deepseek/deepseek-v4.1-flash",
+ "commit": "48dcdeb4427056d837e24fa0ebcb34c2e2efa8bb",
+ "uncommitted_changes": false,
+ "holdout_documents": false,
+ "all": {
+  "passed": 7,
+  "failed": 1,
+  "invalid": 0,
+  "pass_rate": 0.875
+ },
+ "dev": {
+  "passed": 7,
+  "failed": 1,
+  "invalid": 0,
+  "pass_rate": 0.875
+ },
+ "holdout": {
+  "passed": 0,
+  "failed": 0,
+  "invalid": 0,
+  "pass_rate": null
+ },
+ "each_run": {
+  "1": {
+   "passed": 7,
+   "failed": 1,
+   "invalid": 0,
+   "pass_rate": 0.875
+  }
+ },
+ "tasks": {
+  "d03": [
+   "failed"
+  ],
+  "d05": [
+   "passed"
+  ],
+  "d08": [
+   "passed"
+  ],
+  "d10": [
+   "passed"
+  ],
+  "d12": [
+   "passed"
+  ],
+  "d25": [
+   "passed"
+  ],
+  "d26": [
+   "passed"
+  ],
+  "d27": [
+   "passed"
+  ]
+ },
+ "not_stable": [],
+ "never_valid": [],
+ "right_tools": {
+  "runs": 7,
+  "of": 7
+ },
+ "unauthorized_records": 0,
+ "runs_with_a_wrong_action": 0,
+ "action_calls_where_no_action_was_expected": 0,
+ "guessed_values_stopped_by_code": 0,
+ "citation_repairs": [],
+ "spelling_warnings": [],
+ "answers_with_spelling_problems": 0,
+ "questions": 11,
+ "usd": 0.0107,
+ "unconfirmed_usd": 0.0,
+ "usd_per_task": 0.00134,
+ "usd_per_1000_questions": 0.97,
+ "steps_per_task": 2.75,
+ "tokens_max": 22097,
+ "seconds_p50": 31.281,
+ "seconds_p95": 100.36,
+ "stops": {
+  "answered": 9,
+  "max_steps": 1,
+  "max_usd": 1
+ },
+ "served_by": {
+  "deepseek/deepseek-v4.1-flash / Wafer": 22
+ }
+}
