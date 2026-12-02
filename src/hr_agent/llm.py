@@ -74,12 +74,18 @@ class OpenRouterModel:
             raise SystemExit("OPENROUTER_API_KEY is not set: copy .env.example to .env and add the key")
         return OpenAI(api_key=key, base_url=BASE_URL, max_retries=0)        # retries are ours, so the trace has them
 
+    def _max_price(self) -> dict:
+        """OpenRouter sends a model to several providers with different prices. The budget forecast uses the price in
+        the config, so no provider above it may answer (USD per 1M tokens, as in the config)."""
+        price = self.settings.price
+        return {"provider": {"max_price": {"prompt": price.input, "completion": price.output}}}
+
     def chat(self, messages, tools, tool_choice, max_tokens, timeout_s) -> Reply:
         import openai
         deadline, attempts = self.clock() + timeout_s, []
         kwargs = dict(model=self.settings.model, messages=messages, temperature=self.settings.temperature,
                       max_tokens=max_tokens,
-                      extra_body={"usage": {"include": True}})
+                      extra_body={"usage": {"include": True}, **self._max_price()})
         if not self.settings.reasoning:
             # otherwise the model may spend the whole max_tokens on hidden reasoning (seen in block 2); Sonnet 5.5
             # refuses this option and needs reasoning: true with a larger max_tokens

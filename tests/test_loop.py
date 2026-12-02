@@ -38,9 +38,10 @@ class Model:
     """Plays replies in order. The last one repeats, like a model that never stops searching. When tools are off it
     answers with `final`. Input tokens are counted from the real messages."""
 
-    def __init__(self, *replies, final="partial answer", tokens_per_char=0.4, clock=None, seconds=0.0, usd_per_call=0.0):
+    def __init__(self, *replies, final="partial answer", tokens_per_char=0.4, clock=None, seconds=0.0, usd_per_call=0.0,
+                 price_factor=1.0):
         self.replies, self.final, self.tokens_per_char = list(replies), final, tokens_per_char
-        self.clock, self.seconds, self.usd_per_call = clock, seconds, usd_per_call
+        self.clock, self.seconds, self.usd_per_call, self.price_factor = clock, seconds, usd_per_call, price_factor
         self.calls = []
 
     def chat(self, messages, tools, tool_choice, max_tokens, timeout_s):
@@ -59,7 +60,7 @@ class Model:
         chars = len(json.dumps(messages, ensure_ascii=False)) + len(json.dumps(tools, ensure_ascii=False))
         tokens_in, tokens_out = int(chars * self.tokens_per_char), 50
         return Reply(reply.content, reply.tool_calls, tokens_in, tokens_out,
-                     self.usd_per_call or BASE.price.usd(tokens_in, tokens_out), reply.finish_reason,
+                     self.usd_per_call or BASE.price.usd(tokens_in, tokens_out) * self.price_factor, reply.finish_reason,
                      reasoning_details=reply.reasoning_details)
 
 
@@ -196,6 +197,17 @@ def test_budget_too_small_for_any_call_is_answered_by_code():
     r = make(model, max_tokens=100).run("question")
     assert (r.stop, r.status, r.answered_by, model.calls) == ("max_tokens", "partial", "code", [])
     assert "часткова" in r.answer
+
+
+@pytest.mark.parametrize("max_usd", [0.004, 0.006, 0.008, 0.012])
+def test_a_dearer_provider_does_not_break_the_dollar_budget(max_usd):
+    """OpenRouter may send the model to a provider that charges more than the config price (DeepSeek on Together:
+    3.3 times, d10 of 2026-12-02). After the first such call the forecast uses that price."""
+    model = endless()
+    model.price_factor = 3.3
+    r = make(model, run=lambda a, c: {"text": "x" * 5000}, max_usd=max_usd, max_tokens=10**9, max_steps=50,
+             max_tool_calls=50).run("check all documents")
+    assert r.stop == "max_usd" and r.usd <= max_usd and r.meta["price_factor"] == pytest.approx(3.3, rel=0.01)
 
 
 def test_unexpected_price_is_noticed_before_the_next_call():

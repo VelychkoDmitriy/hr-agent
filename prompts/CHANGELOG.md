@@ -76,3 +76,9 @@ Changes after the first run of the dev tasks. They are general rules, not answer
 - The year limit: the agent offered to create a request for next March, but the code accepts only the year of the known
   balance (review of stage 5, F11).
 - Ask for the whole period in one message: the code takes it from one phrase or a short answer (F3).
+
+## system v8 (2026-12-02)
+Changes after the second run of the dev tasks. They are general rules, not answers to its questions.
+- The saved information ends with a marker, and what follows is the user's message (d27: after the summary Haiku took
+  the question for saved text and did not answer it; code adds the same marker).
+- A format is described in words, without an example value (d12: "for example, E-0000").

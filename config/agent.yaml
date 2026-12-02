@@ -5,7 +5,7 @@ temperature: 0               # OpenRouter does not list this parameter for the C
 # reasoning into the answer, in English, in 8 of 9 clarifications; with true in 0 of 9, at almost the same cost
 # (evals/results/smoke_sources_2026-12-01_*).
 reasoning: true
-system_prompt: v7
+system_prompt: v8
 search_tool: v2
 hr_data_tools: v3            # the MCP server must offer exactly this version
 leave_tool: v2
@@ -22,7 +22,9 @@ limits:                        # per user request
   max_steps: 8                 # model calls, the final answer included
   max_tool_calls: 12
   max_calls_per_step: 4        # the rest of a step's calls are not run
-  max_tokens: 40000            # input + output of all model calls; to be reviewed after the first run of dev tasks
+  # input + output of all model calls. 40000 stopped d25 and d26 of the second dev run before the answer: the forecast is
+  # on the safe side (about 1.5x), so three searches did not fit although about 24000 were used
+  max_tokens: 60000
   max_usd: 0.02
   max_seconds: 120
   max_repeats: 2               # runs of the same tool with the same arguments

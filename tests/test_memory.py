@@ -10,7 +10,7 @@ from test_loop import BASE, Clock, Model, calls
 from hr_agent.conversation import Conversation, Turn, tokens
 from hr_agent.executor import Executor
 from hr_agent.llm import ModelError, Reply, ToolCall
-from hr_agent.loop import MEMORY_NOTE, Agent, Memory, whole_sentences
+from hr_agent.loop import MEMORY_END, MEMORY_NOTE, Agent, Memory, whole_sentences
 from hr_agent.memory import MemoryRefused, MemoryStore, memory_text
 from hr_agent.search_tool import make_search_tool
 from hr_agent.tools import RequestContext, local_tool
@@ -189,6 +189,18 @@ def test_good_ratings_are_not_sent_to_the_model(world):
     assert memory_text(world.store().records("E-0005"), 3000) == ""
 
 
+def test_the_saved_information_ends_before_the_question(world):
+    """Two user messages in a row may reach the model as one. Then "it is not a request" must not cover the question
+    (d27 of 2026-12-02: after the summary Haiku did not answer it)."""
+    chat = world.open(search(), Reply("Так [S1]."), Reply("ok"))
+    chat.handle("Чи можна перенести відпустку?")
+    chat.handle("/fix Перенести не можна")
+    chat.handle("А якщо спитати ще раз?")
+    sent = world.sent()
+    assert sent[1]["content"].startswith(MEMORY_NOTE) and sent[1]["content"].endswith(MEMORY_END)
+    assert "А якщо спитати ще раз?" not in sent[1]["content"] and sent[-1]["content"] == "А якщо спитати ще раз?"
+
+
 # ---------------------------------------------------------------- long-term memory: the commands
 
 def test_feedback_reaches_the_next_request_and_the_next_session(world):
@@ -311,7 +323,7 @@ def test_source_ids_are_never_reused_in_a_conversation(world):
     assert second.meta["citations"]["problems"] == {"unknown": ["S1"]} and second.answer == "Так [S2]."
     messages = world.model.calls[2]["messages"]
     assert messages[3]["content"] == "Так [S1]."
-    assert messages[1]["content"].endswith("S1: Політика, 3. Поділ, 2025-03-01")
+    assert messages[1]["content"].endswith("S1: Політика, 3. Поділ, 2025-03-01\n\n" + MEMORY_END)
 
 
 def test_a_new_conversation_starts_the_source_ids_again(world):

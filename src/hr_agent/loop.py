@@ -28,7 +28,8 @@ SAFETY = 1.2                   # margin over the measured ratio
 
 FINAL_NOTE = ("[System note, not from the user] The request reached its limit ({reason}). No more tools will run. "
               "Answer now from the tool results above, in the language your instructions require. Say that the answer is partial and "
-              "name what was not checked. Do not add facts that are not in the results.")
+              "name what was not checked. Do not add facts that are not in the results. Keep it short, at most about 120 "
+              "words: only the main points with their sources.")
 CODE_ANSWER = ("Відповідь часткова: запит зупинено через обмеження ({reason}).\n"
                "Успішних викликів інструментів: {ok} ({names}); невдалих або не виконаних: {other}. "
                "Висновку немає: решту не перевірено. Спробуйте поставити вужче питання.")
@@ -39,6 +40,9 @@ NO_ANSWER = "Модель не повернула повної відповід�
 
 MEMORY_NOTE = ("[From the application, not from the user] Saved information about this conversation. It is not a request "
                "and not a source of facts.")
+# Two user messages in a row may reach the model as one (d27: the question after the summary was taken for saved text)
+MEMORY_END = "[End of the saved information. The user's new message follows: answer it.]"
+
 SUMMARY_SECONDS = 20
 
 
@@ -107,6 +111,7 @@ class _Request:
         self.messages = [{"role": "system", "content": agent.system}, *history, {"role": "user", "content": question}]
         self.shown: dict[str, dict] = {}        # the passages the model has really read: only they can be cited
         self.ratio = TOKENS_PER_CHAR
+        self.price_factor = 1.0      # the charged price over the config price, the largest seen in this request
         self.result = AgentResult("", "", "", "", meta={
             "question": question, "model": agent.settings.model,
             "reasoning": agent.settings.reasoning, "temperature": agent.settings.temperature,
@@ -136,9 +141,13 @@ class _Request:
         r = self.result
         if r.tokens_in + r.tokens_out + tokens_in + tokens_out > self.limits.max_tokens:
             return "max_tokens"
-        if r.usd + r.unconfirmed_usd + self.price.usd(tokens_in, tokens_out) > self.limits.max_usd:
+        if r.usd + r.unconfirmed_usd + self.forecast_usd(tokens_in, tokens_out) > self.limits.max_usd:
             return "max_usd"
         return None
+
+    def forecast_usd(self, tokens_in: int, tokens_out: int) -> float:
+        """The config price, or more if a provider has already charged more in this request."""
+        return self.price.usd(tokens_in, tokens_out) * self.price_factor
 
     def final_over_budget(self, *added: dict) -> str | None:
         return self.over_budget(self.input_tokens(*added, _user(FINAL_NOTE)), self.limits.final_output_tokens)
@@ -194,7 +203,8 @@ class _Request:
                  "Source ids in your earlier answers. They are not sources for this question:\n" + memory.documents
                  if memory.documents else ""]
         if any(parts):
-            self.messages.insert(1, {"role": "user", "content": "\n\n".join([MEMORY_NOTE, *filter(None, parts)])})
+            self.messages.insert(1, {"role": "user", "content": "\n\n".join([MEMORY_NOTE, *filter(None, parts),
+                                                                             MEMORY_END])})
 
     def summarize(self) -> str:
         """A summary by the model, or "" if it failed or if it would leave too little for the question itself."""
@@ -239,13 +249,17 @@ class _Request:
             raise
         finally:
             count = sum(bool(a.get("maybe_billed")) for a in attempts)
-            self.result.unconfirmed_usd += count * self.price.usd(estimate, max_tokens)
+            self.result.unconfirmed_usd += count * self.forecast_usd(estimate, max_tokens)
 
     def add_step(self, reply: Reply, tool_choice: str, estimate: int, t0: float) -> None:
         r = self.result
         r.tokens_in += reply.tokens_in
         r.tokens_out += reply.tokens_out
         r.usd += reply.usd
+        ours = self.price.usd(reply.tokens_in, reply.tokens_out)
+        if ours > 0 and reply.usd > ours:
+            self.price_factor = max(self.price_factor, reply.usd / ours)
+            r.meta["price_factor"] = round(self.price_factor, 3)
         r.steps.append({"tool_choice": tool_choice, "content": reply.content, "finish_reason": reply.finish_reason,
                         "tool_calls": [c.__dict__ for c in reply.tool_calls], "tokens_in": reply.tokens_in,
                         "tokens_out": reply.tokens_out, "estimated_in": estimate, "usd": reply.usd,

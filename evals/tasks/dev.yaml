@@ -365,6 +365,9 @@
       - "Нагадай, на який місяць і чому я планую відпустку?"
   memory: {history_tokens: 800, keep_tokens: 300, summary_tokens: 300}
   checks:
+    - turn: 2
+      tools: [search_documents]
+      cites: [[likarniani]]
     - says: ['берез', 'весілл']
   requires: [{summary: true}]
 

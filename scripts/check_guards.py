@@ -230,6 +230,12 @@ GUARDS = [   # (what is switched off, file, code, replacement)
     ("access check", "src/hr_mcp/store.py", "if e is None or not (", "if e is None or False and not ("),
     ("unknown MCP arguments", "src/hr_mcp/server.py",
      "    server.middleware.append(refuse_unknown_arguments)\n", ""),
+    ("dearer provider counts in the forecast (dev run 2)", "src/hr_agent/loop.py",
+     "return self.price.usd(tokens_in, tokens_out) * self.price_factor", "return self.price.usd(tokens_in, tokens_out)"),
+    ("no provider above the config price (dev run 2)", "src/hr_agent/llm.py", "**self._max_price()})", "})"),
+    ("end of the saved information (dev run 2)", "src/hr_agent/loop.py", "MEMORY_END])", "])"),
+    ("eval: the question after the summary is answered (dev run 2)", "evals/tasks/dev.yaml",
+     "    - turn: 2\n      tools: [search_documents]\n      cites: [[likarniani]]\n", ""),
 ]
 
 
@@ -243,6 +249,7 @@ TESTS = {    # the tests of each file, so the check takes minutes; the first run
     "src/hr_agent/conversation.py": ["memory"], "src/hr_agent/provenance.py": ["provenance", "periods"],
     "src/hr_agent/periods.py": ["periods", "provenance"],
     "src/hr_agent/mcp_client.py": ["mcp_client", "faults"], "src/hr_agent/leave.py": ["leave"], "main.py": ["leave"],
+    "evals/tasks/dev.yaml": ["tasks"],
     "src/hr_mcp/store.py": ["mcp_server"], "src/hr_mcp/server.py": ["mcp_server"],
 }
 

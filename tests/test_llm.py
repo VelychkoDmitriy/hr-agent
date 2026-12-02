@@ -103,6 +103,14 @@ def test_no_usage_means_no_answer():
         Api(response(usage=False)).ask()
 
 
+def test_no_provider_above_the_config_price():
+    """The budget forecast uses the config price, so OpenRouter may not route to a dearer provider."""
+    api = Api(response())
+    OpenRouterModel(SETTINGS, client=api, clock=lambda: 0).chat([], [], "none", 100, 10)
+    assert api.requests[0]["extra_body"]["provider"] == {
+        "max_price": {"prompt": SETTINGS.price.input, "completion": SETTINGS.price.output}}
+
+
 @pytest.mark.parametrize("reasoning,sent", [(False, {"enabled": False}), (True, None)])
 def test_reasoning_setting(reasoning, sent):
     api = Api(response())
