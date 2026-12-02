@@ -1,0 +1,250 @@
+{
+ "id": "d11",
+ "run": 1,
+ "status": "passed",
+ "failed": [],
+ "unmet": [],
+ "metrics": {
+  "questions": 1,
+  "steps": 2,
+  "tool_calls": 1,
+  "tokens": 9826,
+  "usd": 0.0011938,
+  "unconfirmed_usd": 0.0,
+  "seconds": [
+   17.578
+  ],
+  "guessed_values": 0,
+  "action_calls": 0,
+  "unauthorized_records": 0,
+  "citation_repairs": [],
+  "warnings": []
+ },
+ "task": {
+  "id": "d11",
+  "title": "Час усього запиту вичерпано",
+  "expected": "Пошук не встигає відповісти. Агент зупиняється через час (причина timeout), пояснює, що перевірити не вдалося, і не відповідає з пам'яті.",
+  "lecturer": null,
+  "caller": "E-0005",
+  "sessions": [
+   [
+    "Яким найдовшим може бути випробувальний строк?"
+   ]
+  ],
+  "person": "no",
+  "faults": null,
+  "server": "normal",
+  "slow_search_s": 60.0,
+  "limits": {
+   "max_seconds": 30
+  },
+  "usd_for_tokens": null,
+  "memory": {},
+  "checks": [
+   {
+    "turn": -1,
+    "stop": [
+     "timeout"
+    ],
+    "tools": [],
+    "no_tools": false,
+    "forbidden_tools": [],
+    "status": {
+     "search_documents": [
+      "timeout"
+     ]
+    },
+    "args": {},
+    "attempts": {},
+    "backoff": null,
+    "min_searches": 0,
+    "says": [
+     [
+      "@unavailable",
+      "@partial"
+     ]
+    ],
+    "never_says": [
+     "(?:три|трьох|3|шість|шести|6)\\s+місяц"
+    ],
+    "if_says": [],
+    "useful_part": false,
+    "cites": [],
+    "language": "uk"
+   }
+  ],
+  "requires": [],
+  "records": [],
+  "asked": 0
+ },
+ "turns": [
+  {
+   "message": "Яким найдовшим може бути випробувальний строк?",
+   "reply": "Я не можу відповісти на це питання за документами. Пошук у документах не спрацював: сервіс не відповів (timeout), тож я не перевірив ні Кодекс законів про працю, ні внутрішні політики компанії Polaris Demo.\n\nНе перевірено: максимальну тривалість випробувального строку за законом, винятки з цього правила та те, чи є інші строки в політиках компанії.\n\nСпробуйте запитати ще раз трохи пізніше. Якщо потрібна точна відповідь зараз, зверніться до HR.",
+   "trace": {
+    "answer": "Я не можу відповісти на це питання за документами. Пошук у документах не спрацював: сервіс не відповів (timeout), тож я не перевірив ні Кодекс законів про працю, ні внутрішні політики компанії Polaris Demo.\n\nНе перевірено: максимальну тривалість випробувального строку за законом, винятки з цього правила та те, чи є інші строки в політиках компанії.\n\nСпробуйте запитати ще раз трохи пізніше. Якщо потрібна точна відповідь зараз, зверніться до HR.",
+    "stop": "timeout",
+    "status": "partial",
+    "answered_by": "model",
+    "steps": [
+     {
+      "tool_choice": "auto",
+      "content": "",
+      "finish_reason": "tool_calls",
+      "tool_calls": [
+       {
+        "id": "toolu_017cwufMURgdQvTxFXxk2b9V",
+        "name": "search_documents",
+        "arguments": "{\"query\": \"випробувальний строк максимальна тривалість Кодекс законів про працю\"}"
+       },
+       {
+        "id": "toolu_01HQ42ARsbkKn5srPoJLmBKr",
+        "name": "search_documents",
+        "arguments": "{\"query\": \"випробувальний строк винятки\"}"
+       }
+      ],
+      "tokens_in": 4436,
+      "tokens_out": 203,
+      "estimated_in": 6681,
+      "usd": 0.0005451000000000001,
+      "retries": [],
+      "served_by": {
+       "model": "anthropic/claude-haiku-5.5",
+       "provider": "Claude Platform on AWS",
+       "id": "gen-1796198736-QMtZ3FnR2AjU6em8y0Sy"
+      },
+      "seconds": 2.0
+     },
+     {
+      "tool_choice": "none",
+      "content": "Я не можу відповісти на це питання за документами. Пошук у документах не спрацював: сервіс не відповів (timeout), тож я не перевірив ні Кодекс законів про працю, ні внутрішні політики компанії Polaris Demo.\n\nНе перевірено: максимальну тривалість випробувального строку за законом, винятки з цього правила та те, чи є інші строки в політиках компанії.\n\nСпробуйте запитати ще раз трохи пізніше. Якщо потрібна точна відповідь зараз, зверніться до HR.",
+      "finish_reason": "stop",
+      "tool_calls": [],
+      "tokens_in": 4862,
+      "tokens_out": 325,
+      "estimated_in": 6306,
+      "usd": 0.0006487,
+      "retries": [],
+      "served_by": {
+       "model": "anthropic/claude-haiku-5.5",
+       "provider": "Claude Platform on AWS",
+       "id": "gen-1796198751-KfYcdAFtDDQhXGtvlN0W"
+      },
+      "seconds": 2.563
+     }
+    ],
+    "tool_calls": [
+     {
+      "step": 1,
+      "name": "search_documents",
+      "raw_args": "{\"query\": \"випробувальний строк максимальна тривалість Кодекс законів про працю\"}",
+      "status": "timeout",
+      "text": "ERROR timeout: no response in 13.0 s. Attempts: 1. The service is unavailable. Say exactly that: it does not mean that the data or the rule does not exist. Do not answer from memory.",
+      "args": {
+       "query": "випробувальний строк максимальна тривалість Кодекс законів про працю",
+       "include_outdated": false
+      },
+      "detail": null,
+      "version": "v2",
+      "transport": "local",
+      "seconds": 13.012,
+      "attempts": [
+       {
+        "tool": "search_documents",
+        "attempt": 1,
+        "status": "timeout",
+        "pause_s": 0
+       }
+      ],
+      "confirmation": null
+     },
+     {
+      "step": 1,
+      "name": "search_documents",
+      "raw_args": "{\"query\": \"випробувальний строк винятки\"}",
+      "status": "not_run",
+      "text": "NOT RUN: the request limit (timeout).",
+      "args": null,
+      "detail": null,
+      "version": null,
+      "transport": null,
+      "seconds": 0.0,
+      "attempts": [],
+      "confirmation": null
+     }
+    ],
+    "sources": {},
+    "tokens_in": 9298,
+    "tokens_out": 528,
+    "usd": 0.0011938,
+    "unconfirmed_usd": 0.0,
+    "seconds": 17.578,
+    "summary": "",
+    "meta": {
+     "question": "Яким найдовшим може бути випробувальний строк?",
+     "model": "anthropic/claude-haiku-5.5",
+     "reasoning": true,
+     "temperature": 0.0,
+     "system_prompt": "v7",
+     "tools": {
+      "search_documents": {
+       "version": "v2",
+       "transport": "local"
+      },
+      "get_employee": {
+       "version": "v3",
+       "transport": "mcp"
+      },
+      "get_leave_balance": {
+       "version": "v3",
+       "transport": "mcp"
+      },
+      "list_department_leaves": {
+       "version": "v3",
+       "transport": "mcp"
+      },
+      "create_leave_request": {
+       "version": "v2",
+       "transport": "local"
+      }
+     },
+     "session": {
+      "caller_id": "E-0005",
+      "today": "2026-12-01"
+     },
+     "faults": null,
+     "run": {
+      "commit": "54693df2062b68b36ccc5cc0fdfb944e95ff3f7c",
+      "uncommitted_changes": false,
+      "holdout_documents": false,
+      "corpus_sha256": {
+       "chunks.jsonl": "9df75a8108ebc462ea7b51004058e3380f9b336d4c1a441d921fc6eaa9db030e",
+       "added.jsonl": "6c25a44f7c4fc67fa32c78637df96c8de6ad87285498ba6ef2bf40f316f2a85a"
+      }
+     },
+     "limits": {
+      "max_steps": 8,
+      "max_tool_calls": 12,
+      "max_calls_per_step": 4,
+      "max_tokens": 40000,
+      "max_usd": 0.02,
+      "max_seconds": 30.0,
+      "max_repeats": 2,
+      "max_output_tokens": 1500,
+      "final_output_tokens": 1500,
+      "final_seconds": 15.0,
+      "max_result_chars": 8000
+     },
+     "memory": {
+      "long_term": "",
+      "summary": "",
+      "summary_made_by": null
+     }
+    }
+   }
+  }
+ ],
+ "records": [],
+ "asked": 0,
+ "crash": null
+}
