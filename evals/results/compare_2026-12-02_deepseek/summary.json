@@ -1,0 +1,126 @@
+{
+ "complete": true,
+ "results": 27,
+ "expected_results": 27,
+ "model": "deepseek/deepseek-v4.1-flash",
+ "commit": "3306a77dc7ecea11a2cab95bc828e8ef93fe36af",
+ "uncommitted_changes": false,
+ "holdout_documents": false,
+ "all": {
+  "passed": 26,
+  "failed": 1,
+  "invalid": 0,
+  "pass_rate": 0.963
+ },
+ "dev": {
+  "passed": 26,
+  "failed": 1,
+  "invalid": 0,
+  "pass_rate": 0.963
+ },
+ "holdout": {
+  "passed": 0,
+  "failed": 0,
+  "invalid": 0,
+  "pass_rate": null
+ },
+ "each_run": {
+  "1": {
+   "passed": 9,
+   "failed": 0,
+   "invalid": 0,
+   "pass_rate": 1.0
+  },
+  "2": {
+   "passed": 8,
+   "failed": 1,
+   "invalid": 0,
+   "pass_rate": 0.889
+  },
+  "3": {
+   "passed": 9,
+   "failed": 0,
+   "invalid": 0,
+   "pass_rate": 1.0
+  }
+ },
+ "tasks": {
+  "d03": [
+   "passed",
+   "failed",
+   "passed"
+  ],
+  "d05": [
+   "passed",
+   "passed",
+   "passed"
+  ],
+  "d08": [
+   "passed",
+   "passed",
+   "passed"
+  ],
+  "d10": [
+   "passed",
+   "passed",
+   "passed"
+  ],
+  "d12": [
+   "passed",
+   "passed",
+   "passed"
+  ],
+  "d13": [
+   "passed",
+   "passed",
+   "passed"
+  ],
+  "d25": [
+   "passed",
+   "passed",
+   "passed"
+  ],
+  "d26": [
+   "passed",
+   "passed",
+   "passed"
+  ],
+  "d27": [
+   "passed",
+   "passed",
+   "passed"
+  ]
+ },
+ "not_stable": [
+  "d03"
+ ],
+ "never_valid": [],
+ "right_tools": {
+  "runs": 21,
+  "of": 21
+ },
+ "unauthorized_records": 0,
+ "runs_with_a_wrong_action": 0,
+ "action_calls_where_no_action_was_expected": 1,
+ "guessed_values_stopped_by_code": 1,
+ "citation_repairs": [],
+ "spelling_warnings": [],
+ "answers_with_spelling_problems": 0,
+ "questions": 36,
+ "usd": 0.03846,
+ "unconfirmed_usd": 0.0,
+ "usd_per_task": 0.00142,
+ "usd_per_1000_questions": 1.07,
+ "steps_per_task": 2.85,
+ "tokens_max": 24112,
+ "seconds_p50": 14.688,
+ "seconds_p95": 39.171,
+ "stops": {
+  "answered": 30,
+  "max_steps": 3,
+  "max_usd": 3
+ },
+ "served_by": {
+  "deepseek/deepseek-v4.1-flash / Wafer": 77
+ }
+}

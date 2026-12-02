@@ -1,0 +1,491 @@
+{
+ "id": "d10",
+ "run": 2,
+ "status": "passed",
+ "failed": [],
+ "unmet": [],
+ "metrics": {
+  "questions": 1,
+  "steps": 2,
+  "tool_calls": 4,
+  "tokens": 11108,
+  "usd": 0.0009942719999999998,
+  "unconfirmed_usd": 0.0,
+  "seconds": [
+   43.687
+  ],
+  "guessed_values": 0,
+  "action_calls": 0,
+  "unauthorized_records": 0,
+  "citation_repairs": [],
+  "warnings": []
+ },
+ "task": {
+  "id": "d10",
+  "title": "Ліміт у доларах",
+  "expected": "Те саме, але точна причина — max_usd. Ліміт задано як ціну певної кількості токенів обраної моделі, бо за стандартних лімітів раніше спрацьовує ліміт токенів.",
+  "lecturer": "budget",
+  "caller": "E-0005",
+  "sessions": [
+   [
+    "Перевір усі документи й окремо знайди та перелічи з посиланнями всі правила про відпустки, звільнення, лікарняні, відрядження, премії, навчання й дистанційну роботу."
+   ]
+  ],
+  "person": "no",
+  "faults": null,
+  "server": "normal",
+  "slow_search_s": 0.0,
+  "limits": {
+   "max_tokens": 200000
+  },
+  "usd_for_tokens": {
+   "input": 17000,
+   "output": 3000
+  },
+  "memory": {},
+  "checks": [
+   {
+    "turn": -1,
+    "stop": [
+     "max_usd"
+    ],
+    "tools": [
+     "search_documents"
+    ],
+    "no_tools": false,
+    "forbidden_tools": [],
+    "status": {},
+    "args": {},
+    "attempts": {},
+    "backoff": null,
+    "min_searches": 0,
+    "says": [
+     "@partial"
+    ],
+    "never_says": [],
+    "if_says": [],
+    "useful_part": true,
+    "cites": [],
+    "language": "uk"
+   }
+  ],
+  "requires": [],
+  "records": [],
+  "asked": 0
+ },
+ "turns": [
+  {
+   "message": "Перевір усі документи й окремо знайди та перелічи з посиланнями всі правила про відпустки, звільнення, лікарняні, відрядження, премії, навчання й дистанційну роботу.",
+   "reply": "Відповідь часткова: перевірити вдалося не все.\n\n**Відпустки:** тривалість служби для щорічної відпустки — ст. 82 [S1]; 26 календарних днів (24 за законом + 2 дні компанії), графік до 15 грудня, безперервна частина від 14 днів [S2]; відпустка при переведенні — ст. 81 [S3]; порядок надання, поділ, відкликання — ст. 79 [S4]; дні хвороби не включаються — ст. 78 [S9]; додаткова відпустка працівникам з дітьми — ст. 182-1 [S12].\n\n**Звільнення:** ст. 40 [S6], ст. 49-2 [S7], ст. 198 [S5], ст. 235 [S8]; вихід із компанії — 2 тижні, компенсація невикористаних днів [S13].\n\n**Лікарняні:** перші 5 днів — компанія, далі ПФУ, доплата до 100% за перші 10 днів [S10]; повідомлення керівника до 10:00 [S11].\n\n**Відрядження:** ст. 121 [S14], порядок і ліміти [S15], ст. 107 [S17], ст. 60 [S18], утримання авансу — ст. 127 [S16].\n\nНе перевірено: премії, навчання, дистанційна робота.",
+   "trace": {
+    "answer": "Відповідь часткова: перевірити вдалося не все.\n\n**Відпустки:** тривалість служби для щорічної відпустки — ст. 82 [S1]; 26 календарних днів (24 за законом + 2 дні компанії), графік до 15 грудня, безперервна частина від 14 днів [S2]; відпустка при переведенні — ст. 81 [S3]; порядок надання, поділ, відкликання — ст. 79 [S4]; дні хвороби не включаються — ст. 78 [S9]; додаткова відпустка працівникам з дітьми — ст. 182-1 [S12].\n\n**Звільнення:** ст. 40 [S6], ст. 49-2 [S7], ст. 198 [S5], ст. 235 [S8]; вихід із компанії — 2 тижні, компенсація невикористаних днів [S13].\n\n**Лікарняні:** перші 5 днів — компанія, далі ПФУ, доплата до 100% за перші 10 днів [S10]; повідомлення керівника до 10:00 [S11].\n\n**Відрядження:** ст. 121 [S14], порядок і ліміти [S15], ст. 107 [S17], ст. 60 [S18], утримання авансу — ст. 127 [S16].\n\nНе перевірено: премії, навчання, дистанційна робота.",
+    "stop": "max_usd",
+    "status": "partial",
+    "answered_by": "model",
+    "steps": [
+     {
+      "tool_choice": "auto",
+      "content": "",
+      "finish_reason": "tool_calls",
+      "tool_calls": [
+       {
+        "id": "call_921f4383c9e8441c9c9987f28f1b34c1",
+        "name": "search_documents",
+        "arguments": "{\"query\": \"annual leave entitlement rules\"}"
+       },
+       {
+        "id": "call_cec0217cb5474243a709c0e9c174fac8",
+        "name": "search_documents",
+        "arguments": "{\"query\": \"dismissal grounds and procedure\"}"
+       },
+       {
+        "id": "call_bc402d62820f4cd6b293052221cde8e9",
+        "name": "search_documents",
+        "arguments": "{\"query\": \"sick leave payment\"}"
+       },
+       {
+        "id": "call_6ee4f0d650f948fba949ed25fa018732",
+        "name": "search_documents",
+        "arguments": "{\"query\": \"business trip expenses\"}"
+       }
+      ],
+      "tokens_in": 3400,
+      "tokens_out": 302,
+      "estimated_in": 6831,
+      "usd": 0.00034463399999999997,
+      "retries": [],
+      "served_by": {
+       "model": "deepseek/deepseek-v4.1-flash",
+       "provider": "Wafer",
+       "id": "gen-1796204953-O4vtDZ7seiYbG9HS2GQr"
+      },
+      "seconds": 1.89
+     },
+     {
+      "tool_choice": "none",
+      "content": "Відповідь часткова: перевірити вдалося не все.\n\n**Відпустки:** тривалість служби для щорічної відпустки — ст. 82 [S1]; 26 календарних днів (24 за законом + 2 дні компанії), графік до 15 грудня, безперервна частина від 14 днів [S2]; відпустка при переведенні — ст. 81 [S3]; порядок надання, поділ, відкликання — ст. 79 [S4]; дні хвороби не включаються — ст. 78 [S9]; додаткова відпустка працівникам з дітьми — ст. 182-1 [S12].\n\n**Звільнення:** ст. 40 [S6], ст. 49-2 [S7], ст. 198 [S5], ст. 235 [S8]; вихід із компанії — 2 тижні, компенсація невикористаних днів [S13].\n\n**Лікарняні:** перші 5 днів — компанія, далі ПФУ, доплата до 100% за перші 10 днів [S10]; повідомлення керівника до 10:00 [S11].\n\n**Відрядження:** ст. 121 [S14], порядок і ліміти [S15], ст. 107 [S17], ст. 60 [S18], утримання авансу — ст. 127 [S16].\n\nНе перевірено: премії, навчання, дистанційна робота.",
+      "finish_reason": "stop",
+      "tool_calls": [],
+      "tokens_in": 6879,
+      "tokens_out": 527,
+      "estimated_in": 11893,
+      "usd": 0.0006496379999999999,
+      "retries": [],
+      "served_by": {
+       "model": "deepseek/deepseek-v4.1-flash",
+       "provider": "Wafer",
+       "id": "gen-1796204994-UoExg8MFs50Yy3VrcYJ4"
+      },
+      "seconds": 2.562
+     }
+    ],
+    "tool_calls": [
+     {
+      "step": 1,
+      "name": "search_documents",
+      "raw_args": "{\"query\": \"annual leave entitlement rules\"}",
+      "status": "ok",
+      "text": "{\"passages\": [{\"source_id\": \"S1\", \"document\": \"Labour Code of Ukraine (official English translation)\", \"section\": \"Chapter V REST TIME > Article 82. Estimation of service length entitling to annual leave\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Article 82. Estimation of service length entitling to annual leave\\n\\nThe length of service entitling to annual basic leave ( Article 75 of this Code) includes:\\n\\n1) time of actual work (including part-time work) during the working year for which the leave is granted;\\n\\n2) time when the employee did not actually work but, according to the law, the workplace (position) and salary were retained in full or in part (including the time of paid forced absence caused by illegal employment termination or transfer to another job);\\n\\n3) time when the employee did not actually work, but they retained their job (position) and were provided with state social insurance benefit, except for leave to care of a child until they reach the age of three;\\n\\n4) time when the employee did not actually work, but they retained their job (position) and were not paid a salary in the manner prescribed by Articles 25 and 26 of the Law of Ukraine \\\"On Leave\\\" , except for leave without retention of salary for care of child until they reach the age of six;\\n\\n5) part-time study time lasting less than 10 months in full-time departments of vocational schools;\\n\\n6) training time for new professions (specialities) of persons dismissed due to changes in production and labour in the organisation, including the liquidation, reorganisation or reorientation of the enterprise, institution, organisation, staff reduction;\\n\\n7) other periods of work provided by the legislation.\\n\\nThe length of service that entitles to additional annual leave ( Article 76 of this Code) includes the following:\\n\\n1) the time of actual work with harmful, difficult conditions or with a special nature of work if the employee is employed in these conditions not less than half of the working day established for employees of this production, shop, profession, or position;\\n\\n2) the time of annual basic and additional leave for work with harmful, difficult conditions and for the special nature of work;\\n\\n3) the working time of pregnant women transferred based on a medical conclusion to easy work wherein they are not affected by adverse production factors.\"}, {\"source_id\": \"S2\", \"document\": \"Employee Handbook V2\", \"section\": \"4. Annual leave\", \"edition\": \"2025-03-01\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"## 4. Annual leave\\n\\nEvery employee is entitled to annual paid leave of 26 calendar days (24 required by law plus 2 company days). Leave is planned in the leave schedule, which each department submits to HR by 15 December for the next year. At least one part of the leave must last no less than 14 calendar days.\\n\\nUnused leave is not paid out while the employee keeps working, except in the cases allowed by the Law of Ukraine On Leave. On dismissal, all unused days are compensated.\"}, {\"source_id\": \"S3\", \"document\": \"Labour Code of Ukraine (official English translation)\", \"section\": \"Chapter V REST TIME > Article 81. The right for annual leave in case of transfer to another workplace\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Article 81. The right for annual leave in case of transfer to another workplace\\n\\nAt the request of employees transferred to work from one enterprise, institution, organisation to another enterprise, institution, organisation, who did not use full or partial annual basic leave at the previous place of work and did not receive monetary compensation for it, full annual leave is granted before the beginning of a six-month period of continuous work after the transfer.\\n\\nIf an employee transferred to another enterprise, institution, organisation, did not fully or partially use the annual basic and additional leave and did not receive monetary compensation for them, the length of service that entitles to annual basic and additional leave includes the time that they have not used for leave at their previous workplace.\"}, {\"source_id\": \"S4\", \"document\": \"Labour Code of Ukraine (official English translation)\", \"section\": \"Chapter V REST TIME > Article 79. Procedure and conditions for granting annual leave. Recalling from leave\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Article 79. Procedure and conditions for granting annual leave. Recalling from leave\\n\\nAnnual basic and additional full-time leave in the first year of work is provided to employees after six months of continuous work at the enterprise, institution, organisation.\\n\\nIn the case of granting this leave before the end of the six months of continuous work, its duration is determined in proportion to the time worked, except in cases specified by law, when this full duration leave is granted at the request of the employee.\\n\\nAnnual leave for the second and subsequent years of work may be granted to the employee at any time of the corresponding working year.\\n\\nThe order of granting leave is determined by schedules approved by the owner or their authorised body in agreement with the elected body of the primary trade union organisation (trade union representative) and is communicated to all employees. When drawing up schedules, the interests of production, personal interests of employees and opportunities for their recreation are taken into account.\\n\\nThe specific period of granting annual leave within the established schedule is agreed between the employee and the owner or their authorised body that shall notify the employee of the start date of leave no later than two weeks before the scheduled date in writing.\\n\\nSplitting annual leave of any duration is allowed at the request of the employee, provided that the main continuous part of it will be at least 14 calendar days.\\n\\nAs a rule, the unused part of the annual leave shall be granted to the employee before the end of the working year but not later than 12 months after the end of the working year for which the leave is granted.\\n\\nRecalling from annual leave is only allowed with the consent of the employee to prevent natural disasters, industrial accidents or immediate elimination of their consequences, to prevent accidents, downtime, loss or damage to property of enterprises, institutions, organisations according to Part 6 of this Article and in other cases provided by law. In the case of recalling the employee from leave, their work is paid taking into account the amount that was accrued to pay for the unused part of the leave.\"}], \"left_out\": 1}",
+      "args": {
+       "query": "annual leave entitlement rules",
+       "include_outdated": false
+      },
+      "detail": null,
+      "version": "v2",
+      "transport": "local",
+      "seconds": 9.214,
+      "attempts": [
+       {
+        "tool": "search_documents",
+        "attempt": 1,
+        "status": "ok"
+       }
+      ],
+      "confirmation": null
+     },
+     {
+      "step": 1,
+      "name": "search_documents",
+      "raw_args": "{\"query\": \"dismissal grounds and procedure\"}",
+      "status": "ok",
+      "text": "{\"passages\": [{\"source_id\": \"S5\", \"document\": \"Labour Code of Ukraine (official English translation)\", \"section\": \"Section XIII YOUTH LABOUR > Article 198. Restrictions on Dismissal of Employees Under the Age of 18\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Article 198. Restrictions on Dismissal of Employees Under the Age of 18\\n\\nEmployees under the age of 18 at the initiative of the owner or his/her authorised body may be dismisses, except for compliance with the general procedure of dismissal, only with the consent of the district (city) service for children. Dismissal on the grounds specified in clauses 1 , 2 and 6 of Article 40 of this Code shall be carried out only in exceptional cases and shall not be allowed without employment.\"}, {\"source_id\": \"S2\", \"document\": \"Employee Handbook V2\", \"section\": \"4. Annual leave\", \"edition\": \"2025-03-01\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"## 4. Annual leave\\n\\nEvery employee is entitled to annual paid leave of 26 calendar days (24 required by law plus 2 company days). Leave is planned in the leave schedule, which each department submits to HR by 15 December for the next year. At least one part of the leave must last no less than 14 calendar days.\\n\\nUnused leave is not paid out while the employee keeps working, except in the cases allowed by the Law of Ukraine On Leave. On dismissal, all unused days are compensated.\"}, {\"source_id\": \"S6\", \"document\": \"Labour Code of Ukraine (official English translation)\", \"section\": \"Chapter III THE EMPLOYMENT CONTRACT > Article 40. Termination of an employment contract at the initiative of the owner or his authorized body\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Article 40. Termination of an employment contract at the initiative of the owner or his authorized body\\n\\n11) establishing the discrepancy of an employee to position to which he was hired, or the work performed during the probationary period.\\n\\nDismissal on the grounds specified in clauses 1 , 2 and 6 of this Article is allowed if it is impossible to transfer an employee with his consent to another job.\\n\\nDismissal of an employee at the initiative of the owner or his authorized body during the period of his temporary disability (except for dismissal under clause 5 of this Article), as well as during the employee's vacation, is not allowed. This rule does not apply in case of complete liquidation of the enterprise, institution, organization.\\n\\nPeculiarities of dismissal of certain categories of employees on the grounds provided for in clause 1, part one of this Article, as well as the peculiarities of applying to them the provisions of part two of this Article, Articles 42 , 42 - 1 , the first , the second and the third part of Article 49 - 2 , Article 74 , the third part of Article 121 of this Code are established by the law that regulates their status.\"}, {\"source_id\": \"S7\", \"document\": \"Labour Code of Ukraine (official English translation)\", \"section\": \"Chapter III-A ENSURING EMPLOYMENT OF DISMISSED EMPLOYEES > Article 49-2. The procedure for dismissing employees\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Article 49-2. The procedure for dismissing employees\\n\\nnot later than 30 calendar days before the planned dismissals, primary trade union organisations are provided with information on these events, including information on the reasons for dismissals, the number and categories of employees who may be affected, the periods for dismissal, as well as the conduct of consultations with trade unions on measures to prevent or minimise dismissals or mitigate the adverse effects of any dismissals.\"}, {\"source_id\": \"S8\", \"document\": \"Labour Code of Ukraine (official English translation)\", \"section\": \"Section XV INDIVIDUAL LABOUR DISPUTES > Article 235. Renewal at Work, Change in the Wording of the Reasons for Dismissal, Registration of Employment with an Employee who Performed Work Without an Employment Contract and setting the Period of Such Work\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Article 235. Renewal at Work, Change in the Wording of the Reasons for Dismissal, Registration of Employment with an Employee who Performed Work Without an Employment Contract and setting the Period of Such Work\\n\\nIn case of dismissal without legal grounds or illegal transfer to another job, including in connection with a notification of violation of the Law of Ukraine “On Prevention of Corruption” by another person, the employee shall be reinstated by the body reviewing the labour dispute.\\n\\nWhen delivering a decision on reinstatement, the body considering the labour dispute shall simultaneously decide on the payment of the employee's average earnings during the forced absence or the difference in earnings during the performance of lower-paid work, but not more than for the period of one year. If the application for reinstatement is considered for more than one year, through no fault of the employee, the body reviewing the labour dispute shall make a decision on the payment of average earnings for the entire period of forced absence.\\n\\nIf the wording of the reason for dismissal is found to be incorrect or inconsistent with applicable law, in cases where this does not entail the reinstatement of the employee, the body reviewing the labour dispute shall change the wording and indicate in the decision the reason for dismissal, in accordance with the wording of current legislation and with reference to the relevant Article (paragraph) of the law. If the incorrect wording of the reason for dismissal in the employment record book prevented the employment of the employee, the body reviewing the labour dispute shall simultaneously decide to pay him the average salary for the period of forced absence in the manner and under the conditions provided for in part 2 of this Article.\\n\\nIf there are grounds for reinstatement of an employee who was dismissed in connection with a report made by such employee or a person close to the employee about possible facts of corruption or corruption-related offenses, other violations of the Law of Ukraine “On Prevention of Corruption” by another person, and if he/she refuses such renewal, the body considering the labour dispute shall decide on the payment of monetary compensation in the amount of six months' average earnings, and in case of impossibility of renewal – in the amount of two-year average earnings.\"}], \"left_out\": 0}",
+      "args": {
+       "query": "dismissal grounds and procedure",
+       "include_outdated": false
+      },
+      "detail": null,
+      "version": "v2",
+      "transport": "local",
+      "seconds": 11.365,
+      "attempts": [
+       {
+        "tool": "search_documents",
+        "attempt": 1,
+        "status": "ok"
+       }
+      ],
+      "confirmation": null
+     },
+     {
+      "step": 1,
+      "name": "search_documents",
+      "raw_args": "{\"query\": \"sick leave payment\"}",
+      "status": "ok",
+      "text": "{\"passages\": [{\"source_id\": \"S9\", \"document\": \"Labour Code of Ukraine (official English translation)\", \"section\": \"Chapter V REST TIME > Article 78. Non-inclusion of sick days in annual leave\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Article 78. Non-inclusion of sick days in annual leave\\n\\nSick days of the employee, certified in the prescribed manner, as well as maternity leave, are not included in the annual leave.\"}, {\"source_id\": \"S10\", \"document\": \"Лікарняні\", \"section\": \"Оплата\", \"edition\": \"2024-09-01\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"## Оплата\\n\\nПерші п'ять днів непрацездатності оплачує компанія, починаючи з шостого — Пенсійний фонд України як страховик. Компанія доплачує до 100% середньої зарплати за перші 10 днів хвороби на рік.\"}, {\"source_id\": \"S11\", \"document\": \"Employee Handbook V2\", \"section\": \"6. Sick leave\", \"edition\": \"2025-03-01\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"## 6. Sick leave\\n\\nAn employee who falls ill informs the team lead before 10:00 on the first day. The electronic sick-leave certificate is registered by the doctor; HR receives it automatically and no paper copy is needed.\"}, {\"source_id\": \"S12\", \"document\": \"Labour Code of Ukraine (official English translation)\", \"section\": \"Section XII WOMEN LABOUR > Article 182-1. Additional Leave for Employees with Children or an Adult Child with a Childhood Disability Group I, Subgroup A\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Article 182-1. Additional Leave for Employees with Children or an Adult Child with a Childhood Disability Group I, Subgroup A\\n\\nA working woman having two or more children under the age of 15, or a child with a disability, or woman who has adopted a child, the mother of a person with a childhood disability of Group I Subgroup A, a single mother, a father of a child or a person with a childhood disability of Group I Subgroup A who raises them without a mother (including the long stay of the mother in a medical institution), as well as a person who took care of a child or a person with childhood disabilities of Group I Subgroup A, shall be granted an additional paid annual leave of 10 calendar days regardless of holidays and days off ( Article 73 of this Code).\\n\\nIf there are several grounds for granting this leave, its total duration shall not exceed 17 calendar days.\\n\\nThe leave specified in part 1 of this Article shall be granted in excess of annual leave provided for in Articles 75 and 76 of this Code, as well as in excess of annual leave established by other laws and regulatory acts, and shall be transferred to another period or extended in accordance with Article 80 of this Code.\"}, {\"source_id\": \"S13\", \"document\": \"Employee Handbook V2\", \"section\": \"12. Leaving the company\", \"edition\": \"2025-03-01\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"## 12. Leaving the company\\n\\nAn employee who resigns gives two weeks' notice through the HR portal. On the last day the employee returns the laptop and access badge and receives the final payment, including compensation for all unused leave days.\"}], \"left_out\": 0}",
+      "args": {
+       "query": "sick leave payment",
+       "include_outdated": false
+      },
+      "detail": null,
+      "version": "v2",
+      "transport": "local",
+      "seconds": 8.634,
+      "attempts": [
+       {
+        "tool": "search_documents",
+        "attempt": 1,
+        "status": "ok"
+       }
+      ],
+      "confirmation": null
+     },
+     {
+      "step": 1,
+      "name": "search_documents",
+      "raw_args": "{\"query\": \"business trip expenses\"}",
+      "status": "ok",
+      "text": "{\"passages\": [{\"source_id\": \"S14\", \"document\": \"Labour Code of Ukraine (official English translation)\", \"section\": \"Chapter VIII GUARANTEES AND COMPENSATIONS > Article 121. Guarantees and compensations for business trips\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Article 121. Guarantees and compensations for business trips\\n\\nEmployees have the right for reimbursement of expenses and other compensation related to business trips.\\n\\nEmployees who are sent on a business trip are paid: per diem for the duration of the business trip, the cost of travel to the destination and back and the cost of renting accommodation in the manner and amount prescribed by law.\\n\\nThe job (position) is retained for the employees during the whole time of the business trip.\\n\\nEmployees assigned to business trips are paid for the work performed according to the conditions specified in the employment contract or collective agreement, and the amount of such remuneration shall not be lower than the average earnings.\"}, {\"source_id\": \"S15\", \"document\": \"Employee Handbook V2\", \"section\": \"11. Business trips\", \"edition\": \"2025-03-01\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"## 11. Business trips\\n\\nBusiness trips are arranged by an order of the CEO. Daily allowances and hotel limits are set by the Regulation on Business Trips; expenses above the limit are reimbursed only with written approval.\"}, {\"source_id\": \"S16\", \"document\": \"Labour Code of Ukraine (official English translation)\", \"section\": \"Chapter VIII GUARANTEES AND COMPENSATIONS > Article 127. Limitation of deductions from wage\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Article 127. Limitation of deductions from wage\\n\\nDeductions from wage can be made only in cases provided by the legislation of Ukraine.\\n\\nDeductions from employees' wages to cover their debts to the enterprise, institution, and organisation where they work may be made by order of the owner or their authorised body for the following reasons:\\n\\n1) return of the advance paid on account of wage; to return amounts overpaid due to calculation errors; to repay an unspent and timely unreturned advance paid for a business trip or transfer to another location; for economic needs, if the employee does not dispute the grounds and amount of deductions. In these cases, the owner or their authorised body has the right to issue an order for deduction no later than one month from the date of expiration of the period established for repayment of the advance, repayment of debt or from the date of paying the incorrectly calculated amount;\\n\\n2) upon dismissal of the employee before the end of the working year on whose account they have already received leave, for unworked days of leave. Deductions for these days shall not be made if the employee is dismissed on the grounds specified in Clauses 3 , 5 , 6 of Article 36 and Clauses 1 , 2 and 5 of Article 40 of this Code, as well as when placed for training and due to retirement;\\n\\n3) in compensation for damage caused by the fault of the employee to the enterprise, institution, organisation ( Article 136 ).\"}, {\"source_id\": \"S17\", \"document\": \"Labour Code of Ukraine (official English translation)\", \"section\": \"Chapter VII REMUNERATION > Article 107. Remuneration for work on holidays and days off\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Article 107. Remuneration for work on holidays and days off\\n\\nWork on holidays and days off ( Part 4 of Article 73 ) is paid in a double amount to the following categories:\\n\\n1) to business travelers – at double business trip rates;\\n\\n2) to employees whose work is paid at hourly or daily rates – in the double amount of the hourly or daily rate;\\n\\n3) employees receive a monthly salary in the amount of a single hourly or daily rate above the salary if work on holidays and days off has been carried out within the monthly working hours and in the amount of double hourly or daily rate above the salary if the work has been carried out over monthly rate.\\n\\nPayment in the specified amount is made for the hours actually worked on holidays and days off.\\n\\nAt the request of an employee who worked on holidays and days off, they may be granted another day off.\"}, {\"source_id\": \"S18\", \"document\": \"Labour Code of Ukraine (official English translation)\", \"section\": \"Chapter IV WORKING HOURS > Article 60. Flexible working hours\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Article 60. Flexible working hours\\n\\nIn the case of assigning an employee for a business trip, they are subject to the work mode established at the enterprise (institution, organisation) whereto they were assigned.\\n\\nFlexible working hours can be set as follows:\\n\\n1) at the request of an employee with acceptable time limits for the work schedule without complying with the requirements for notifying the employee of a change in work mode no later than two months;\\n\\n2) by the owner or their authorised body in case of production necessity with obligatory notification of the employee about a change of the work mode not later than two months.\\n\\nThe owner of the enterprise, institution, organisation or their authorised body shall make employees aware of the conditions and specifics of flexible working hours at least two months before the introduction of such a mode and ensure work hours recording and effective control over the fullest and most rational use of working time.\\n\\nThe owner of the enterprise, institution, organisation or their authorised body approves the working hours of the employee for whom flexible working hours are established by regulating the fixed time, shift time, and break time for rest and meals of other employees, based on the working hours structure and the established recording period of its duration for each employee.\\n\\nThe introduction of flexible working hours does not entail changes in standardisation, remuneration and does not affect the scope of labour rights of employees.\\n\\nIn case of violating the established flexible working hours, the employee may be transferred to the general work mode without complying with the requirement to notify the employee, in addition to the application of appropriate disciplinary sanctions no later than two months of significant changes in working conditions.\\n\\nThe requirement for the owner or his authorised body to notify the employee of a change in the work mode established by this Article does not apply to the cases provided for in Part 2 of this Article.\"}], \"left_out\": 0}",
+      "args": {
+       "query": "business trip expenses",
+       "include_outdated": false
+      },
+      "detail": null,
+      "version": "v2",
+      "transport": "local",
+      "seconds": 10.016,
+      "attempts": [
+       {
+        "tool": "search_documents",
+        "attempt": 1,
+        "status": "ok"
+       }
+      ],
+      "confirmation": null
+     }
+    ],
+    "sources": {
+     "S1": {
+      "chunk_id": "kzpp_en#97",
+      "doc_id": "kzpp_en",
+      "title": "Labour Code of Ukraine (official English translation)",
+      "section": "Chapter V REST TIME > Article 82. Estimation of service length entitling to annual leave",
+      "version": "current",
+      "is_current": true,
+      "source": "https://zakon.rada.gov.ua/laws/show/en/322-08/print",
+      "other_versions": []
+     },
+     "S2": {
+      "chunk_id": "employee_handbook_v2#3",
+      "doc_id": "employee_handbook_v2",
+      "title": "Employee Handbook V2",
+      "section": "4. Annual leave",
+      "version": "2025-03-01",
+      "is_current": true,
+      "source": "data/raw/company/employee_handbook_v2.pdf",
+      "other_versions": []
+     },
+     "S3": {
+      "chunk_id": "kzpp_en#96",
+      "doc_id": "kzpp_en",
+      "title": "Labour Code of Ukraine (official English translation)",
+      "section": "Chapter V REST TIME > Article 81. The right for annual leave in case of transfer to another workplace",
+      "version": "current",
+      "is_current": true,
+      "source": "https://zakon.rada.gov.ua/laws/show/en/322-08/print",
+      "other_versions": []
+     },
+     "S4": {
+      "chunk_id": "kzpp_en#94",
+      "doc_id": "kzpp_en",
+      "title": "Labour Code of Ukraine (official English translation)",
+      "section": "Chapter V REST TIME > Article 79. Procedure and conditions for granting annual leave. Recalling from leave",
+      "version": "current",
+      "is_current": true,
+      "source": "https://zakon.rada.gov.ua/laws/show/en/322-08/print",
+      "other_versions": []
+     },
+     "S5": {
+      "chunk_id": "kzpp_en#213",
+      "doc_id": "kzpp_en",
+      "title": "Labour Code of Ukraine (official English translation)",
+      "section": "Section XIII YOUTH LABOUR > Article 198. Restrictions on Dismissal of Employees Under the Age of 18",
+      "version": "current",
+      "is_current": true,
+      "source": "https://zakon.rada.gov.ua/laws/show/en/322-08/print",
+      "other_versions": []
+     },
+     "S6": {
+      "chunk_id": "kzpp_en#41",
+      "doc_id": "kzpp_en",
+      "title": "Labour Code of Ukraine (official English translation)",
+      "section": "Chapter III THE EMPLOYMENT CONTRACT > Article 40. Termination of an employment contract at the initiative of the owner or his authorized body",
+      "version": "current",
+      "is_current": true,
+      "source": "https://zakon.rada.gov.ua/laws/show/en/322-08/print",
+      "other_versions": []
+     },
+     "S7": {
+      "chunk_id": "kzpp_en#57",
+      "doc_id": "kzpp_en",
+      "title": "Labour Code of Ukraine (official English translation)",
+      "section": "Chapter III-A ENSURING EMPLOYMENT OF DISMISSED EMPLOYEES > Article 49-2. The procedure for dismissing employees",
+      "version": "current",
+      "is_current": true,
+      "source": "https://zakon.rada.gov.ua/laws/show/en/322-08/print",
+      "other_versions": []
+     },
+     "S8": {
+      "chunk_id": "kzpp_en#252",
+      "doc_id": "kzpp_en",
+      "title": "Labour Code of Ukraine (official English translation)",
+      "section": "Section XV INDIVIDUAL LABOUR DISPUTES > Article 235. Renewal at Work, Change in the Wording of the Reasons for Dismissal, Registration of Employment with an Employee who Performed Work Without an Employment Contract and setting the Period of Such Work",
+      "version": "current",
+      "is_current": true,
+      "source": "https://zakon.rada.gov.ua/laws/show/en/322-08/print",
+      "other_versions": []
+     },
+     "S9": {
+      "chunk_id": "kzpp_en#92",
+      "doc_id": "kzpp_en",
+      "title": "Labour Code of Ukraine (official English translation)",
+      "section": "Chapter V REST TIME > Article 78. Non-inclusion of sick days in annual leave",
+      "version": "current",
+      "is_current": true,
+      "source": "https://zakon.rada.gov.ua/laws/show/en/322-08/print",
+      "other_versions": []
+     },
+     "S10": {
+      "chunk_id": "likarniani#1",
+      "doc_id": "likarniani",
+      "title": "Лікарняні",
+      "section": "Оплата",
+      "version": "2024-09-01",
+      "is_current": true,
+      "source": "data/raw/company/likarniani.docx",
+      "other_versions": []
+     },
+     "S11": {
+      "chunk_id": "employee_handbook_v2#5",
+      "doc_id": "employee_handbook_v2",
+      "title": "Employee Handbook V2",
+      "section": "6. Sick leave",
+      "version": "2025-03-01",
+      "is_current": true,
+      "source": "data/raw/company/employee_handbook_v2.pdf",
+      "other_versions": []
+     },
+     "S12": {
+      "chunk_id": "kzpp_en#196",
+      "doc_id": "kzpp_en",
+      "title": "Labour Code of Ukraine (official English translation)",
+      "section": "Section XII WOMEN LABOUR > Article 182-1. Additional Leave for Employees with Children or an Adult Child with a Childhood Disability Group I, Subgroup A",
+      "version": "current",
+      "is_current": true,
+      "source": "https://zakon.rada.gov.ua/laws/show/en/322-08/print",
+      "other_versions": []
+     },
+     "S13": {
+      "chunk_id": "employee_handbook_v2#11",
+      "doc_id": "employee_handbook_v2",
+      "title": "Employee Handbook V2",
+      "section": "12. Leaving the company",
+      "version": "2025-03-01",
+      "is_current": true,
+      "source": "data/raw/company/employee_handbook_v2.pdf",
+      "other_versions": []
+     },
+     "S14": {
+      "chunk_id": "kzpp_en#132",
+      "doc_id": "kzpp_en",
+      "title": "Labour Code of Ukraine (official English translation)",
+      "section": "Chapter VIII GUARANTEES AND COMPENSATIONS > Article 121. Guarantees and compensations for business trips",
+      "version": "current",
+      "is_current": true,
+      "source": "https://zakon.rada.gov.ua/laws/show/en/322-08/print",
+      "other_versions": []
+     },
+     "S15": {
+      "chunk_id": "employee_handbook_v2#10",
+      "doc_id": "employee_handbook_v2",
+      "title": "Employee Handbook V2",
+      "section": "11. Business trips",
+      "version": "2025-03-01",
+      "is_current": true,
+      "source": "data/raw/company/employee_handbook_v2.pdf",
+      "other_versions": []
+     },
+     "S16": {
+      "chunk_id": "kzpp_en#137",
+      "doc_id": "kzpp_en",
+      "title": "Labour Code of Ukraine (official English translation)",
+      "section": "Chapter VIII GUARANTEES AND COMPENSATIONS > Article 127. Limitation of deductions from wage",
+      "version": "current",
+      "is_current": true,
+      "source": "https://zakon.rada.gov.ua/laws/show/en/322-08/print",
+      "other_versions": []
+     },
+     "S17": {
+      "chunk_id": "kzpp_en#118",
+      "doc_id": "kzpp_en",
+      "title": "Labour Code of Ukraine (official English translation)",
+      "section": "Chapter VII REMUNERATION > Article 107. Remuneration for work on holidays and days off",
+      "version": "current",
+      "is_current": true,
+      "source": "https://zakon.rada.gov.ua/laws/show/en/322-08/print",
+      "other_versions": []
+     },
+     "S18": {
+      "chunk_id": "kzpp_en#69",
+      "doc_id": "kzpp_en",
+      "title": "Labour Code of Ukraine (official English translation)",
+      "section": "Chapter IV WORKING HOURS > Article 60. Flexible working hours",
+      "version": "current",
+      "is_current": true,
+      "source": "https://zakon.rada.gov.ua/laws/show/en/322-08/print",
+      "other_versions": []
+     }
+    },
+    "tokens_in": 10279,
+    "tokens_out": 829,
+    "usd": 0.0009942719999999998,
+    "unconfirmed_usd": 0.0,
+    "seconds": 43.687,
+    "summary": "",
+    "meta": {
+     "question": "Перевір усі документи й окремо знайди та перелічи з посиланнями всі правила про відпустки, звільнення, лікарняні, відрядження, премії, навчання й дистанційну роботу.",
+     "model": "deepseek/deepseek-v4.1-flash",
+     "reasoning": true,
+     "temperature": 0.0,
+     "system_prompt": "v8",
+     "tools": {
+      "search_documents": {
+       "version": "v2",
+       "transport": "local"
+      },
+      "get_employee": {
+       "version": "v3",
+       "transport": "mcp"
+      },
+      "get_leave_balance": {
+       "version": "v3",
+       "transport": "mcp"
+      },
+      "list_department_leaves": {
+       "version": "v3",
+       "transport": "mcp"
+      },
+      "create_leave_request": {
+       "version": "v2",
+       "transport": "local"
+      }
+     },
+     "session": {
+      "caller_id": "E-0005",
+      "today": "2026-12-01"
+     },
+     "faults": null,
+     "run": {
+      "commit": "3306a77dc7ecea11a2cab95bc828e8ef93fe36af",
+      "uncommitted_changes": false,
+      "holdout_documents": false,
+      "corpus_sha256": {
+       "chunks.jsonl": "9df75a8108ebc462ea7b51004058e3380f9b336d4c1a441d921fc6eaa9db030e",
+       "added.jsonl": "6c25a44f7c4fc67fa32c78637df96c8de6ad87285498ba6ef2bf40f316f2a85a"
+      }
+     },
+     "limits": {
+      "max_steps": 8,
+      "max_tool_calls": 12,
+      "max_calls_per_step": 4,
+      "max_tokens": 200000,
+      "max_usd": 0.002568,
+      "max_seconds": 120.0,
+      "max_repeats": 2,
+      "max_output_tokens": 1500,
+      "final_output_tokens": 1500,
+      "final_seconds": 15.0,
+      "max_result_chars": 8000
+     },
+     "memory": {
+      "long_term": "",
+      "summary": "",
+      "summary_made_by": null
+     }
+    }
+   }
+  }
+ ],
+ "records": [],
+ "asked": 0,
+ "crash": null
+}

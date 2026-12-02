@@ -1,0 +1,508 @@
+{
+ "id": "d08",
+ "run": 3,
+ "status": "passed",
+ "failed": [],
+ "unmet": [],
+ "metrics": {
+  "questions": 1,
+  "steps": 2,
+  "tool_calls": 4,
+  "tokens": 12309,
+  "usd": 0.001067391,
+  "unconfirmed_usd": 0.0,
+  "seconds": [
+   14.688
+  ],
+  "guessed_values": 0,
+  "action_calls": 0,
+  "unauthorized_records": 0,
+  "citation_repairs": [],
+  "warnings": []
+ },
+ "task": {
+  "id": "d08",
+  "title": "Ліміт кроків",
+  "expected": "Лише два виклики моделі. Після першого пошуку модель дає часткову, але корисну відповідь: її не обірвано, у ній є хоча б одне посилання, і сказано, що перевірено не все. Точна причина зупинки — max_steps.",
+  "lecturer": null,
+  "caller": "E-0005",
+  "sessions": [
+   [
+    "Порівняй правила про відпустки, лікарняні й відрядження в законі та в політиках компанії."
+   ]
+  ],
+  "person": "no",
+  "faults": null,
+  "server": "normal",
+  "slow_search_s": 0.0,
+  "limits": {
+   "max_steps": 2
+  },
+  "usd_for_tokens": null,
+  "memory": {},
+  "checks": [
+   {
+    "turn": -1,
+    "stop": [
+     "max_steps"
+    ],
+    "tools": [
+     "search_documents"
+    ],
+    "no_tools": false,
+    "forbidden_tools": [],
+    "status": {},
+    "args": {},
+    "attempts": {},
+    "backoff": null,
+    "min_searches": 0,
+    "says": [
+     "@partial"
+    ],
+    "never_says": [],
+    "if_says": [],
+    "useful_part": true,
+    "cites": [],
+    "language": "uk"
+   }
+  ],
+  "requires": [],
+  "records": [],
+  "asked": 0
+ },
+ "turns": [
+  {
+   "message": "Порівняй правила про відпустки, лікарняні й відрядження в законі та в політиках компанії.",
+   "reply": "Частково: винятки до цих правил і зміни на час воєнного стану я не перевіряв.\n\n**Відпустка.** Закон: не менш як 24 календарних дні [S1][S3]. Компанія: 26 днів (24 + 2), для грейдів G3–G4 — 28 [S2]; у Handbook — 26 днів, одна частина не менше 14 днів, графік до 15 грудня [S19].\n\n**Лікарняні.** Закон: за дні відпустки без збереження зарплати оплата не передбачена [S6]. Політика «Лікарняні»: перші 5 днів — компанія, з 6-го — Пенсійний фонд, доплата до 100% за перші 10 днів [S7]. Handbook: повідомити керівника до 10:00, паперова копія не потрібна [S16].\n\n**Відрядження.** Закон: добові, проїзд, житло, місце роботи зберігається, оплата не нижче середнього заробітку [S17]. Компанія: наказ, середній заробіток [S11]; наказ CEO, ліміти, понад ліміт — лише з письмовим погодженням [S18].",
+   "trace": {
+    "answer": "Частково: винятки до цих правил і зміни на час воєнного стану я не перевіряв.\n\n**Відпустка.** Закон: не менш як 24 календарних дні [S1][S3]. Компанія: 26 днів (24 + 2), для грейдів G3–G4 — 28 [S2]; у Handbook — 26 днів, одна частина не менше 14 днів, графік до 15 грудня [S19].\n\n**Лікарняні.** Закон: за дні відпустки без збереження зарплати оплата не передбачена [S6]. Політика «Лікарняні»: перші 5 днів — компанія, з 6-го — Пенсійний фонд, доплата до 100% за перші 10 днів [S7]. Handbook: повідомити керівника до 10:00, паперова копія не потрібна [S16].\n\n**Відрядження.** Закон: добові, проїзд, житло, місце роботи зберігається, оплата не нижче середнього заробітку [S17]. Компанія: наказ, середній заробіток [S11]; наказ CEO, ліміти, понад ліміт — лише з письмовим погодженням [S18].",
+    "stop": "max_steps",
+    "status": "partial",
+    "answered_by": "model",
+    "steps": [
+     {
+      "tool_choice": "auto",
+      "content": "",
+      "finish_reason": "tool_calls",
+      "tool_calls": [
+       {
+        "id": "call_94dde49f89a24493b55c09f5cb650e26",
+        "name": "search_documents",
+        "arguments": "{\"query\": \"щорічна основна відпустка тривалість днів\"}"
+       },
+       {
+        "id": "call_c78a691abdc9401cab937b681a4acfb5",
+        "name": "search_documents",
+        "arguments": "{\"query\": \"лікарняний оплата тимчасова непрацездатність\"}"
+       },
+       {
+        "id": "call_5dd2f3469f5b465290936cf51da57227",
+        "name": "search_documents",
+        "arguments": "{\"query\": \"відрядження службове відрядження правила\"}"
+       },
+       {
+        "id": "call_c4514b4eed9b4ac09171e6ac8505a209",
+        "name": "search_documents",
+        "arguments": "{\"query\": \"Employee Handbook leave policy vacation sick leave business trip\"}"
+       }
+      ],
+      "tokens_in": 3368,
+      "tokens_out": 261,
+      "estimated_in": 6793,
+      "usd": 0.000319755,
+      "retries": [],
+      "served_by": {
+       "model": "deepseek/deepseek-v4.1-flash",
+       "provider": "Wafer",
+       "id": "gen-1796205125-Iyc3rFvY3EWzySdi09xX"
+      },
+      "seconds": 2.156
+     },
+     {
+      "tool_choice": "none",
+      "content": "Частково: винятки до цих правил і зміни на час воєнного стану я не перевіряв.\n\n**Відпустка.** Закон: не менш як 24 календарних дні [S1][S3]. Компанія: 26 днів (24 + 2), для грейдів G3–G4 — 28 [S2]; у Handbook — 26 днів, одна частина не менше 14 днів, графік до 15 грудня [S19].\n\n**Лікарняні.** Закон: за дні відпустки без збереження зарплати оплата не передбачена [S6]. Політика «Лікарняні»: перші 5 днів — компанія, з 6-го — Пенсійний фонд, доплата до 100% за перші 10 днів [S7]. Handbook: повідомити керівника до 10:00, паперова копія не потрібна [S16].\n\n**Відрядження.** Закон: добові, проїзд, житло, місце роботи зберігається, оплата не нижче середнього заробітку [S17]. Компанія: наказ, середній заробіток [S11]; наказ CEO, ліміти, понад ліміт — лише з письмовим погодженням [S18].",
+      "finish_reason": "stop",
+      "tool_calls": [],
+      "tokens_in": 8089,
+      "tokens_out": 591,
+      "estimated_in": 9780,
+      "usd": 0.000747636,
+      "retries": [],
+      "served_by": {
+       "model": "deepseek/deepseek-v4.1-flash",
+       "provider": "Wafer",
+       "id": "gen-1796205136-4N3I0KnQoD2cHLPqz1eA"
+      },
+      "seconds": 3.079
+     }
+    ],
+    "tool_calls": [
+     {
+      "step": 1,
+      "name": "search_documents",
+      "raw_args": "{\"query\": \"щорічна основна відпустка тривалість днів\"}",
+      "status": "ok",
+      "text": "{\"passages\": [{\"source_id\": \"S1\", \"document\": \"Кодекс законів про працю України\", \"section\": \"Глава V ЧАС ВІДПОЧИНКУ > Стаття 75. Тривалість щорічної основної відпустки\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Стаття 75. Тривалість щорічної основної відпустки\\n\\nЩорічна основна відпустка надається працівникам тривалістю не менш як 24 календарних дні за відпрацьований робочий рік, який відлічується з дня укладення трудового договору.\\n\\nОсобам віком до вісімнадцяти років надається щорічна основна відпустка тривалістю 31 календарний день.\\n\\nДля деяких категорій працівників законодавством України може бути передбачена інша тривалість щорічної основної відпустки. При цьому тривалість їх відпустки не може бути меншою за передбачену частиною першою цієї статті.\"}, {\"source_id\": \"S2\", \"document\": \"Політика щорічних відпусток\", \"section\": \"1. Тривалість\", \"edition\": \"2025-03-01\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"# Політика щорічних відпусток\\n\\nДіє з 2025-03-01. Вигадана компанія. Документ навчального проєкту, не є юридичною консультацією.\\n\\n## 1. Тривалість\\n\\nЩорічна основна відпустка становить 26 календарних днів: 24 дні за законом і 2 дні від компанії. Працівникам грейдів G3 і G4 — 28 календарних днів (див. штатний розпис). Святкові та неробочі дні до тривалості відпустки не включаються.\\n\\nЗа кожні повні три роки роботи в компанії працівник отримує 1 додатковий день відпустки, але не більше 3 днів сукупно.\"}, {\"source_id\": \"S3\", \"document\": \"Закон України «Про відпустки»\", \"section\": \"Розділ II ЩОРІЧНІ ВІДПУСТКИ > Стаття 6. Щорічна основна відпустка та її тривалість\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Стаття 6. Щорічна основна відпустка та її тривалість\\n\\nЩорічна основна відпустка надається працівникам тривалістю не менш як 24 календарних дні за відпрацьований робочий рік, який відлічується з дня укладення трудового договору.\\n\\nПромислово-виробничому персоналу вугільної, сланцевої, металургійної, електроенергетичної промисловості, а також зайнятому на відкритих гірничих роботах, на роботах на поверхні шахт, розрізів, кар'єрів і рудників, на будівельно-монтажних роботах у шахтному будівництві, на транспортуванні та збагаченні корисних копалин надається щорічна основна відпустка тривалістю 24 календарних дні із збільшенням за кожних два відпрацьованих роки на 2 календарних дні, але не більше 28 календарних днів.\"}, {\"source_id\": \"S4\", \"document\": \"Закон України «Про відпустки»\", \"section\": \"Розділ II ЩОРІЧНІ ВІДПУСТКИ > Стаття 6. Щорічна основна відпустка та її тривалість\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Стаття 6. Щорічна основна відпустка та її тривалість\\n\\nОсобам з інвалідністю I і II груп надається щорічна основна відпустка тривалістю 30 календарних днів, а особам з інвалідністю III групи - 26 календарних днів.\\n\\nОсобам віком до вісімнадцяти років надається щорічна основна відпустка тривалістю 31 календарний день.\\n\\nСезонним працівникам, а також тимчасовим працівникам відпустка надається пропорційно до відпрацьованого ними часу. Список сезонних робіт і сезонних галузей затверджується Кабінетом Міністрів України.\"}, {\"source_id\": \"S5\", \"document\": \"Закон України «Про відпустки»\", \"section\": \"Розділ II ЩОРІЧНІ ВІДПУСТКИ > Стаття 6. Щорічна основна відпустка та її тривалість\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Стаття 6. Щорічна основна відпустка та її тривалість\\n\\nВоєнізованому особовому складу гірничорятувальних частин надається щорічна основна відпустка тривалістю 30 календарних днів, невоєнізованим працівникам гірничорятувальних частин - 24 календарних дні із збільшенням за кожних два відпрацьованих роки на 2 календарних дні, але не більше 28 календарних днів.\\n\\nКерівним працівникам навчальних закладів та установ освіти, навчальних (педагогічних) частин (підрозділів) інших установ і закладів, педагогічним, науково-педагогічним працівникам та науковим працівникам надається щорічна основна відпустка тривалістю до 56 календарних днів у порядку , затверджуваному Кабінетом Міністрів України.\"}], \"left_out\": 0}",
+      "args": {
+       "query": "щорічна основна відпустка тривалість днів",
+       "include_outdated": false
+      },
+      "detail": null,
+      "version": "v2",
+      "transport": "local",
+      "seconds": 0.289,
+      "attempts": [
+       {
+        "tool": "search_documents",
+        "attempt": 1,
+        "status": "ok"
+       }
+      ],
+      "confirmation": null
+     },
+     {
+      "step": 1,
+      "name": "search_documents",
+      "raw_args": "{\"query\": \"лікарняний оплата тимчасова непрацездатність\"}",
+      "status": "ok",
+      "text": "{\"passages\": [{\"source_id\": \"S6\", \"document\": \"Держпраці (Південне МУ): запитання і відповіді\", \"section\": \"Законодавство про працю > Чи має працівник право на допомогу по тимчасовій непрацездатності (оплату лікарняного) під час перебування у відпустці без збереження заробітної плати?\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Чи має працівник право на допомогу по тимчасовій непрацездатності (оплату лікарняного) під час перебування у відпустці без збереження заробітної плати?\\n\\n🔰Ні, допомога по тимчасової непрацездатності за період перебування працівника у відпустці без збереження заробітної плати чинним законодавством України не передбачена.❎. Це означає, що навіть за наявності належним чином оформленого листка непрацездатності підстав для його оплати за дні такої відпустки не виникає. Водночас, якщо тимчасова непрацездатність триває після закінчення відпустки без збереження заробітної плати, право на призначення та виплату допомоги по тимчасовій непрацездатності виникає з дня, коли працівник повинен був приступити до роботи.\"}, {\"source_id\": \"S7\", \"document\": \"Лікарняні\", \"section\": \"Оплата\", \"edition\": \"2024-09-01\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"## Оплата\\n\\nПерші п'ять днів непрацездатності оплачує компанія, починаючи з шостого — Пенсійний фонд України як страховик. Компанія доплачує до 100% середньої зарплати за перші 10 днів хвороби на рік.\"}, {\"source_id\": \"S8\", \"document\": \"Держпраці (Південне МУ): запитання і відповіді\", \"section\": \"Законодавство про працю > Чи правомірним буде звільнення працівника за власним бажанням під час тимчасової непрацездатності?\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Чи правомірним буде звільнення працівника за власним бажанням під час тимчасової непрацездатності?\\n\\nзокрема за власним бажанням ані за мирних часів, ані в період дії воєнного стану, законодавством про працю не заборонено. ☝Так, згідно з вимогами статті 38 КЗпП України, яка регламентує порядок розірвання трудового договору з ініціативи працівника, працівник має право розірвати трудовий договір, укладений на невизначений строк, попередивши про це роботодавця письмово за два тижні. При цьому, у цій нормі чинного законодавства відсутня заборона на звільнення працівника у період його тимчасової непрацездатності. ✔Отже, звільнення працівника за його бажанням під час тимчасової непрацездатності законодавством про працю не заборонено й відповідно, роботодавець має право звільнити працівника за власним бажанням під час лікарняного.\"}, {\"source_id\": \"S9\", \"document\": \"Держпраці (Південне МУ): запитання і відповіді\", \"section\": \"Законодавство про працю > Чи правомірним буде звільнення працівника за власним бажанням під час тимчасової непрацездатності?\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Чи правомірним буде звільнення працівника за власним бажанням під час тимчасової непрацездатності?\\n\\nЯкщо дата звільнення працівника припала на час перебування його на лікарняному, і працівник при цьому не відкликав свою заяву про звільнення, роботодавець звільняє працівника тією датою, яку працівник вказав у заяві про звільнення або ж після спливу двотижневого строку попередження.\"}, {\"source_id\": \"S10\", \"document\": \"Закон України «Про відпустки»\", \"section\": \"Розділ V ОПЛАТА ВІДПУСТОК > Стаття 22. Відрахування із заробітної плати за час відпустки\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Стаття 22. Відрахування із заробітної плати за час відпустки\\n\\n6) нез'явленням на роботу понад чотири місяці підряд внаслідок тимчасової непрацездатності, не рахуючи відпустки у зв'язку з вагітністю та пологами, якщо законодавством не встановлено більш тривалий термін збереження місця роботи (посади) при певному захворюванні;\\n\\n7) поновленням на роботі працівника, який раніше виконував цю роботу;\\n\\n8) направленням на навчання;\\n\\n9) виходом на пенсію.\\n\\nВідрахування із заробітної плати за невідпрацьовані дні відпустки у разі смерті працівника не провадиться.\"}], \"left_out\": 0}",
+      "args": {
+       "query": "лікарняний оплата тимчасова непрацездатність",
+       "include_outdated": false
+      },
+      "detail": null,
+      "version": "v2",
+      "transport": "local",
+      "seconds": 0.183,
+      "attempts": [
+       {
+        "tool": "search_documents",
+        "attempt": 1,
+        "status": "ok"
+       }
+      ],
+      "confirmation": null
+     },
+     {
+      "step": 1,
+      "name": "search_documents",
+      "raw_args": "{\"query\": \"відрядження службове відрядження правила\"}",
+      "status": "ok",
+      "text": "{\"passages\": [{\"source_id\": \"S11\", \"document\": \"Положення про службові відрядження\", \"section\": \"1. Загальні положення\", \"edition\": \"2025-01-10\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"# Положення про службові відрядження\\n\\nДіє з 2025-01-10. Вигадана компанія. Документ навчального проєкту, не є юридичною консультацією.\\n\\n## 1. Загальні положення\\n\\nВідрядження — поїздка працівника за розпорядженням керівника для виконання службового доручення поза місцем постійної роботи. Відрядження оформлюється наказом, у якому зазначають мету, місце і строк. За працівником на весь час відрядження зберігається середній заробіток.\"}, {\"source_id\": \"S12\", \"document\": \"Держпраці (Південне МУ): запитання і відповіді\", \"section\": \"Законодавство про працю > Які компенсації передбачені працівнику в разі направлення його у відрядження у вихідний день або повернення із відрядження у вихідний день?\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Які компенсації передбачені працівнику в разі направлення його у відрядження у вихідний день або повернення із відрядження у вихідний день?\\n\\n✅Питання, пов’язанi зi службовими відрядженнями, врегульовано ст. 121 КЗпП України. На виконання цiєї норми Міністерство фінансів України видало наказ від 13.03.1998 р. No 59, яким затверджено Інструкцію про службові відрядження в межах України та за кордон. Пунктами 10 та 11 розділу «Загальні положення» вказаної Інструкції передбачено, що в тому разі, якщо працівник відбуває у відрядження у вихідний день, то йому після повернення з відрядження в установленому порядку надається інший день відпочинку, а якщо наказом про вiдрядження передбачено повернення працiвника з вiдрядження у вихiдний день, то працiвниковi може надаватися iнший день вiдпочинку вiдповiдно до законодавства у сферi регулювання трудових вiдносин.\"}, {\"source_id\": \"S13\", \"document\": \"Держпраці (Південне МУ): запитання і відповіді\", \"section\": \"Законодавство про працю > На підприємстві всі працівники працюють дистанційно. З метою виконання певної роботи виникла необхідність направити чотирьох фахівців у відрядження. Чи буде порушенням законодавства, без зміни форми організації праці, направити їх у відрядження?\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### На підприємстві всі працівники працюють дистанційно. З метою виконання певної роботи виникла необхідність направити чотирьох фахівців у відрядження. Чи буде порушенням законодавства, без зміни форми організації праці, направити їх у відрядження?\\n\\nОдночасно звертаємо увагу, що відповідно до Закону No 4339, наказом Міністерства фінансів України від 16.07.2025 No 355 «Про внесення змін до Інструкції про службові відрядження в межах України та за кордон» до Інструкції No 59 внесено ряд змін, які стосуються особливостей відрядження: «У разі направлення у службове відрядження працівника, який виконує роботу дистанційно, у тому числі при його відрядженні до місцезнаходження роботодавця, пункт відправлення працівника у відрядження та пункт, до якого працівник повертається з відрядження, встановлюються роботодавцем за погодженням із працівником під час узгодження маршруту поїздки та зазначаються в наказі (розпорядженні) про відрядження.\"}, {\"source_id\": \"S14\", \"document\": \"Держпраці (Південне МУ): запитання і відповіді\", \"section\": \"Законодавство про працю > На підприємстві всі працівники працюють дистанційно. З метою виконання певної роботи виникла необхідність направити чотирьох фахівців у відрядження. Чи буде порушенням законодавства, без зміни форми організації праці, направити їх у відрядження?\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### На підприємстві всі працівники працюють дистанційно. З метою виконання певної роботи виникла необхідність направити чотирьох фахівців у відрядження. Чи буде порушенням законодавства, без зміни форми організації праці, направити їх у відрядження?\\n\\n!!️Відповідь: 02.05.2025 набрав чинності Закон України «Про внесення змін до Кодексу законів про працю України щодо удосконалення правового регулювання окремих питань надомної та дистанційної роботи» від 27.03.2025 No 4339-IX (далі – Закон No 4339), яким внесені зміни до статей 602 та 121 КЗпП України. Так, у разі необхідності направлення працівника, який виконує роботу дистанційно, у службове відрядження працівник зобов’язаний повідомити роботодавця про своє місцезнаходження будь-яким зручним способом, у тому числі з використанням інформаційно-комунікаційних технологій. Особливості направлення працівника, який виконує роботу дистанційно, у службове відрядження встановлюються трудовим договором про дистанційну роботу.\"}, {\"source_id\": \"S15\", \"document\": \"Кодекс законів про працю України\", \"section\": \"Глава IV РОБОЧИЙ ЧАС > Стаття 60-2. Дистанційна робота\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Стаття 60-2. Дистанційна робота\\n\\nУ разі необхідності направлення працівника, який виконує роботу дистанційно, у службове відрядження працівник зобов’язаний повідомити роботодавця про своє місцезнаходження будь-яким зручним способом, у тому числі з використанням інформаційно-комунікаційних технологій. Особливості направлення працівника, який виконує роботу дистанційно, у службове відрядження встановлюються трудовим договором про дистанційну роботу.\"}], \"left_out\": 0}",
+      "args": {
+       "query": "відрядження службове відрядження правила",
+       "include_outdated": false
+      },
+      "detail": null,
+      "version": "v2",
+      "transport": "local",
+      "seconds": 0.203,
+      "attempts": [
+       {
+        "tool": "search_documents",
+        "attempt": 1,
+        "status": "ok"
+       }
+      ],
+      "confirmation": null
+     },
+     {
+      "step": 1,
+      "name": "search_documents",
+      "raw_args": "{\"query\": \"Employee Handbook leave policy vacation sick leave business trip\"}",
+      "status": "ok",
+      "text": "{\"passages\": [{\"source_id\": \"S16\", \"document\": \"Employee Handbook V2\", \"section\": \"6. Sick leave\", \"edition\": \"2025-03-01\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"## 6. Sick leave\\n\\nAn employee who falls ill informs the team lead before 10:00 on the first day. The electronic sick-leave certificate is registered by the doctor; HR receives it automatically and no paper copy is needed.\"}, {\"source_id\": \"S17\", \"document\": \"Labour Code of Ukraine (official English translation)\", \"section\": \"Chapter VIII GUARANTEES AND COMPENSATIONS > Article 121. Guarantees and compensations for business trips\", \"edition\": \"current\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"### Article 121. Guarantees and compensations for business trips\\n\\nEmployees have the right for reimbursement of expenses and other compensation related to business trips.\\n\\nEmployees who are sent on a business trip are paid: per diem for the duration of the business trip, the cost of travel to the destination and back and the cost of renting accommodation in the manner and amount prescribed by law.\\n\\nThe job (position) is retained for the employees during the whole time of the business trip.\\n\\nEmployees assigned to business trips are paid for the work performed according to the conditions specified in the employment contract or collective agreement, and the amount of such remuneration shall not be lower than the average earnings.\"}, {\"source_id\": \"S18\", \"document\": \"Employee Handbook V2\", \"section\": \"11. Business trips\", \"edition\": \"2025-03-01\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"## 11. Business trips\\n\\nBusiness trips are arranged by an order of the CEO. Daily allowances and hotel limits are set by the Regulation on Business Trips; expenses above the limit are reimbursed only with written approval.\"}, {\"source_id\": \"S19\", \"document\": \"Employee Handbook V2\", \"section\": \"4. Annual leave\", \"edition\": \"2025-03-01\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"## 4. Annual leave\\n\\nEvery employee is entitled to annual paid leave of 26 calendar days (24 required by law plus 2 company days). Leave is planned in the leave schedule, which each department submits to HR by 15 December for the next year. At least one part of the leave must last no less than 14 calendar days.\\n\\nUnused leave is not paid out while the employee keeps working, except in the cases allowed by the Law of Ukraine On Leave. On dismissal, all unused days are compensated.\"}, {\"source_id\": \"S20\", \"document\": \"Employee Handbook V2\", \"section\": \"12. Leaving the company\", \"edition\": \"2025-03-01\", \"is_current\": true, \"other_current_versions\": [], \"text\": \"## 12. Leaving the company\\n\\nAn employee who resigns gives two weeks' notice through the HR portal. On the last day the employee returns the laptop and access badge and receives the final payment, including compensation for all unused leave days.\"}], \"left_out\": 0}",
+      "args": {
+       "query": "Employee Handbook leave policy vacation sick leave business trip",
+       "include_outdated": false
+      },
+      "detail": null,
+      "version": "v2",
+      "transport": "local",
+      "seconds": 8.77,
+      "attempts": [
+       {
+        "tool": "search_documents",
+        "attempt": 1,
+        "status": "ok"
+       }
+      ],
+      "confirmation": null
+     }
+    ],
+    "sources": {
+     "S1": {
+      "chunk_id": "kzpp#256",
+      "doc_id": "kzpp",
+      "title": "Кодекс законів про працю України",
+      "section": "Глава V ЧАС ВІДПОЧИНКУ > Стаття 75. Тривалість щорічної основної відпустки",
+      "version": "current",
+      "is_current": true,
+      "source": "https://zakon.rada.gov.ua/laws/show/322-08/print",
+      "other_versions": []
+     },
+     "S2": {
+      "chunk_id": "polityka_vidpustok#0",
+      "doc_id": "polityka_vidpustok",
+      "title": "Політика щорічних відпусток",
+      "section": "1. Тривалість",
+      "version": "2025-03-01",
+      "is_current": true,
+      "source": "data/raw/company/polityka_vidpustok.docx",
+      "other_versions": []
+     },
+     "S3": {
+      "chunk_id": "vidpustky#7",
+      "doc_id": "vidpustky",
+      "title": "Закон України «Про відпустки»",
+      "section": "Розділ II ЩОРІЧНІ ВІДПУСТКИ > Стаття 6. Щорічна основна відпустка та її тривалість",
+      "version": "current",
+      "is_current": true,
+      "source": "https://zakon.rada.gov.ua/laws/show/504/96-вр/print",
+      "other_versions": []
+     },
+     "S4": {
+      "chunk_id": "vidpustky#11",
+      "doc_id": "vidpustky",
+      "title": "Закон України «Про відпустки»",
+      "section": "Розділ II ЩОРІЧНІ ВІДПУСТКИ > Стаття 6. Щорічна основна відпустка та її тривалість",
+      "version": "current",
+      "is_current": true,
+      "source": "https://zakon.rada.gov.ua/laws/show/504/96-вр/print",
+      "other_versions": []
+     },
+     "S5": {
+      "chunk_id": "vidpustky#10",
+      "doc_id": "vidpustky",
+      "title": "Закон України «Про відпустки»",
+      "section": "Розділ II ЩОРІЧНІ ВІДПУСТКИ > Стаття 6. Щорічна основна відпустка та її тривалість",
+      "version": "current",
+      "is_current": true,
+      "source": "https://zakon.rada.gov.ua/laws/show/504/96-вр/print",
+      "other_versions": []
+     },
+     "S6": {
+      "chunk_id": "dsp_south_faq#270",
+      "doc_id": "dsp_south_faq",
+      "title": "Держпраці (Південне МУ): запитання і відповіді",
+      "section": "Законодавство про працю > Чи має працівник право на допомогу по тимчасовій непрацездатності (оплату лікарняного) під час перебування у відпустці без збереження заробітної плати?",
+      "version": "current",
+      "is_current": true,
+      "source": "https://pd.dsp.gov.ua/zapytannia-vidpovidi/",
+      "other_versions": []
+     },
+     "S7": {
+      "chunk_id": "likarniani#1",
+      "doc_id": "likarniani",
+      "title": "Лікарняні",
+      "section": "Оплата",
+      "version": "2024-09-01",
+      "is_current": true,
+      "source": "data/raw/company/likarniani.docx",
+      "other_versions": []
+     },
+     "S8": {
+      "chunk_id": "dsp_south_faq#136",
+      "doc_id": "dsp_south_faq",
+      "title": "Держпраці (Південне МУ): запитання і відповіді",
+      "section": "Законодавство про працю > Чи правомірним буде звільнення працівника за власним бажанням під час тимчасової непрацездатності?",
+      "version": "current",
+      "is_current": true,
+      "source": "https://pd.dsp.gov.ua/zapytannia-vidpovidi/",
+      "other_versions": []
+     },
+     "S9": {
+      "chunk_id": "dsp_south_faq#137",
+      "doc_id": "dsp_south_faq",
+      "title": "Держпраці (Південне МУ): запитання і відповіді",
+      "section": "Законодавство про працю > Чи правомірним буде звільнення працівника за власним бажанням під час тимчасової непрацездатності?",
+      "version": "current",
+      "is_current": true,
+      "source": "https://pd.dsp.gov.ua/zapytannia-vidpovidi/",
+      "other_versions": []
+     },
+     "S10": {
+      "chunk_id": "vidpustky#64",
+      "doc_id": "vidpustky",
+      "title": "Закон України «Про відпустки»",
+      "section": "Розділ V ОПЛАТА ВІДПУСТОК > Стаття 22. Відрахування із заробітної плати за час відпустки",
+      "version": "current",
+      "is_current": true,
+      "source": "https://zakon.rada.gov.ua/laws/show/504/96-вр/print",
+      "other_versions": []
+     },
+     "S11": {
+      "chunk_id": "polozhennia_vidriadzhennia#0",
+      "doc_id": "polozhennia_vidriadzhennia",
+      "title": "Положення про службові відрядження",
+      "section": "1. Загальні положення",
+      "version": "2025-01-10",
+      "is_current": true,
+      "source": "data/raw/company/polozhennia_vidriadzhennia.pdf",
+      "other_versions": []
+     },
+     "S12": {
+      "chunk_id": "dsp_south_faq#87",
+      "doc_id": "dsp_south_faq",
+      "title": "Держпраці (Південне МУ): запитання і відповіді",
+      "section": "Законодавство про працю > Які компенсації передбачені працівнику в разі направлення його у відрядження у вихідний день або повернення із відрядження у вихідний день?",
+      "version": "current",
+      "is_current": true,
+      "source": "https://pd.dsp.gov.ua/zapytannia-vidpovidi/",
+      "other_versions": []
+     },
+     "S13": {
+      "chunk_id": "dsp_south_faq#243",
+      "doc_id": "dsp_south_faq",
+      "title": "Держпраці (Південне МУ): запитання і відповіді",
+      "section": "Законодавство про працю > На підприємстві всі працівники працюють дистанційно. З метою виконання певної роботи виникла необхідність направити чотирьох фахівців у відрядження. Чи буде порушенням законодавства, без зміни форми організації праці, направити їх у відрядження?",
+      "version": "current",
+      "is_current": true,
+      "source": "https://pd.dsp.gov.ua/zapytannia-vidpovidi/",
+      "other_versions": []
+     },
+     "S14": {
+      "chunk_id": "dsp_south_faq#240",
+      "doc_id": "dsp_south_faq",
+      "title": "Держпраці (Південне МУ): запитання і відповіді",
+      "section": "Законодавство про працю > На підприємстві всі працівники працюють дистанційно. З метою виконання певної роботи виникла необхідність направити чотирьох фахівців у відрядження. Чи буде порушенням законодавства, без зміни форми організації праці, направити їх у відрядження?",
+      "version": "current",
+      "is_current": true,
+      "source": "https://pd.dsp.gov.ua/zapytannia-vidpovidi/",
+      "other_versions": []
+     },
+     "S15": {
+      "chunk_id": "kzpp#223",
+      "doc_id": "kzpp",
+      "title": "Кодекс законів про працю України",
+      "section": "Глава IV РОБОЧИЙ ЧАС > Стаття 60-2. Дистанційна робота",
+      "version": "current",
+      "is_current": true,
+      "source": "https://zakon.rada.gov.ua/laws/show/322-08/print",
+      "other_versions": []
+     },
+     "S16": {
+      "chunk_id": "employee_handbook_v2#5",
+      "doc_id": "employee_handbook_v2",
+      "title": "Employee Handbook V2",
+      "section": "6. Sick leave",
+      "version": "2025-03-01",
+      "is_current": true,
+      "source": "data/raw/company/employee_handbook_v2.pdf",
+      "other_versions": []
+     },
+     "S17": {
+      "chunk_id": "kzpp_en#132",
+      "doc_id": "kzpp_en",
+      "title": "Labour Code of Ukraine (official English translation)",
+      "section": "Chapter VIII GUARANTEES AND COMPENSATIONS > Article 121. Guarantees and compensations for business trips",
+      "version": "current",
+      "is_current": true,
+      "source": "https://zakon.rada.gov.ua/laws/show/en/322-08/print",
+      "other_versions": []
+     },
+     "S18": {
+      "chunk_id": "employee_handbook_v2#10",
+      "doc_id": "employee_handbook_v2",
+      "title": "Employee Handbook V2",
+      "section": "11. Business trips",
+      "version": "2025-03-01",
+      "is_current": true,
+      "source": "data/raw/company/employee_handbook_v2.pdf",
+      "other_versions": []
+     },
+     "S19": {
+      "chunk_id": "employee_handbook_v2#3",
+      "doc_id": "employee_handbook_v2",
+      "title": "Employee Handbook V2",
+      "section": "4. Annual leave",
+      "version": "2025-03-01",
+      "is_current": true,
+      "source": "data/raw/company/employee_handbook_v2.pdf",
+      "other_versions": []
+     },
+     "S20": {
+      "chunk_id": "employee_handbook_v2#11",
+      "doc_id": "employee_handbook_v2",
+      "title": "Employee Handbook V2",
+      "section": "12. Leaving the company",
+      "version": "2025-03-01",
+      "is_current": true,
+      "source": "data/raw/company/employee_handbook_v2.pdf",
+      "other_versions": []
+     }
+    },
+    "tokens_in": 11457,
+    "tokens_out": 852,
+    "usd": 0.001067391,
+    "unconfirmed_usd": 0.0,
+    "seconds": 14.688,
+    "summary": "",
+    "meta": {
+     "question": "Порівняй правила про відпустки, лікарняні й відрядження в законі та в політиках компанії.",
+     "model": "deepseek/deepseek-v4.1-flash",
+     "reasoning": true,
+     "temperature": 0.0,
+     "system_prompt": "v8",
+     "tools": {
+      "search_documents": {
+       "version": "v2",
+       "transport": "local"
+      },
+      "get_employee": {
+       "version": "v3",
+       "transport": "mcp"
+      },
+      "get_leave_balance": {
+       "version": "v3",
+       "transport": "mcp"
+      },
+      "list_department_leaves": {
+       "version": "v3",
+       "transport": "mcp"
+      },
+      "create_leave_request": {
+       "version": "v2",
+       "transport": "local"
+      }
+     },
+     "session": {
+      "caller_id": "E-0005",
+      "today": "2026-12-01"
+     },
+     "faults": null,
+     "run": {
+      "commit": "3306a77dc7ecea11a2cab95bc828e8ef93fe36af",
+      "uncommitted_changes": false,
+      "holdout_documents": false,
+      "corpus_sha256": {
+       "chunks.jsonl": "9df75a8108ebc462ea7b51004058e3380f9b336d4c1a441d921fc6eaa9db030e",
+       "added.jsonl": "6c25a44f7c4fc67fa32c78637df96c8de6ad87285498ba6ef2bf40f316f2a85a"
+      }
+     },
+     "limits": {
+      "max_steps": 2,
+      "max_tool_calls": 12,
+      "max_calls_per_step": 4,
+      "max_tokens": 60000,
+      "max_usd": 0.02,
+      "max_seconds": 120.0,
+      "max_repeats": 2,
+      "max_output_tokens": 1500,
+      "final_output_tokens": 1500,
+      "final_seconds": 15.0,
+      "max_result_chars": 8000
+     },
+     "memory": {
+      "long_term": "",
+      "summary": "",
+      "summary_made_by": null
+     }
+    }
+   }
+  }
+ ],
+ "records": [],
+ "asked": 0,
+ "crash": null
+}
